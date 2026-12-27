@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מדיירה VIP • מדריך מסלול אינטראקטיבי 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #065f46;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
+    }
+    .tab-inactive {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+    }
+    .hotel-card-selected {
+      border-color: #059669 !important;
+      background-color: #ecfdf5 !important;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950 pb-16">
+
+  <!-- Sticky Top Navigation & Date/Time Configurator -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white border-b border-emerald-500/30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-xl shadow-md">
+          🏝️
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-tight leading-none text-white">מדיירה VIP • 2027</h1>
+          <span id="header-dates-badge" class="text-xs text-emerald-300 font-semibold">13/10 – 20/10 (8 ימים)</span>
+        </div>
+      </div>
+
+      <!-- Interactive Date & Flight Time Picker -->
+      <div class="flex flex-wrap items-center gap-2 bg-white/10 p-2 rounded-2xl border border-white/15 w-full lg:w-auto justify-center">
+        <div class="flex items-center gap-1.5">
+          <label for="startDateInput" class="text-xs font-bold text-emerald-200">נחיתה:</label>
+          <input type="date" id="startDateInput" value="2027-10-13" onchange="updateDates()" class="bg-slate-950 text-white text-xs font-semibold px-2 py-1.5 rounded-lg border border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          <input type="time" id="arrivalTimeInput" value="17:00" onchange="updateDates()" aria-label="שעת נחיתה" class="bg-slate-950 text-amber-300 text-xs font-bold px-2 py-1.5 rounded-lg border border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="endDateInput" class="text-xs font-bold text-emerald-200">המראה:</label>
+          <input type="date" id="endDateInput" value="2027-10-20" onchange="updateDates()" class="bg-slate-950 text-white text-xs font-semibold px-2 py-1.5 rounded-lg border border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          <input type="time" id="departureTimeInput" value="16:40" onchange="updateDates()" aria-label="שעת המראה" class="bg-slate-950 text-amber-300 text-xs font-bold px-2 py-1.5 rounded-lg border border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+        </div>
+
+        <button type="button" onclick="resetDefaultDates()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-600 transition">
+          איפוס
+        </button>
+
+        <span id="trip-duration-tag" class="text-xs font-black bg-amber-400 text-amber-950 px-2.5 py-1 rounded-lg shadow-sm">
+          8 ימים (7 לילות)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-bl from-slate-900 via-emerald-950 to-slate-900 text-white py-8 sm:py-10 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+      <div class="lg:col-span-2 space-y-3">
+        <div id="hero-flight-banner" class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 px-3.5 py-1 rounded-full text-xs font-semibold text-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          מסלול מותאם: 13/10 (נחיתה 17:00) עד 20/10 (המראה 16:40)
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+          ההרפתקה שלכם באוקיינוס האטלנטי: טבע פראי, מלונות בוטיק וקפה עילית
+        </h2>
+        <p id="hero-split-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+        <!-- Interactive Night Split Switcher (4+3 vs 3+4 vs 3+3) -->
+        <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/15 p-1.5 rounded-xl">
+          <span class="text-xs font-bold text-emerald-200 px-2">חלוקת לילות:</span>
+          <button type="button" id="split-btn-4-3" onclick="setNightSplit('4-3')" class="text-xs font-black px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 shadow-sm transition">
+            4 בפונשל + 3 בקליהטה
+          </button>
+          <button type="button" id="split-btn-3-4" onclick="setNightSplit('3-4')" class="text-xs font-bold px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition">
+            3 בפונשל + 4 בקליהטה
+          </button>
+          <button type="button" id="split-btn-3-3" onclick="setNightSplit('3-3')" class="text-xs font-bold px-3 py-1.5 rounded-lg text-amber-200 hover:bg-white/10 transition">
+            3+3 (6 לילות כולל PR9)
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Flight & Base Summary Card -->
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-4 backdrop-blur-md space-y-2.5">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">סטטוס טיסות ולינה</span>
+          <span class="text-xs bg-emerald-600/80 px-2 py-0.5 rounded-md font-bold">מסונכרן אוטומטית</span>
+        </div>
+        <ul class="text-xs space-y-2 text-slate-100">
+          <li class="flex items-start gap-1.5">
+            <span class="text-emerald-400 font-bold">•</span>
+            <span><strong id="hero-base1-label">טיסת הלוך (לילות 1–4):</strong> <span id="hero-arrival-text">נחיתה בפונשל ב-13/10/2027 בשעה 17:00.</span> בסיס 1: <span id="hero-selected-hotel-1" class="text-amber-300 font-bold">Three House Hotel</span>.</span>
+          </li>
+          <li class="flex items-start gap-1.5">
+            <span class="text-emerald-400 font-bold">•</span>
+            <span><strong id="hero-base2-label">בסיס 2 (לילות 5–7):</strong> <span id="hero-selected-hotel-2" class="text-amber-300 font-bold">Socalco Nature Calheta</span>.</span>
+          </li>
+          <li class="flex items-start gap-1.5">
+            <span class="text-emerald-400 font-bold">•</span>
+            <span><strong>טיסת חזור:</strong> <span id="hero-departure-text">המראה מפונשל ב-20/10/2027 בשעה 16:40 (הגעה לשדה והחזרת רכב ב-14:10).</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Navigation Tabs -->
+  <nav class="max-w-6xl mx-auto px-4 -mt-5 relative z-20">
+    <div class="bg-white p-1.5 rounded-2xl shadow-md border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+      <button type="button" onclick="switchTab('itinerary')" id="tab-btn-itinerary" class="tab-btn tab-active py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>🗓️</span> <span id="tab-itinerary-label">תוכנית יומית (8 ימים)</span>
+      </button>
+      <button type="button" onclick="switchTab('boutique-food')" id="tab-btn-boutique-food" class="tab-btn tab-inactive py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>🏨</span> מלונות, יקבים וקפה
+      </button>
+      <button type="button" onclick="switchTab('trails')" id="tab-btn-trails" class="tab-btn tab-inactive py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>🥾</span> מסלולים ו-SIMplifica
+      </button>
+      <button type="button" onclick="switchTab('bookings-gear')" id="tab-btn-bookings-gear" class="tab-btn tab-inactive py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>📋</span> לוח הזמנות ומצלמות
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 mt-6">
+
+    <!-- ==================== TAB 1: 8-DAY ITINERARY ==================== -->
+    <section id="tab-itinerary" class="tab-content space-y-5">
+
+      <!-- Day Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-600 px-2">סינון מהיר לפי בסיס לינה:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="filter-btn-all" onclick="filterDays('all')" class="day-filter-btn bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">כל 8 הימים</button>
+          <button type="button" id="filter-btn-funchal" onclick="filterDays('funchal')" class="day-filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg transition">בסיס 1: פונשל (ימים 1–4)</button>
+          <button type="button" id="filter-btn-west" onclick="filterDays('west')" class="day-filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg transition">בסיס 2: קליהטה והמערב (ימים 5–8)</button>
+        </div>
+      </div>
+
+      <!-- DAY 1 -->
+      <article id="day-1" data-base="funchal" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 1 • 12 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-emerald-200">יום שלישי</span>
+            </div>
+            <h3 id="day1-title" class="text-lg sm:text-xl font-bold mt-1">נחיתה בפונשל (17:00), איסוף רכב וערב ראשון בעיר העתיקה</h3>
+          </div>
+          <span id="day1-stay-badge" class="text-xs bg-amber-400 text-amber-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">לינה: Three House Hotel</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day1-slot1-title" class="text-xs font-bold text-emerald-800 block mb-1">17:45 – איסוף רכב ונסיעה לפונשל</span>
+              <p id="day1-slot1-desc" class="text-xs text-slate-600 leading-relaxed">קבלת הרכב בשדה התעופה (FNC) ונסיעה קצרה של 20 דקות למלון הבוטיק במרכז פונשל (לילות 1–4).</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day1-slot2-title" class="text-xs font-bold text-emerald-800 block mb-1">19:00 – שיטוט בין הדלתות המצוירות (Zona Velha)</span>
+              <p id="day1-slot2-desc" class="text-xs text-slate-600 leading-relaxed">טיול ערב קסום בסמטאות Rua de Santa Maria, טעימת משקה הפונצ'ה המסורתי והיכרות עם האווירה המקומית.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day1-slot3-title" class="text-xs font-bold text-emerald-800 block mb-1">20:30 – ארוחת ערב חגיגית</span>
+              <p id="day1-slot3-desc" class="text-xs text-slate-600 leading-relaxed">ארוחת ערב ראשונה במסעדת השף Olivia או Kampo (מומלץ להזמין שולחן מראש).</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-500 font-semibold">טיפ לנחיתה: ודאו שברכב יש מנוע טורבו או תיבה אוטומטית חזקה לעליות התלולות של מדיירה.</span>
+            <div class="flex gap-2">
+              <a id="day1-hotel-map" href="https://www.google.com/maps/search/?api=1&query=Three+House+Hotel+Funchal" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg transition">ניווט לבסיס 1</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Rua+de+Santa+Maria+Funchal" target="_blank" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition">מפה: העיר העתיקה</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article id="day-2" data-base="funchal" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 2 • 14 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-emerald-200">יום חמישי</span>
+            </div>
+            <h3 id="day2-title" class="text-lg sm:text-xl font-bold mt-1">מעל העננים: פיקו דו ארירו (PR1 Full), מצוק קאבו ז'יראו וקאמרה דו לובוס</h3>
+          </div>
+          <span id="day2-top-badge" class="text-xs bg-emerald-200 text-emerald-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">אגרת SIMplifica: €18.00 (PR1 Full)</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <!-- Interactive PR1 Route Mode Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/80 border border-emerald-200 p-2.5 rounded-xl">
+            <span class="text-xs font-black text-emerald-950">בחרו תצורת מסלול לפסגות:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="pr1-btn-outback" onclick="setPr1Mode('outback')" class="text-xs font-black px-3 py-1.5 rounded-lg bg-emerald-700 text-white shadow-sm transition">
+                PR1 הלוך-חזור ברכב (€18 • ללא מונית)
+              </button>
+              <button type="button" id="pr1-btn-shuttle" onclick="setPr1Mode('shuttle')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100 transition">
+                PR1 + PR1.2 מלא עם שאטל מפונשל (€33)
+              </button>
+              <button type="button" id="pr1-btn-taxi" onclick="setPr1Mode('taxi')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100 transition">
+                PR1 + PR1.2 מלא עם רכב + מונית (€33)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day2-slot1-title" class="text-xs font-bold text-emerald-800 block mb-1">08:30 – רכס Pico do Areeiro (כרטיס PR1 Full)</span>
+              <p id="day2-slot1-desc" class="text-xs text-slate-600 leading-relaxed">תצפית Ninho da Manta, ירידה ל"מדרגות לגן עדן" ומעבר השער האלקטרוני ב-Pedra Rija להמשך הליכה של 8–10 ק"מ הלוך-חזור וחזרה ישר לרכב החונה.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day2-slot2-title" class="text-xs font-bold text-emerald-800 block mb-1">13:30 – מרפסת הזכוכית Cabo Girão</span>
+              <p id="day2-slot2-desc" class="text-xs text-slate-600 leading-relaxed">עצירה באחד מצוקי הים הגבוהים באירופה (580 מטר מעל האוקיינוס) עם רצפת זכוכית שקופה.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day2-slot3-title" class="text-xs font-bold text-emerald-800 block mb-1">15:00 – עיירת הדייגים Câmara de Lobos וקפה FORTH</span>
+              <p id="day2-slot3-desc" class="text-xs text-slate-600 leading-relaxed">שיטוט במפרץ הסירות הצבעוניות של צ'רצ'יל, הפוך איכותי ב-FORTH Specialty Coffee וארוחת דג אספדה מוקדמת ב-Vila do Peixe.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span id="day2-footer-tip" class="text-slate-600 font-semibold">טיפ בוקר: בדקו את מצלמת הרשת של Pico do Areeiro לפני היציאה מהמלון.</span>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Pico+do+Areeiro+Madeira" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: פיקו דו ארירו</a>
+              <a id="day2-second-map" href="https://www.google.com/maps/search/?api=1&query=Cabo+Girao+Skywalk" target="_blank" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition">מפה: קאבו ז'יראו</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article id="day-3" data-base="funchal" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 3 • 14 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-emerald-200">יום חמישי</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold mt-1">הצוקים הוולקניים של סאו לורנצו (PR8), יקב Blandy's וגני מונטה</h3>
+          </div>
+          <span class="text-xs bg-emerald-200 text-emerald-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">אגרת SIMplifica: €15.00 (PR8)</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-emerald-800 block mb-1">09:00 – טרק Ponta de São Lourenço (PR8)</span>
+              <p class="text-xs text-slate-600 leading-relaxed">הליכה של כ-8 ק"מ הלוך-חזור עד תצפית Ponta do Furado בקצה המזרחי של האי — מצוקי בזלת אדומים מוקפים באוקיינוס משני הצדדים.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-emerald-800 block mb-1">13:30 – סיור טעימות ביקב Blandy's Wine Lodge</span>
+              <p class="text-xs text-slate-600 leading-relaxed">סיור מודרך במרתפי החביות ההיסטוריים בלב פונשל וטעימת יינות מדיירה בני 10–20 שנה (יש להזמין שעה מראש).</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-emerald-800 block mb-1">15:30 – רכבל מונטה, גנים טרופיים וקפה Greenhouse</span>
+              <p class="text-xs text-slate-600 leading-relaxed">עלייה ברכבל אל גני Monte Palace, הפוך בחממת הזכוכית Greenhouse Coffee Roaster וירידה במזחלות הקש המסורתיות.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-600 font-semibold">בערב: ארוחת שף מעולה ב-Armazém do Sal או ÁKUA (בהזמנה מראש).</span>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=PR8+Vereda+da+Ponta+de+Sao+Lourenco" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: PR8</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Monte+Palace+Tropical+Garden" target="_blank" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition">מפה: גני מונטה</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 4 (PR9 CALDEIRAO VERDE & SANTANA) -->
+      <article id="day-4" data-base="funchal" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="day4-header-bar" class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 4 • 16 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-emerald-200">יום שבת</span>
+            </div>
+            <h3 id="day4-title" class="text-lg sm:text-xl font-bold mt-1">שוק שבת בבוקר, הקדרה הירוקה (PR9), סנטנה ותצפית Guindaste</h3>
+          </div>
+          <span id="day4-top-badge" class="text-xs bg-emerald-200 text-emerald-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">אגרת SIMplifica: €15.00 (PR9)</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day4-slot1-title" class="text-xs font-bold text-emerald-800 block mb-1">08:00 שוק שבת + 09:30 טרק הקדרה הירוקה (PR9)</span>
+              <p id="day4-slot1-desc" class="text-xs text-slate-600 leading-relaxed">קפיצה קצרה לשוק האיכרים של פונשל עם הפתיחה ב-08:00, ונסיעה של 35 דקות ל-PR9 (סלוט 09:30–10:00): 12 ק"מ מישוריים דרך 4 מנהרות למפל בגובה 100 מ'.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-emerald-800 block mb-1">14:00 – בתי הקש של סנטנה וצהריים על הצוק</span>
+              <p class="text-xs text-slate-600 leading-relaxed">ביקור בבתי המשולש המסורתיים של Santana (Casas Típicas) וארוחת צהריים מול האוקיינוס באחוזת היין Quinta do Furão.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day4-slot3-title" class="text-xs font-bold text-emerald-800 block mb-1">16:30 – תצפית Miradouro do Guindaste ולינה</span>
+              <p id="day4-slot3-desc" class="text-xs text-slate-600 leading-relaxed">עצירה במרפסת השקופה של פאיאל (Faial) מול צוקי הצפון הפראיים וחזרה ללילה רביעי ואחרון בפונשל.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span id="day4-footer-tip" class="text-slate-600 font-semibold">טיפ: הביאו פנס ראש/טלפון עבור 4 המנהרות ב-PR9. בערב שבת — אווירה נהדרת בעיר העתיקה של פונשל!</span>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Queimadas+Forestry+Park+Madeira" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: חניון PR9</a>
+              <a id="day4-hotel-map" href="https://www.google.com/maps/search/?api=1&query=Socalco+Nature+Calheta" target="_blank" class="hidden bg-teal-700 hover:bg-teal-800 text-white font-bold px-3 py-1.5 rounded-lg transition">ניווט לבסיס 2</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article id="day-5" data-base="west" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-teal-800 to-cyan-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 5 • 17 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-cyan-200">יום ראשון</span>
+            </div>
+            <h3 id="day5-title" class="text-lg sm:text-xl font-bold mt-1">מעבר רגוע לחוף הדרום-מערבי, פונטה דו סול וקליית Gato Legal</h3>
+          </div>
+          <span id="day5-stay-badge" class="text-xs bg-amber-400 text-amber-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">לינה: Socalco Nature Calheta</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day5-slot1-title" class="text-xs font-bold text-teal-800 block mb-1">09:30 – הפוך בוקר ב-The Studio וצ'ק-אאוט מפונשל</span>
+              <p id="day5-slot1-desc" class="text-xs text-slate-600 leading-relaxed">בוקר נינוח במרכז פונשל, הפוך של שיבולת שועל/שקדים ב-The Studio או Motya, פינוי חדרים ויציאה מערבה לאורך החוף.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">12:00 – עיירת השמש Ponta do Sol ומפל הרכב</span>
+              <p class="text-xs text-slate-600 leading-relaxed">שיטוט בסמטאות הצבעוניות של פונטה דו סול ונסיעה מתחת למפל המפורסם Cascata dos Anjos הנופל ישירות על כביש החוף הישן.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day5-slot3-title" class="text-xs font-bold text-teal-800 block mb-1">15:00 – צ'ק-אין ב-Calheta וקפה ב-Gato Legal</span>
+              <p id="day5-slot3-desc" class="text-xs text-slate-600 leading-relaxed">הגעה למלון הבוטיק בקליהטה (לילות 5–7), ירידה לחוף לקפה ספיישלטי של בית הקלייה המקומי Gato Legal וערב שקט מול הים.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-600 font-semibold">יום רגוע ללא אגרות מסלולים — מושלם להטענת מצברים, בריכה או שיט דולפינים ממרינת קליהטה.</span>
+            <div class="flex gap-2">
+              <a id="day5-hotel-map" href="https://www.google.com/maps/search/?api=1&query=Socalco+Nature+Calheta" target="_blank" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-3 py-1.5 rounded-lg transition">ניווט לבסיס 2</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Gato+Legal+Coffee+Calheta" target="_blank" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: Gato Legal</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 6 -->
+      <article id="day-6" data-base="west" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-teal-800 to-cyan-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 6 • 17 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-cyan-200">יום ראשון</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold mt-1">רשת לאבדות רבאסל: 25 המעיינות, מפל ריסקו ו-Alecrim (10 ק"מ)</h3>
+          </div>
+          <span class="text-xs bg-emerald-200 text-emerald-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">אגרת SIMplifica: €18.00 (Rabaçal)</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">08:30 – כניסה לרשת רבאסל (PR6 + PR6.1)</span>
+              <p class="text-xs text-slate-600 leading-relaxed">20 דקות נסיעה מקליהטה. סלוט בוקר 08:30–09:00. ירידה רגלית (ללא שאטל) למפל Risco הגבוה וללגונה של 25 המעיינות (25 Fontes).</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">11:30 – שדרוג הכושר: Levada do Alecrim</span>
+              <p class="text-xs text-slate-600 leading-relaxed">כרטיס Rabaçal מכסה גם את שביל Alecrim השקט והקסום המוביל לבריכת הטורקיז Dona Beja — סה"כ כ-10 ק"מ מרהיבים של יער ומפלים.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">15:00 – חוף החול הזהוב בקליהטה ומנוחה</span>
+              <p class="text-xs text-slate-600 leading-relaxed">חזרה למרינה של קליהטה, הפוך של אחר הצהריים ב-Gato Legal, טבילה במפרץ השקט ושקיעה במרפסת המלון.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-600 font-semibold">טיפ: הביאו פנס ראש/טלפון טעון עבור מנהרת המים הארוכה בדרך חזרה מרבאסל.</span>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Rabacal+25+Fontes+Madeira" target="_blank" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: חניון רבאסל</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 7 -->
+      <article id="day-7" data-base="west" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-teal-800 to-cyan-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 7 • 18 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-cyan-200">יום שני</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold mt-1">לאבדת הארזים (PR14), יער פאנאל המיסטי, בריכות פורטו מוניז וסיישל</h3>
+          </div>
+          <span class="text-xs bg-emerald-200 text-emerald-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">אגרת SIMplifica: €7.50 (PR14)</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">09:00 – טרק Levada dos Cedros (PR14) ופאנאל</span>
+              <p class="text-xs text-slate-600 leading-relaxed">הליכה של 8.5–10 ק"מ הלוך-חזור בלב יער הלאוריסילבה העתיק (סלוט 09:00 ב-SIMplifica), ובסיומה שיטוט חופשי (חינם) בין עצי הער הענקיים של פאנאל.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">13:30 – בריכות הלבה של Porto Moniz</span>
+              <p class="text-xs text-slate-600 leading-relaxed">ירידה צפונה אל הבריכות הוולקניות הטבעיות המתמלאות במי האוקיינוס הצלולים (באוקטובר המים בשיא החום השנתי — כ-22 מעלות!).</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-teal-800 block mb-1">16:00 – חוף החול השחור בסיישל (Seixal)</span>
+              <p class="text-xs text-slate-600 leading-relaxed">נסיעה לאורך כביש הצוקים הצפוני המרהיב אל חוף Seixal השחור והדרמטי מוקף מפלים ירוקים.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-600 font-semibold">חלופה קולינרית בצפון: טעימות יין וארוחת צהריים ביקב Quinta do Barbusano בסאו ויסנטה (בהזמנה מראש).</span>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Fanal+Forest+Madeira" target="_blank" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: יער פאנאל</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Porto+Moniz+Natural+Pools" target="_blank" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition">מפה: פורטו מוניז</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 8 -->
+      <article id="day-8" data-base="west" class="day-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="day-header-badge text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">יום 8 • 19 באוקטובר 2027</span>
+              <span class="day-weekday-badge text-xs font-semibold text-emerald-200">יום שלישי</span>
+            </div>
+            <h3 id="day8-title" class="text-lg sm:text-xl font-bold mt-1">בוקר רגוע, הפוך אחרון, תצפית Garajau והמראה הביתה (16:40)</h3>
+          </div>
+          <span id="day8-flight-badge" class="text-xs bg-amber-400 text-amber-950 font-bold px-2.5 py-1 rounded-lg self-start sm:self-center">יום טיסה (המראה 16:40)</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day8-slot1-title" class="text-xs font-bold text-emerald-800 block mb-1">09:00 – הפוך בוקר ב-Gato Legal ופינוי חדרים</span>
+              <p id="day8-slot1-desc" class="text-xs text-slate-600 leading-relaxed">ארוחת בוקר אחרונה מול האוקיינוס, קפיצה לקפה ספיישלטי אחרון בקליהטה וצ'ק-אאוט נינוח בסביבות 10:30–11:00.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day8-slot2-title" class="text-xs font-bold text-emerald-800 block mb-1">11:45 – תצפית פסל ישו (Cristo Rei de Garajau)</span>
+              <p id="day8-slot2-desc" class="text-xs text-slate-600 leading-relaxed">נסיעה מזרחה לכיוון השדה ועצירה בתצפית המרהיבה של פסל ישו ב-Garajau המשקיפה על המצוק והאוקיינוס.</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <span id="day8-slot3-title" class="text-xs font-bold text-emerald-800 block mb-1">14:10 – הגעה לשדה התעופה והחזרת הרכב</span>
+              <p id="day8-slot3-desc" class="text-xs text-slate-600 leading-relaxed">הגעה מסודרת לשדה התעופה כריסטיאנו רונאלדו, החזרת הרכב השכור בזמן (כשעתיים וחצי לפני הטיסה) ועלייה לטיסה ב-16:40 הביתה.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-500 font-semibold">עצירה קלה לצהריים בדרך: עיירת החוף מאשיקו (Machico) במרחק 10 דקות בלבד מהשדה.</span>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Cristo+Rei+Garajau" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg transition">מפה: תצפית Garajau</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Madeira+Airport" target="_blank" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition">מפה: שדה התעופה</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: BOUTIQUE HOTELS, WINERIES & COFFEE ==================== -->
+    <section id="tab-boutique-food" class="tab-content hidden space-y-6">
+
+      <!-- Interactive Boutique Hotel Selector -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-black text-emerald-700 uppercase tracking-wider">התאמה אישית למלונות בוטיק אינטימיים</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">בחרו את מלונות הבוטיק שלכם (הלו"ז והמפות מסתנכרנים אוטומטית)</h2>
+        </div>
+
+        <!-- Base 1 -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-black text-emerald-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white inline-flex items-center justify-center text-xs">1</span>
+            <span id="hotel-base1-heading">בסיס 1: פונשל (לילות 1–4) — לחצו לבחירה:</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div onclick="selectHotel(1, 'Three House Hotel', 'Three+House+Hotel+Funchal', this)" class="hotel-1-card hotel-card-selected cursor-pointer border-2 border-slate-200 rounded-xl p-4 transition">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-black text-emerald-700">✓ נבחר כרגע</span>
+                <span class="text-xs bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-full">עיצוב + רופטופ</span>
+              </div>
+              <h4 class="font-black text-slate-900">Three House Hotel</h4>
+              <p class="text-xs text-slate-600 mt-1">מלון בוטיק אורבני ומסוגנן מעל שוק האיכרים בפונשל עם בריכת אינפיניטי על הגג ונוף מרהיב לנמל.</p>
+            </div>
+
+            <div onclick="selectHotel(1, 'Castanheiro Boutique Hotel', 'Castanheiro+Boutique+Hotel+Funchal', this)" class="hotel-1-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 transition hover:border-emerald-400">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-semibold text-slate-400">לחצו לבחירה</span>
+                <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded-full">היסטורי + ספא</span>
+              </div>
+              <h4 class="font-black text-slate-900">Castanheiro Boutique Hotel</h4>
+              <p class="text-xs text-slate-600 mt-1">שילוב של 5 מבנים היסטוריים משומרים בלב העיר העתיקה, בריכה פנורמית על הגג וספא מפנק.</p>
+            </div>
+
+            <div onclick="selectHotel(1, 'Quinta da Casa Branca', 'Quinta+da+Casa+Branca+Funchal', this)" class="hotel-1-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 transition hover:border-emerald-400">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-semibold text-slate-400">לחצו לבחירה</span>
+                <span class="text-xs bg-teal-100 text-teal-900 font-bold px-2 py-0.5 rounded-full">גן בוטני פרטי</span>
+              </div>
+              <h4 class="font-black text-slate-900">Quinta da Casa Branca</h4>
+              <p class="text-xs text-slate-600 mt-1">מלון אחוזה יוקרתי ואינטימי החבוי בתוך גנים טרופיים פרטיים ושקטים ברובע הלידו.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Base 2 -->
+        <div class="space-y-3 pt-4 border-t border-slate-100">
+          <h3 class="text-sm font-black text-teal-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-teal-700 text-white inline-flex items-center justify-center text-xs">2</span>
+            <span id="hotel-base2-heading">בסיס 2: מחוץ לפונשל (לילות 5–7) — לחצו לבחירה:</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div onclick="selectHotel(2, 'Socalco Nature Calheta', 'Socalco+Nature+Calheta', this)" class="hotel-2-card hotel-card-selected cursor-pointer border-2 border-slate-200 rounded-xl p-4 transition">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-black text-teal-700">✓ נבחר כרגע</span>
+                <span class="text-xs bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-full">כרמים + קולינריה</span>
+              </div>
+              <h4 class="font-black text-slate-900">Socalco Nature Calheta</h4>
+              <p class="text-xs text-slate-600 mt-1">אחוזת בוטיק חקלאית של השף אוקטביו פרייטס מעל מפרץ קליהטה, עם כרמים, סדנאות בישול ונוף לאוקיינוס.</p>
+            </div>
+
+            <div onclick="selectHotel(2, 'Saccharum Resort & Spa', 'Saccharum+Resort+Calheta', this)" class="hotel-2-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 transition hover:border-teal-400">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-semibold text-slate-400">לחצו לבחירה</span>
+                <span class="text-xs bg-cyan-100 text-cyan-900 font-bold px-2 py-0.5 rounded-full">קו ראשון לים</span>
+              </div>
+              <h4 class="font-black text-slate-900">Saccharum (Savoy Signature)</h4>
+              <p class="text-xs text-slate-600 mt-1">ריזורט עיצובי על קו המים של קליהטה בהשראת קני הסוכר, עם בריכות אינפיניטי וספא איורוודי.</p>
+            </div>
+
+            <div onclick="selectHotel(2, 'Estalagem da Ponta do Sol', 'Estalagem+da+Ponta+do+Sol', this)" class="hotel-2-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 transition hover:border-teal-400">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-semibold text-slate-400">לחצו לבחירה</span>
+                <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded-full">על קצה הצוק</span>
+              </div>
+              <h4 class="font-black text-slate-900">Estalagem da Ponta do Sol</h4>
+              <p class="text-xs text-slate-600 mt-1">מלון בוטיק מינימליסטי ורומנטי התלוי על צוק מעל האוקיינוס בעיירה שטופת השמש פונטה דו סול.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialty Coffee Roasteries Section -->
+      <div class="bg-gradient-to-br from-stone-900 via-amber-950 to-stone-900 text-white rounded-2xl p-5 sm:p-6 shadow-md space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="text-xs font-black text-amber-400 uppercase tracking-wider">Third Wave Coffee • ברמת נומנה / צאצוס</span>
+            <h2 class="text-xl sm:text-2xl font-black mt-0.5">מפת קפה הספיישלטי ובתי הקלייה של מדיירה</h2>
+            <p class="text-xs text-stone-300 mt-1">מותאם להפוך / Flat White עם חלב שיבולת שועל (Oat) או שקדים (Almond) ופולי Single Origin.</p>
+          </div>
+          <div class="bg-white/10 border border-amber-400/30 px-3.5 py-2 rounded-xl text-xs">
+            <span class="text-amber-300 font-bold block">להזמנה בפורטוגזית:</span>
+            <span>"Um Flat White com leite de <strong>aveia</strong> (שיבולת שועל) / <strong>amêndoa</strong> (שקדים)"</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-amber-300 text-sm">The Studio Coffee</h4>
+                <span class="text-[11px] bg-emerald-800/80 text-emerald-200 px-2 py-0.5 rounded-md">פונשל (ימים 1–5)</span>
+              </div>
+              <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">ספיישלטי ברמה הגבוהה בעיר: פולי Single Origin מתחלפים, חליטות V60 מדויקות והקצפה מושלמת לצד בראנץ' מעולה.</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=The+Studio+Specialty+Coffee+Funchal" target="_blank" class="text-center text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 py-1.5 rounded-lg transition">ניווט ב-Google Maps</a>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-amber-300 text-sm">Gato Legal Coffee Roastery</h4>
+                <span class="text-[11px] bg-teal-800/80 text-teal-200 px-2 py-0.5 rounded-md">קליהטה (ימים 5–8)</span>
+              </div>
+              <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">בית קלייה מקומי (Micro-roastery) עם קיוסק ספיישלטי ממש על קו המים בקליהטה — דקה הליכה מבסיס הלינה השני!</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Gato+Legal+Coffee+Calheta" target="_blank" class="text-center text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 py-1.5 rounded-lg transition">ניווט ב-Google Maps</a>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-amber-300 text-sm">Motya & Maia Coffee</h4>
+                <span class="text-[11px] bg-emerald-800/80 text-emerald-200 px-2 py-0.5 rounded-md">פונשל (ימים 1–5)</span>
+              </div>
+              <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">שני בתי קפה מעולים במרכז פונשל: Motya המינימליסטי (ברחוב Rua João Tavira) ו-Maia עם מכונת Faema E61 קלאסית.</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Motya+Coffee+Shop+Funchal" target="_blank" class="text-center text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 py-1.5 rounded-lg transition">ניווט ל-Motya</a>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-amber-300 text-sm">Greenhouse & FORTH</h4>
+                <span class="text-[11px] bg-emerald-800/80 text-emerald-200 px-2 py-0.5 rounded-md">מונטה + קאמרה</span>
+              </div>
+              <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">Greenhouse בחממת הזכוכית במונטה (יום 3) ו-FORTH בעיירת הדייגים קאמרה דו לובוס (יום 2).</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Greenhouse+Coffee+Roaster+Monte+Funchal" target="_blank" class="text-center text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 py-1.5 rounded-lg transition">ניווט ל-Greenhouse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wineries & Chef Dining -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-black text-rose-700 uppercase tracking-wider">קולינריה ויינות מדיירה</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">מסעדות שף ויקבים מומלצים (כולל כפתורי הזמנה ישירים)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">חובה להזמין מראש</span>
+                <span class="text-[11px] font-bold text-emerald-800 dyn-day-date" data-day-index="0">יום 1 • 12/10</span>
+              </div>
+              <h4 class="font-black text-slate-900">Kampo by Chef Júlio Pereira</h4>
+              <p class="text-xs text-slate-600 mt-1">מסעדת שף מודרנית ותוססת במרכז פונשל עם מטבח פתוח, טאפאס יצירתיים ובשרים מיושנים.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/search?q=Kampo+Madeira+Funchal+reservations" target="_blank" class="flex-1 text-center text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white py-1.5 rounded-lg transition">הזמנת שולחן</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Kampo+Funchal+Madeira" target="_blank" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">מפה</a>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">חובה להזמין מראש</span>
+                <span class="text-[11px] font-bold text-emerald-800 dyn-day-date" data-day-index="1">יום 2 • 13/10</span>
+              </div>
+              <h4 class="font-black text-slate-900">Vila do Peixe (קאמרה דו לובוס)</h4>
+              <p class="text-xs text-slate-600 mt-1">בוחרים דג טרי מהדלפק והוא נצלה על גריל מול המפרץ — דג האספדה (Espada) הטוב באי.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/search?q=Vila+do+Peixe+Camara+de+Lobos+reservations" target="_blank" class="flex-1 text-center text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white py-1.5 rounded-lg transition">הזמנת שולחן</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Vila+do+Peixe+Camara+de+Lobos" target="_blank" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">מפה</a>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">מומלץ לשריין סיור</span>
+                <span class="text-[11px] font-bold text-emerald-800 dyn-day-date" data-day-index="2">יום 3 • 14/10</span>
+              </div>
+              <h4 class="font-black text-slate-900">יקב Blandy's Wine Lodge</h4>
+              <p class="text-xs text-slate-600 mt-1">סיור במרתפי היין ההיסטוריים של פונשל (מ-1811) וטעימות יין מדיירה מיושן.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.blandyswinelodge.com/" target="_blank" class="flex-1 text-center text-xs font-bold bg-amber-700 hover:bg-amber-800 text-white py-1.5 rounded-lg transition">הזמנת סיור</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Blandys+Wine+Lodge+Funchal" target="_blank" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">מפה</a>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">חובה להזמין מראש</span>
+                <span class="text-[11px] font-bold text-emerald-800 dyn-day-date" data-day-index="2">יום 3 • 14/10</span>
+              </div>
+              <h4 class="font-black text-slate-900">Armazém do Sal (פונשל)</h4>
+              <p class="text-xs text-slate-600 mt-1">מחסן מלח מהמאה ה-19 שהפך למסעדת פיין-דיינינג אינטימית ורומנטית במרכז פונשל.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/search?q=Armazem+do+Sal+Funchal+reservations" target="_blank" class="flex-1 text-center text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white py-1.5 rounded-lg transition">הזמנת שולחן</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Armazem+do+Sal+Funchal" target="_blank" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">מפה</a>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">מומלץ לשריין שולחן</span>
+                <span class="text-[11px] font-bold text-emerald-800 dyn-day-date" data-day-index="3">יום 4 • 15/10</span>
+              </div>
+              <h4 class="font-black text-slate-900">אחוזת היין Quinta do Furão (סנטנה)</h4>
+              <p class="text-xs text-slate-600 mt-1">ארוחת צהריים מול צוקי הצפון הפראיים מוקפת כרמים אחרי טרק PR9 הקדרה הירוקה.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.quintadofurao.com/" target="_blank" class="flex-1 text-center text-xs font-bold bg-amber-700 hover:bg-amber-800 text-white py-1.5 rounded-lg transition">אתר והזמנה</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Quinta+do+Furao+Santana+Madeira" target="_blank" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">מפה</a>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">חובה להזמין מראש</span>
+                <span class="text-[11px] font-bold text-emerald-800 dyn-day-date" data-day-index="6">יום 7 • 18/10</span>
+              </div>
+              <h4 class="font-black text-slate-900">יקב Quinta do Barbusano (צפון)</h4>
+              <p class="text-xs text-slate-600 mt-1">סיור כרמים וטעימות יין יבש משובח עם ארוחת טאפאס/אספדה מול הרי סאו ויסנטה.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/search?q=Quinta+do+Barbusano+Madeira+booking" target="_blank" class="flex-1 text-center text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white py-1.5 rounded-lg transition">תיאום טעימות</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Quinta+do+Barbusano+Sao+Vicente" target="_blank" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">מפה</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRAILS & SIMPLIFICA ==================== -->
+    <section id="tab-trails" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl border-2 border-emerald-600/30 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-black text-emerald-700 uppercase tracking-wider">מדריך הזמנה רשמי • IFCN Madeira</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">צ'יט-שיט אישי להזמנת המסלולים שלכם ב-SIMplifica</h2>
+            <p id="simplifica-total-summary" class="text-xs text-slate-600 mt-1">סה"כ עלות פרטנית לכל 5 ימי ההליכה: <strong class="text-emerald-800">€73.50 לאדם</strong> (חיסכון של €31.50 לאדם לעומת כרטיס 7 ימים ב-€105!).</p>
+          </div>
+          <a href="https://simplifica.madeira.gov.pt/" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black px-4 py-2.5 rounded-xl shadow-sm transition text-center shrink-0">
+            מעבר לפורטל SIMplifica ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
+            <strong class="text-amber-950 font-black block mb-1">סדר הפעולות אם בוחרים PR1 + PR1.2 + שאטל:</strong>
+            <p class="text-slate-700 leading-relaxed"><strong>שלב 1:</strong> מזמינים ב-<code>SIMplifica</code> את <strong>PR1 Full (€18)</strong> לסלוט <code>08:30–09:00</code> + כרטיס <strong>PR1.2 (€15)</strong> לירידה ל-Achada do Teixeira. <strong>שלב 2:</strong> מתאמים שאטל (<em>Pico to Pico Transfer</em>) עם איסוף מפונשל ב-<code>07:30</code> (כדי להגיע לסלוט של 08:30) ואיסוף חזור ב-<code>13:45–14:00</code>.</p>
+          </div>
+          <div class="bg-slate-100 border border-slate-200 p-3.5 rounded-xl">
+            <strong class="text-slate-900 font-black block mb-1">מתי ואיך מזמינים (ורשת ביטחון):</strong>
+            <p class="text-slate-700 leading-relaxed">מזמינים <strong>1–3 שבועות לפני הטיסה</strong> מהבית (בשעות הערב, כשהשרתים פנויים) עם מספרי דרכון, ועושים <strong>צילום מסך (Screenshot) לכל QR</strong> כי בהרים אין קליטה סלולרית.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full dyn-day-date" data-day-index="1">יום 2 • 14/10</span>
+              <span id="simplifica-pr1-price" class="text-xs font-black text-emerald-800">€18.00 לאדם</span>
+            </div>
+            <h4 id="simplifica-pr1-title" class="font-black text-slate-900">PR 1 — Vereda do Areeiro (Full Route)</h4>
+            <p id="simplifica-pr1-desc" class="text-xs text-slate-600"><strong>מה לבחור באתר:</strong> כרטיס מלא (Full Route) לפתיחת השער ב-Pedra Rija ולהמשיך בחופשיות 8–10 ק"מ הלוך-חזור. <strong>סלוט:</strong> <code>08:30 – 09:00</code>.</p>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full dyn-day-date" data-day-index="2">יום 3 • 15/10</span>
+              <span class="text-xs font-black text-emerald-800">€15.00 לאדם</span>
+            </div>
+            <h4 class="font-black text-slate-900">PR 8 — Ponta de São Lourenço</h4>
+            <p class="text-xs text-slate-600"><strong>מה לבחור באתר:</strong> מסלול PR 8 (כ-8 ק"מ הלוך-חזור בחצי האי המזרחי). <strong>סלוט:</strong> <code>09:00 – 09:30</code>.</p>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full dyn-day-date" data-day-index="3">יום 4 • 16/10</span>
+              <span class="text-xs font-black text-emerald-800">€15.00 לאדם</span>
+            </div>
+            <h4 class="font-black text-slate-900">PR 9 — Levada do Caldeirão Verde</h4>
+            <p class="text-xs text-slate-600"><strong>מה לבחור באתר:</strong> מסלול PR 9 ("הקדרה הירוקה", כ-12 ק"מ מישוריים ומפל 100 מ'). <strong>סלוט:</strong> <code id="simplifica-pr9-slot">09:30 – 10:00</code> (אחרי שוק שבת ב-08:00).</p>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full dyn-day-date" data-day-index="5">יום 6 • 18/10</span>
+              <span class="text-xs font-black text-teal-800">€18.00 לאדם</span>
+            </div>
+            <h4 class="font-black text-slate-900">Rabaçal Network (PR 6 / 6.1 / 6.2)</h4>
+            <p class="text-xs text-slate-600"><strong>מה לבחור באתר:</strong> כרטיס רשת רבאסל (25 המעיינות + מפל ריסקו + Alecrim — כ-10 ק"מ). <strong>סלוט:</strong> <code>08:30 – 09:00</code>.</p>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full dyn-day-date" data-day-index="6">יום 7 • 19/10</span>
+              <span class="text-xs font-black text-teal-800">€7.50 לאדם</span>
+            </div>
+            <h4 class="font-black text-slate-900">PR 14 — Levada dos Cedros (+ פאנאל)</h4>
+            <p class="text-xs text-slate-600"><strong>מה לבחור באתר:</strong> מסלול PR 14 (8.5–10 ק"מ ביער העתיק). שיטוט חופשי סביב לגונת פאנאל חינם. <strong>סלוט:</strong> <code>09:00 – 09:30</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MASTER BOOKING TABLE & WEBCAMS ==================== -->
+    <section id="tab-bookings-gear" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 bg-slate-900 text-white">
+          <h2 id="master-table-heading" class="text-lg sm:text-xl font-black">לוח הזמנות מרוכז לפי ימים ותאריכים (8 ימים / 7 לילות)</h2>
+          <p class="text-xs text-slate-300 mt-0.5">כל מה שצריך לשריין מראש מסודר לפי הימים המדויקים של הטיול שלכם</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-black border-b border-slate-200">
+              <tr>
+                <th class="p-3">יום ותאריך</th>
+                <th class="p-3">מסלול הליכה (SIMplifica)</th>
+                <th class="p-3">אטרקציה / יקב / קפה</th>
+                <th class="p-3">ערב / ארוחה להזמנה</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-3 font-black text-emerald-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="0">יום 1 • 13/10 (ד')</span></td>
+                <td id="table-day1-trail" class="p-3 text-slate-400">אין מסלול (נחיתה 17:00)</td>
+                <td class="p-3 text-slate-600">איסוף רכב + העיר העתיקה</td>
+                <td id="table-day1-dinner" class="p-3 font-bold text-slate-800">Olivia / Kampo (19:30)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-emerald-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="1">יום 2 • 14/10 (ה')</span></td>
+                <td id="table-day2-trail" class="p-3 font-bold text-emerald-800">PR1 Full (סלוט 08:30 • €18)</td>
+                <td id="table-day2-attr" class="p-3 text-slate-600">קאבו ז'יראו + קפה FORTH</td>
+                <td class="p-3 font-bold text-slate-800">Vila do Peixe (קאמרה דו לובוס)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-emerald-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="2">יום 3 • 15/10 (ו')</span></td>
+                <td class="p-3 font-bold text-emerald-800">PR8 סאו לורנצו (סלוט 09:00 • €15)</td>
+                <td class="p-3 text-slate-600">סיור יקב Blandy's + רכבל מונטה</td>
+                <td class="p-3 font-bold text-slate-800">Armazém do Sal / ÁKUA</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-emerald-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="3">יום 4 • 16/10 (ש')</span></td>
+                <td id="table-day4-trail" class="p-3 font-bold text-emerald-800">PR9 הקדרה הירוקה (סלוט 09:30 • €15)</td>
+                <td id="table-day4-attr" class="p-3 text-slate-600">שוק שבת (08:00) + סנטנה + Guindaste</td>
+                <td id="table-day4-dinner" class="p-3 font-bold text-slate-800">לילה 4 בפונשל / ערב חופשי</td>
+              </tr>
+              <tr id="table-row-day5">
+                <td class="p-3 font-black text-teal-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="4">יום 5 • 17/10 (א')</span></td>
+                <td class="p-3 text-slate-400">אין מסלול (יום רגוע במערב)</td>
+                <td id="table-day5-attr" class="p-3 text-slate-600">פונטה דו סול + Gato Legal + מעבר למערב</td>
+                <td class="p-3 font-bold text-slate-800">ארוחת שף ב-Socalco / קליהטה</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-teal-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="5">יום 6 • 18/10 (ב')</span></td>
+                <td class="p-3 font-bold text-teal-800">Rabaçal Network (סלוט 08:30 • €18)</td>
+                <td class="p-3 text-slate-600">25 המעיינות + ריסקו + Alecrim</td>
+                <td class="p-3 text-slate-600">מסעדת דגים במרינה של קליהטה</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-teal-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="6">יום 7 • 19/10 (ג')</span></td>
+                <td class="p-3 font-bold text-teal-800">PR14 Cedros (סלוט 09:00 • €7.50)</td>
+                <td class="p-3 text-slate-600">פאנאל + פורטו מוניז + חוף סיישל</td>
+                <td class="p-3 text-slate-600">ערב רגוע במלון הבוטיק</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-black text-emerald-900 whitespace-nowrap"><span class="dyn-table-date" data-day-index="7">יום 8 • 20/10 (ד')</span></td>
+                <td id="table-day8-trail" class="p-3 text-slate-400">אין מסלול (המראה 16:40)</td>
+                <td id="table-day8-attr" class="p-3 text-slate-600">Gato Legal + תצפית Garajau + רכב ב-14:10</td>
+                <td class="p-3 text-slate-400">טיסה הביתה</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Webcams & Packing Checklist -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-black text-slate-900">📹 מצלמות רשת חיות (NetMadeira) — לבדוק כל בוקר</h3>
+          <p class="text-xs text-slate-600">במדיירה מזג האוויר משתנה מעמק לעמק. אם פסגה אחת מעוננת, מחליפים יום!</p>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <a href="https://www.netmadeira.com/webcams-madeira/pico-do-areeiro" target="_blank" class="bg-slate-100 hover:bg-emerald-50 border border-slate-200 p-2.5 rounded-xl text-xs font-bold text-slate-800 text-center transition">מצלמת Pico do Areeiro ↗</a>
+            <a href="https://www.netmadeira.com/webcams-madeira/ponta-de-sao-lourenco" target="_blank" class="bg-slate-100 hover:bg-emerald-50 border border-slate-200 p-2.5 rounded-xl text-xs font-bold text-slate-800 text-center transition">מצלמת São Lourenço ↗</a>
+            <a href="https://www.netmadeira.com/webcams-madeira/paul-da-serra" target="_blank" class="bg-slate-100 hover:bg-emerald-50 border border-slate-200 p-2.5 rounded-xl text-xs font-bold text-slate-800 text-center transition">מצלמת רבאסל / פאנאל ↗</a>
+            <a href="https://www.netmadeira.com/webcams-madeira/porto-moniz" target="_blank" class="bg-slate-100 hover:bg-emerald-50 border border-slate-200 p-2.5 rounded-xl text-xs font-bold text-slate-800 text-center transition">מצלמת Porto Moniz ↗</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <h3 class="text-base font-black text-slate-900">🎒 ציוד חובה לתיק היום שלכם</h3>
+          <ul class="text-xs text-slate-700 space-y-1.5">
+            <li>✅ <strong>נעלי הליכה עם אחיזת סוליה טובה:</strong> המדרגות בלאבדות רטובות וחלקלקות.</li>
+            <li>✅ <strong>שיטת השכבות + מעיל גשם קל:</strong> 23° בחוף לעומת 13° ורוח בפסגות.</li>
+            <li>✅ <strong>פנס ראש / פנס טלפון טעון:</strong> חובה ל-4 המנהרות ב-PR9 ולמנהרת רבאסל.</li>
+            <li>✅ <strong>צילומי מסך של כל 5 כרטיסי ה-QR מ-SIMplifica:</strong> אין קליטה סלולרית בהרים.</li>
+          </ul>
+        </div>
+      </div>
+  </main>
+
+  <script>
+    let currentNightSplit = '4-3';
+    let currentPr1Mode = 'outback';
+    let selectedHotel1Name = 'Three House Hotel';
+    let selectedHotel2Name = 'Socalco Nature Calheta';
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('tab-inactive');
+      });
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      activeBtn.classList.remove('tab-inactive');
+      activeBtn.classList.add('tab-active');
+    }
+
+    // Switch PR1 Mode (Out-and-back vs Full PR1+PR1.2 with Shuttle vs Car+Taxi)
+    function setPr1Mode(mode) {
+      currentPr1Mode = mode;
+      const btnOutback = document.getElementById('pr1-btn-outback');
+      const btnShuttle = document.getElementById('pr1-btn-shuttle');
+      const btnTaxi = document.getElementById('pr1-btn-taxi');
+
+      const inactiveClass = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100 transition';
+      const activeClass = 'text-xs font-black px-3 py-1.5 rounded-lg bg-emerald-700 text-white shadow-sm transition';
+
+      btnOutback.className = inactiveClass;
+      btnShuttle.className = inactiveClass;
+      btnTaxi.className = inactiveClass;
+
+      if (mode === 'outback') {
+        btnOutback.className = activeClass;
+        document.getElementById('day2-title').textContent = 'מעל העננים: פיקו דו ארירו (PR1 Full), מצוק קאבו ז\'יראו וקאמרה דו לובוס';
+        document.getElementById('day2-top-badge').textContent = 'אגרת SIMplifica: €18.00 (PR1 Full)';
+        document.getElementById('day2-slot1-title').textContent = '08:30 – רכס Pico do Areeiro (כרטיס PR1 Full)';
+        document.getElementById('day2-slot1-desc').textContent = 'תצפית Ninho da Manta, ירידה ל"מדרגות לגן עדן" ומעבר השער האלקטרוני ב-Pedra Rija להמשך הליכה של 8–10 ק"מ הלוך-חזור וחזרה ישר לרכב החונה.';
+        document.getElementById('day2-slot2-title').textContent = '13:30 – מרפסת הזכוכית Cabo Girão';
+        document.getElementById('day2-slot2-desc').textContent = 'עצירה באחד מצוקי הים הגבוהים באירופה (580 מטר מעל האוקיינוס) עם רצפת זכוכית שקופה.';
+        document.getElementById('day2-slot3-title').textContent = '15:00 – עיירת הדייגים Câmara de Lobos וקפה FORTH';
+        document.getElementById('day2-slot3-desc').textContent = 'שיטוט במפרץ הסירות הצבעוניות של צ\'רצ\'יל, הפוך איכותי ב-FORTH Specialty Coffee וארוחת דג אספדה מוקדמת ב-Vila do Peixe.';
+        document.getElementById('day2-footer-tip').textContent = 'טיפ בוקר: בדקו את מצלמת הרשת של Pico do Areeiro לפני היציאה מהמלון.';
+        document.getElementById('day2-second-map').href = 'https://www.google.com/maps/search/?api=1&query=Cabo+Girao+Skywalk';
+        document.getElementById('day2-second-map').textContent = 'מפה: קאבו ז\'יראו';
+
+        document.getElementById('simplifica-total-summary').innerHTML = 'סה"כ עלות פרטנית לכל 5 ימי ההליכה: <strong class="text-emerald-800">€73.50 לאדם</strong> (חיסכון של €31.50 לאדם לעומת כרטיס 7 ימים ב-€105!).';
+        document.getElementById('simplifica-pr1-price').textContent = '€18.00 לאדם';
+        document.getElementById('simplifica-pr1-title').textContent = 'PR 1 — Vereda do Areeiro (Full Route)';
+        document.getElementById('simplifica-pr1-desc').innerHTML = '<strong>מה לבחור באתר:</strong> כרטיס מלא (Full Route) לפתיחת השער ב-Pedra Rija ולהמשיך בחופשיות 8–10 ק"מ הלוך-חזור. <strong>סלוט:</strong> <code>08:30 – 09:00</code>.';
+        document.getElementById('table-day2-trail').textContent = 'PR1 Full (סלוט 08:30 • €18)';
+        document.getElementById('table-day2-attr').textContent = 'קאבו ז\'יראו + קפה FORTH';
+      } else if (mode === 'shuttle') {
+        btnShuttle.className = activeClass;
+        document.getElementById('day2-title').textContent = 'הטרק המלא מפסגה לפסגה (PR1 + PR1.2 • 10.5 ק"מ) עם שאטל מפונשל';
+        document.getElementById('day2-top-badge').textContent = 'SIMplifica: €33 (PR1 + PR1.2) + שאטל';
+        document.getElementById('day2-slot1-title').textContent = '07:30 איסוף שאטל מפונשל ← סלוט 08:30 ב-PR1';
+        document.getElementById('day2-slot1-desc').textContent = 'הרכב נשאר במלון! השאטל מוריד אתכם ב-Pico do Areeiro בדיוק לסלוט של 08:30. חוצים את כל הרכס אל פסגת Pico Ruivo ויורדים ב-PR1.2 אל Achada do Teixeira (כ-5 שעות).';
+        document.getElementById('day2-slot2-title').textContent = '13:45 – איסוף שאטל מ-Achada do Teixeira חזרה למלון';
+        document.getElementById('day2-slot2-desc').textContent = 'חשוב לתאם מראש את שעת האיסוף מול חברת השאטל (Pico to Pico Transfer) בהתאם לסלוט שקבעתם ב-SIMplifica. הגעה למלון בפונשל סביב 14:30.';
+        document.getElementById('day2-slot3-title').textContent = '16:00 – הפוך של אחר הצהריים וקאמרה דו לובוס';
+        document.getElementById('day2-slot3-desc').textContent = 'מנוחה קצרה במלון, קפה ספיישלטי ב-The Studio ונסיעה קצרה של 12 דקות לארוחת דג אספדה במפרץ Vila do Peixe.';
+        document.getElementById('day2-footer-tip').textContent = 'זכרו: קודם מזמינים סלוט 08:30 ב-SIMplifica (PR1 + PR1.2) ומיד מתאמים את שעות האיסוף עם חברת השאטל!';
+        document.getElementById('day2-second-map').href = 'https://www.google.com/maps/search/?api=1&query=Achada+do+Teixeira+Madeira';
+        document.getElementById('day2-second-map').textContent = 'מפה: נקודת סיום PR1.2';
+
+        document.getElementById('simplifica-total-summary').innerHTML = 'סה"כ עלות פרטנית לכל המסלולים (כולל PR1 + PR1.2): <strong class="text-emerald-800">€88.50 לאדם</strong> (עדיין זול יותר מכרטיס 7 ימים ב-€105!).';
+        document.getElementById('simplifica-pr1-price').textContent = '€33.00 לאדם (2 כרטיסים)';
+        document.getElementById('simplifica-pr1-title').textContent = 'PR 1 Full (€18) + PR 1.2 (€15)';
+        document.getElementById('simplifica-pr1-desc').innerHTML = '<strong>מה לבחור באתר:</strong> 1) כרטיס <code>PR1 Full</code> לסלוט <code>08:30–09:00</code> + 2) כרטיס <code>PR1.2</code> לירידה ל-Achada do Teixeira (סלוט <code>12:00–12:30</code>). לתאם שאטל בהתאם!';
+        document.getElementById('table-day2-trail').textContent = 'PR1 Full + PR1.2 (סלוט 08:30 • €33)';
+        document.getElementById('table-day2-attr').textContent = 'הזמנת שאטל Pico-to-Pico (07:30 / 13:45)';
+      } else {
+        btnTaxi.className = activeClass;
+        document.getElementById('day2-title').textContent = 'הטרק המלא מפסגה לפסגה (PR1 + PR1.2 • 10.5 ק"מ) עם רכב + מונית';
+        document.getElementById('day2-top-badge').textContent = 'SIMplifica: €33 (PR1 + PR1.2) + מונית';
+        document.getElementById('day2-slot1-title').textContent = '08:15 – חניה ב-Pico do Areeiro וסלוט 08:30';
+        document.getElementById('day2-slot1-desc').textContent = 'מגיעים ברכב השכור לחניון Pico do Areeiro, נכנסים בסלוט 08:30 עם כרטיס PR1 Full והולכים את כל הרכס עד פסגת Pico Ruivo ומשם יורדים ב-PR1.2 אל Achada do Teixeira.';
+        document.getElementById('day2-slot2-title').textContent = '13:45 – מונית מ-Achada do Teixeira חזרה לרכב';
+        document.getElementById('day2-slot2-desc').textContent = 'בסיום המסלול לוקחים מונית מקומית שתואמה מראש (כ-35–40 דקות נסיעה, €35–45) חזרה לחניון Pico do Areeiro לאסוף את הרכב שלכם.';
+        document.getElementById('day2-slot3-title').textContent = '15:30 – מרפסת Cabo Girão וארוחת ערב בקאמרה דו לובוס';
+        document.getElementById('day2-slot3-desc').textContent = 'יורדים ברכב מההרים אל תצפית הזכוכית של Cabo Girão ומסיימים בארוחת דגים במפרץ של קאמרה דו לובוס.';
+        document.getElementById('day2-footer-tip').textContent = 'טיפ חשוב: בקשו מהקבלה במלון ערב קודם לתאם נהג מונית לשעה 13:45 ב-Achada do Teixeira (אין שם מוניות עומדות קבוע).';
+        document.getElementById('day2-second-map').href = 'https://www.google.com/maps/search/?api=1&query=Achada+do+Teixeira+Madeira';
+        document.getElementById('day2-second-map').textContent = 'מפה: נקודת סיום PR1.2';
+
+        document.getElementById('simplifica-total-summary').innerHTML = 'סה"כ עלות פרטנית לכל המסלולים (כולל PR1 + PR1.2): <strong class="text-emerald-800">€88.50 לאדם</strong> (עדיין זול יותר מכרטיס 7 ימים ב-€105!).';
+        document.getElementById('simplifica-pr1-price').textContent = '€33.00 לאדם (2 כרטיסים)';
+        document.getElementById('simplifica-pr1-title').textContent = 'PR 1 Full (€18) + PR 1.2 (€15)';
+        document.getElementById('simplifica-pr1-desc').innerHTML = '<strong>מה לבחור באתר:</strong> 1) כרטיס <code>PR1 Full</code> לסלוט <code>08:30–09:00</code> + 2) כרטיס <code>PR1.2</code> לירידה ל-Achada do Teixeira (סלוט <code>12:00–12:30</code>). לתאם מונית חזרה לרכב!';
+        document.getElementById('table-day2-trail').textContent = 'PR1 Full + PR1.2 (סלוט 08:30 • €33)';
+        document.getElementById('table-day2-attr').textContent = 'תיאום מונית מ-Achada לרכב (13:45) + קאבו ז\'יראו';
+      }
+    }
+
+    // Switch Night Split between 4+3, 3+4, and 3+3 (6 nights including PR9)
+    function setNightSplit(splitMode) {
+      currentNightSplit = splitMode;
+      const btn43 = document.getElementById('split-btn-4-3');
+      const btn34 = document.getElementById('split-btn-3-4');
+      const btn33 = document.getElementById('split-btn-3-3');
+      const day4Card = document.getElementById('day-4');
+      const day4Header = document.getElementById('day4-header-bar');
+      const day5Card = document.getElementById('day-5');
+      const tableRowDay5 = document.getElementById('table-row-day5');
+
+      btn43.className = 'text-xs font-bold px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition';
+      btn34.className = 'text-xs font-bold px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition';
+      btn33.className = 'text-xs font-bold px-3 py-1.5 rounded-lg text-amber-200 hover:bg-white/10 transition';
+
+      if (splitMode === '4-3') {
+        btn43.className = 'text-xs font-black px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 shadow-sm transition';
+        day5Card.classList.remove('hidden');
+        if (tableRowDay5) tableRowDay5.classList.remove('hidden');
+
+        if (document.getElementById('endDateInput').value === '2027-10-19') {
+          document.getElementById('endDateInput').value = '2027-10-20';
+        }
+
+        document.getElementById('tab-itinerary-label').textContent = 'תוכנית יומית (8 ימים)';
+        document.getElementById('master-table-heading').textContent = 'לוח הזמנות מרוכז לפי ימים ותאריכים (8 ימים / 7 לילות)';
+        document.getElementById('hero-split-desc').textContent = 'מסלול 8 ימים (7 לילות) המשלב 4 לילות במרכז ההיסטורי של פונשל ו-3 לילות בחוף הדרום-מערבי השמשי, 5 מסלולי הליכה מובחרים (8–12 ק"מ ביום כולל הקדרה הירוקה PR9), יקבים ומפת קפה ספיישלטי.';
+        document.getElementById('hero-base1-label').textContent = 'טיסת הלוך (לילות 1–4):';
+        document.getElementById('hero-base2-label').textContent = 'בסיס 2 (לילות 5–7):';
+        document.getElementById('hotel-base1-heading').textContent = 'בסיס 1: פונשל (לילות 1–4) — לחצו לבחירה:';
+        document.getElementById('hotel-base2-heading').textContent = 'בסיס 2: מחוץ לפונשל (לילות 5–7) — לחצו לבחירה:';
+        document.getElementById('filter-btn-all').textContent = 'כל 8 הימים';
+        document.getElementById('filter-btn-funchal').textContent = 'בסיס 1: פונשל (ימים 1–4)';
+        document.getElementById('filter-btn-west').textContent = 'בסיס 2: קליהטה והמערב (ימים 5–8)';
+
+        day4Card.dataset.base = 'funchal';
+        day4Header.className = 'bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        document.getElementById('day4-top-badge').textContent = 'אגרת SIMplifica: €15.00 (PR9)';
+        document.getElementById('day4-slot3-title').textContent = '16:30 – תצפית Miradouro do Guindaste ולינה בפונשל';
+        document.getElementById('day4-slot3-desc').textContent = 'עצירה במרפסת השקופה של פאיאל (Faial) מול צוקי הצפון הפראיים וחזרה ללילה רביעי ואחרון בפונשל.';
+        document.getElementById('day4-hotel-map').classList.add('hidden');
+
+        document.getElementById('day5-title').textContent = 'מעבר רגוע לחוף הדרום-מערבי, פונטה דו סול וקליית Gato Legal';
+        document.getElementById('day5-stay-badge').textContent = 'לינה: ' + selectedHotel2Name;
+        document.getElementById('day5-slot1-title').textContent = '09:30 – הפוך בוקר ב-The Studio וצ\'ק-אאוט מפונשל';
+        document.getElementById('day5-slot1-desc').textContent = 'בוקר נינוח במרכז פונשל, הפוך של שיבולת שועל/שקדים ב-The Studio או Motya, פינוי חדרים ויציאה מערבה לאורך החוף.';
+        document.getElementById('day5-slot3-title').textContent = '15:00 – צ\'ק-אין ב-Calheta וקפה ב-Gato Legal';
+        document.getElementById('day5-slot3-desc').textContent = 'הגעה למלון הבוטיק בקליהטה (לילות 5–7), ירידה לחוף לקפה ספיישלטי של בית הקלייה המקומי Gato Legal וערב שקט מול הים.';
+        document.getElementById('table-day4-dinner').textContent = 'לילה 4 בפונשל / ערב חופשי';
+        document.getElementById('table-day5-attr').textContent = 'מעבר למערב + פונטה דו סול + Gato Legal';
+      } else if (splitMode === '3-4') {
+        btn34.className = 'text-xs font-black px-3 py-1.5 rounded-lg bg-teal-400 text-slate-950 shadow-sm transition';
+        day5Card.classList.remove('hidden');
+        if (tableRowDay5) tableRowDay5.classList.remove('hidden');
+
+        if (document.getElementById('endDateInput').value === '2027-10-19') {
+          document.getElementById('endDateInput').value = '2027-10-20';
+        }
+
+        document.getElementById('tab-itinerary-label').textContent = 'תוכנית יומית (8 ימים)';
+        document.getElementById('master-table-heading').textContent = 'לוח הזמנות מרוכז לפי ימים ותאריכים (8 ימים / 7 לילות)';
+        document.getElementById('hero-split-desc').textContent = 'מסלול 8 ימים (7 לילות) המשלב 3 לילות במרכז ההיסטורי של פונשל ו-4 לילות של שמש ושלווה בחוף הדרום-מערבי (קליהטה), 5 מסלולי הליכה מובחרים (8–12 ק"מ ביום כולל הקדרה הירוקה PR9), יקבים ומפת קפה ספיישלטי.';
+        document.getElementById('hero-base1-label').textContent = 'טיסת הלוך (לילות 1–3):';
+        document.getElementById('hero-base2-label').textContent = 'בסיס 2 (לילות 4–7):';
+        document.getElementById('hotel-base1-heading').textContent = 'בסיס 1: פונשל (לילות 1–3) — לחצו לבחירה:';
+        document.getElementById('hotel-base2-heading').textContent = 'בסיס 2: מחוץ לפונשל (לילות 4–7) — לחצו לבחירה:';
+        document.getElementById('filter-btn-all').textContent = 'כל 8 הימים';
+        document.getElementById('filter-btn-funchal').textContent = 'בסיס 1: פונשל (ימים 1–3)';
+        document.getElementById('filter-btn-west').textContent = 'בסיס 2: קליהטה והמערב (ימים 4–8)';
+
+        day4Card.dataset.base = 'west';
+        day4Header.className = 'bg-gradient-to-r from-teal-800 to-cyan-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        document.getElementById('day4-top-badge').textContent = 'PR9 (€15) + מעבר ל: ' + selectedHotel2Name;
+        document.getElementById('day4-slot3-title').textContent = '16:30 – תצפית Guindaste ומעבר מערבה לקליהטה';
+        document.getElementById('day4-slot3-desc').textContent = 'עצירה במרפסת השקופה של פאיאל ונסיעה דרך המנהרות הצפוניות ישירות אל בסיס הלינה השני בקליהטה (לילות 4–7).';
+        document.getElementById('day4-hotel-map').classList.remove('hidden');
+
+        document.getElementById('day5-title').textContent = 'יום שמש רגוע במערב: פונטה דו סול, בריכה וקפה ב-Gato Legal';
+        document.getElementById('day5-stay-badge').textContent = 'לילה 2 ב: ' + selectedHotel2Name;
+        document.getElementById('day5-slot1-title').textContent = '09:30 – בוקר איטי מול האוקיינוס והפוך ב-Gato Legal';
+        document.getElementById('day5-slot1-desc').textContent = 'מתעוררים מול הים בקליהטה בלי לארוז מזוודות, יורדים לקפה ספיישלטי ב-Gato Legal ונהנים מהשקט של החוף הדרום-מערבי.';
+        document.getElementById('day5-slot3-title').textContent = '15:00 – בריכה, חוף החול הזהוב או שיט דולפינים';
+        document.getElementById('day5-slot3-desc').textContent = 'אחר צהריים של מנוחה מלאה בריזורט בקליהטה (לילה 5 מתוך 7) לפני ימי ההליכה של רבאסל ופאנאל.';
+        document.getElementById('table-day4-dinner').textContent = 'צ\'ק-אין וערב ראשון בקליהטה';
+        document.getElementById('table-day5-attr').textContent = 'יום מנוחה ושמש בקליהטה + פונטה דו סול';
+      } else {
+        // 3+3 Mode (7 Days / 6 Nights including PR9 on Transition Day 4)
+        btn33.className = 'text-xs font-black px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 shadow-sm transition';
+        day5Card.classList.add('hidden');
+        if (tableRowDay5) tableRowDay5.classList.add('hidden');
+
+        // Adjust end date to 6 nights (e.g., 13/10 -> 19/10)
+        const startVal = document.getElementById('startDateInput').value;
+        if (startVal) {
+          const sDate = new Date(startVal + 'T12:00:00');
+          sDate.setDate(sDate.getDate() + 6);
+          document.getElementById('endDateInput').value = sDate.toISOString().split('T')[0];
+        }
+
+        document.getElementById('tab-itinerary-label').textContent = 'תוכנית יומית (7 ימים)';
+        document.getElementById('master-table-heading').textContent = 'לוח הזמנות מרוכז לפי ימים ותאריכים (7 ימים / 6 לילות • כולל PR9)';
+        document.getElementById('hero-split-desc').textContent = 'מסלול מרוכז ומדויק של 7 ימים (6 לילות: 3 בפונשל + 3 בקליהטה) הכולל את כל 5 מסלולי העל — עם שילוב טרק הקדרה הירוקה (PR9) וסנטנה ביום המעבר מפונשל למערב!';
+        document.getElementById('hero-base1-label').textContent = 'טיסת הלוך (לילות 1–3):';
+        document.getElementById('hero-base2-label').textContent = 'בסיס 2 (לילות 4–6):';
+        document.getElementById('hotel-base1-heading').textContent = 'בסיס 1: פונשל (לילות 1–3) — לחצו לבחירה:';
+        document.getElementById('hotel-base2-heading').textContent = 'בסיס 2: מחוץ לפונשל (לילות 4–6) — לחצו לבחירה:';
+        document.getElementById('filter-btn-all').textContent = 'כל 7 הימים';
+        document.getElementById('filter-btn-funchal').textContent = 'בסיס 1: פונשל (ימים 1–3)';
+        document.getElementById('filter-btn-west').textContent = 'בסיס 2: קליהטה והמערב (ימים 4–7)';
+
+        day4Card.dataset.base = 'west';
+        day4Header.className = 'bg-gradient-to-r from-teal-800 to-cyan-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        document.getElementById('day4-top-badge').textContent = 'PR9 (€15) + מעבר ל: ' + selectedHotel2Name;
+        document.getElementById('day4-slot3-title').textContent = '16:30 – תצפית Guindaste ומעבר מערבה לקליהטה';
+        document.getElementById('day4-slot3-desc').textContent = 'עצירה במרפסת השקופה של פאיאל ונסיעה דרך המנהרות הצפוניות ישירות אל בסיס הלינה השני בקליהטה (לילות 4–6).';
+        document.getElementById('day4-hotel-map').classList.remove('hidden');
+        document.getElementById('table-day4-dinner').textContent = 'צ\'ק-אין וערב ראשון בקליהטה';
+      }
+      updateDates();
+    }
+
+    // Filter Days by Base
+    function filterDays(baseFilter) {
+      document.querySelectorAll('.day-card').forEach(card => {
+        if (currentNightSplit === '3-3' && card.id === 'day-5') {
+          card.classList.add('hidden');
+          return;
+        }
+        if (baseFilter === 'all' || card.dataset.base === baseFilter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.day-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-700', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      if (event && event.target) {
+        event.target.classList.remove('bg-slate-100', 'text-slate-700');
+        event.target.classList.add('bg-emerald-700', 'text-white');
+      }
+    }
+
+    // Interactive Hotel Selection
+    function selectHotel(baseNumber, hotelName, mapQuery, cardEl) {
+      if (baseNumber === 1) {
+        selectedHotel1Name = hotelName;
+        document.querySelectorAll('.hotel-1-card').forEach(c => c.classList.remove('hotel-card-selected'));
+        cardEl.classList.add('hotel-card-selected');
+        document.getElementById('hero-selected-hotel-1').textContent = hotelName;
+        document.getElementById('day1-stay-badge').textContent = 'לינה: ' + hotelName;
+        document.getElementById('day1-hotel-map').href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
+      } else {
+        selectedHotel2Name = hotelName;
+        document.querySelectorAll('.hotel-2-card').forEach(c => c.classList.remove('hotel-card-selected'));
+        cardEl.classList.add('hotel-card-selected');
+        document.getElementById('hero-selected-hotel-2').textContent = hotelName;
+        document.getElementById('day5-stay-badge').textContent = (currentNightSplit === '3-4' ? 'לילה 2 ב: ' : 'לינה: ') + hotelName;
+        document.getElementById('day4-hotel-map').href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
+        document.getElementById('day5-hotel-map').href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
+        if (currentNightSplit === '3-4' || currentNightSplit === '3-3') {
+          document.getElementById('day4-top-badge').textContent = 'PR9 (€15) + מעבר ל: ' + hotelName;
+        }
+      }
+    }
+
+    // Helper: Add/Subtract Minutes from HH:MM
+    function addMinutesToTime(timeStr, minsToAdd) {
+      const [h, m] = timeStr.split(':').map(Number);
+      let total = (h * 60 + m + minsToAdd) % 1440;
+      if (total < 0) total += 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, '0');
+      const nm = String(total % 60).padStart(2, '0');
+      return `${nh}:${nm}`;
+    }
+
+    // Dynamic Date & Flight Time Synchronization
+    function updateDates() {
+      const startVal = document.getElementById('startDateInput').value;
+      const endVal = document.getElementById('endDateInput').value;
+      const arrTime = document.getElementById('arrivalTimeInput').value || '17:00';
+      const depTime = document.getElementById('departureTimeInput').value || '16:40';
+
+      if (!startVal || !endVal) return;
+
+      const startDate = new Date(startVal + 'T12:00:00');
+      const endDate = new Date(endVal + 'T12:00:00');
+      const diffDays = Math.max(1, Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
+      const nights = Math.max(0, diffDays - 1);
+
+      const hebrewMonths = ['בינואר', 'בפברואר', 'במרץ', 'באפריל', 'במאי', 'ביוני', 'ביולי', 'באוגוסט', 'בספטמבר', 'באוקטובר', 'בנובמבר', 'בדצמבר'];
+      const hebrewDays = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'];
+      const shortDays = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
+
+      const fmtShort = (d) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const fmtFull = (d) => `${fmtShort(d)}/${d.getFullYear()}`;
+
+      document.getElementById('header-dates-badge').textContent = `${fmtShort(startDate)} – ${fmtShort(endDate)} (${diffDays} ימים)`;
+      document.getElementById('trip-duration-tag').textContent = `${diffDays} ימים (${nights} לילות)`;
+      document.getElementById('hero-flight-banner').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> מסלול מותאם: ${fmtShort(startDate)} (נחיתה ${arrTime}) עד ${fmtShort(endDate)} (המראה ${depTime})`;
+
+      const airportReturnTime = addMinutesToTime(depTime, -150);
+      document.getElementById('hero-arrival-text').textContent = `נחיתה בפונשל ב-${fmtFull(startDate)} בשעה ${arrTime}.`;
+      document.getElementById('hero-departure-text').textContent = `המראה מפונשל ב-${fmtFull(endDate)} בשעה ${depTime} (הגעה לשדה והחזרת רכב ב-${airportReturnTime}).`;
+
+      // Update Day Cards (1..8, adjusting indices when 3-3 skips day-5)
+      const activeCards = Array.from(document.querySelectorAll('.day-card')).filter(c => !(currentNightSplit === '3-3' && c.id === 'day-5'));
+      activeCards.forEach((card, idx) => {
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + idx);
+        const headerBadge = card.querySelector('.day-header-badge');
+        const weekdayBadge = card.querySelector('.day-weekday-badge');
+        if (headerBadge) {
+          headerBadge.textContent = `יום ${idx + 1} • ${d.getDate()} ${hebrewMonths[d.getMonth()]} ${d.getFullYear()}`;
+        }
+        if (weekdayBadge) {
+          weekdayBadge.textContent = hebrewDays[d.getDay()];
+        }
+      });
+
+      const mapDayIdx = (rawIdx) => (currentNightSplit === '3-3' && rawIdx > 4) ? rawIdx - 1 : rawIdx;
+
+      // Update Dynamic Badges & Table Dates
+      document.querySelectorAll('.dyn-day-date').forEach(el => {
+        const idx = mapDayIdx(parseInt(el.dataset.dayIndex, 10));
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + idx);
+        el.textContent = `יום ${idx + 1} • ${fmtShort(d)}`;
+      });
+
+      document.querySelectorAll('.dyn-table-date').forEach(el => {
+        const idx = mapDayIdx(parseInt(el.dataset.dayIndex, 10));
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + idx);
+        el.textContent = `יום ${idx + 1} • ${fmtShort(d)} (${shortDays[d.getDay()]})`;
+      });
+
+      // Adapt Day 1 to Arrival Time
+      const arrHour = parseInt(arrTime.split(':')[0], 10);
+      const pickupTime = addMinutesToTime(arrTime, 45);
+      const hotelTime = addMinutesToTime(arrTime, 85);
+      const dinnerTime = arrHour < 18 ? addMinutesToTime(arrTime, 210) : addMinutesToTime(arrTime, 150);
+
+      document.getElementById('day1-title').textContent = `נחיתה בפונשל (${arrTime}), איסוף רכב וערב ראשון בעיר העתיקה`;
+      document.getElementById('day1-slot1-title').textContent = `${pickupTime} – איסוף רכב ונסיעה לפונשל`;
+      if (arrHour < 14) {
+        document.getElementById('day1-slot2-title').textContent = `${addMinutesToTime(arrTime, 150)} – שוק האיכרים ופארק סנטה קתרינה`;
+        document.getElementById('day1-slot2-desc').textContent = `מכיוון שנחתתם מוקדם, תוכלו ליהנות מטעימות פירות טרופיים בשוק ותצפית על המפרץ לפני הערב.`;
+      } else {
+        document.getElementById('day1-slot2-title').textContent = `${hotelTime} – שיטוט בין הדלתות המצוירות (Zona Velha)`;
+        document.getElementById('day1-slot2-desc').textContent = `טיול ערב קסום בסמטאות Rua de Santa Maria, טעימת משקה הפונצ'ה המסורתי והיכרות עם האווירה המקומית.`;
+      }
+      document.getElementById('day1-slot3-title').textContent = `${dinnerTime} – ארוחת ערב חגיגית`;
+
+      // Adapt Day 8 to Departure Time
+      const depHour = parseInt(depTime.split(':')[0], 10);
+      document.getElementById('day8-flight-badge').textContent = `יום טיסה (המראה ${depTime})`;
+      document.getElementById('day8-slot3-title').textContent = `${airportReturnTime} – הגעה לשדה התעופה והחזרת הרכב`;
+      document.getElementById('day8-slot3-desc').textContent = `הגעה מסודרת לשדה התעופה כריסטיאנו רונאלדו, החזרת הרכב השכור בזמן (כשעתיים וחצי לפני הטיסה) ועלייה לטיסה ב-${depTime} הביתה.`;
+
+      if (depHour < 12) {
+        document.getElementById('day8-title').textContent = `המראת בוקר הביתה (${depTime}) – נסיעה ישירה לשדה והחזרת רכב`;
+        document.getElementById('day8-slot1-title').textContent = `${addMinutesToTime(depTime, -240)} – צ'ק-אאוט מוקדם וארוחת בוקר`;
+        document.getElementById('day8-slot1-desc').textContent = `התארגנות בוקר מוקדמת במלון (מומלץ לבקש Breakfast Box מהקבלה ערב קודם).`;
+        document.getElementById('day8-slot2-title').textContent = `${addMinutesToTime(depTime, -200)} – נסיעה ישירה לשדה התעופה`;
+        document.getElementById('day8-slot2-desc').textContent = `נסיעה ישירה על הכביש המהיר VR1 אל מתחם החזרת הרכבים בשדה התעופה.`;
+      } else {
+        document.getElementById('day8-title').textContent = `בוקר רגוע, הפוך אחרון, תצפית Garajau והמראה הביתה (${depTime})`;
+        document.getElementById('day8-slot1-title').textContent = `09:00 – הפוך בוקר ב-Gato Legal ופינוי חדרים`;
+        document.getElementById('day8-slot1-desc').textContent = `ארוחת בוקר אחרונה מול האוקיינוס, קפיצה לקפה ספיישלטי אחרון בקליהטה וצ'ק-אאוט נינוח בסביבות 10:30–11:00.`;
+        document.getElementById('day8-slot2-title').textContent = `${addMinutesToTime(depTime, -295)} – תצפית פסל ישו (Cristo Rei de Garajau)`;
+        document.getElementById('day8-slot2-desc').textContent = `נסיעה מזרחה לכיוון השדה ועצירה בתצפית המרהיבה של פסל ישו ב-Garajau המשקיפה על המצוק והאוקיינוס.`;
+      }
+
+      document.getElementById('table-day1-trail').textContent = `אין מסלול (נחיתה ${arrTime})`;
+      document.getElementById('table-day1-dinner').textContent = `Olivia / Kampo (${dinnerTime})`;
+      document.getElementById('table-day8-trail').textContent = `אין מסלול (המראה ${depTime})`;
+      document.getElementById('table-day8-attr').textContent = depHour < 12 ? `החזרת רכב בשדה ב-${airportReturnTime}` : `Gato Legal + Garajau + רכב ב-${airportReturnTime}`;
+    }
+
+    function resetDefaultDates() {
+      document.getElementById('startDateInput').value = '2027-10-13';
+      document.getElementById('endDateInput').value = '2027-10-20';
+      document.getElementById('arrivalTimeInput').value = '17:00';
+      document.getElementById('departureTimeInput').value = '16:40';
+      setPr1Mode('outback');
+      setNightSplit('4-3');
+      updateDates();
+    }
+
+    window.addEventListener('DOMContentLoaded', updateDates);
+  </script>
+</body>
+</html>

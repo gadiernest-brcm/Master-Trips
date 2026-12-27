@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>הדולומיטים | לוח החלטות ותכנון משפחתי (5–12/9/2027)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Heebo', 'sans-serif'] },
+                    colors: {
+                        alpine: {
+                            pine: '#102A33',
+                            teal: '#0E7490',
+                            glacier: '#E0F2FE',
+                            mist: '#F4F7F8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Heebo', 'sans-serif'; background-color: #F4F7F8; color: #1E293B; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .shadow-card { box-shadow: 0 4px 20px -4px rgba(16, 42, 51, 0.08); }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-600 selection:text-white pb-24">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-bl from-[#102A33] via-[#133A46] to-[#0E7490] text-white pt-6 pb-8 px-4 rounded-b-[2rem] shadow-lg">
+        <div class="max-w-3xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-teal-100 border border-white/15">
+                    <span>🏔️</span>
+                    <span>א׳ 5/9 – א׳ 12/9/2027 • 5–6 נפשות</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                    <span>🍂</span>
+                    <span>חלון סתיו מוקדם • שקיעה ~19:35</span>
+                </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                לוח החלטות ומסלולים בדולומיטים
+            </h1>
+            <p class="mt-1.5 text-sm text-teal-100/90">
+                בחרו בסיס לינה, השוו בין חלופות הטרקים, צפו בתוואי המדויק (קווי / מעגלי) ובחרו מלון לסוף השבוע.
+            </p>
+        </div>
+    </header>
+
+    <!-- Accommodation Base Switcher Card -->
+    <section class="max-w-3xl mx-auto px-4 -mt-5 relative z-20">
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/80">
+            <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold text-slate-500">🏠 בחירת בסיס לינה (א׳ 5/9 – ו׳ 10/9)</span>
+                <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">מעדכן זמני נסיעה אוטומטית</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="base-selector-container"></div>
+        </div>
+    </section>
+
+    <!-- Main Sticky Tabs -->
+    <nav class="sticky top-0 z-30 bg-[#F4F7F8]/95 backdrop-blur-md border-b border-slate-200/80 mt-3">
+        <div class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('itinerary')" id="tab-itinerary" class="tab-btn flex-1 min-w-[92px] py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-[#102A33] text-white shadow-sm">
+                🥾 מסלולים ותוואי
+            </button>
+            <button onclick="switchTab('bookings')" id="tab-bookings" class="tab-btn flex-1 min-w-[92px] py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:bg-slate-200/60">
+                🎟️ חניה והזמנות
+            </button>
+            <button onclick="switchTab('hotels')" id="tab-hotels" class="tab-btn flex-1 min-w-[92px] py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:bg-slate-200/60">
+                🏨 מלון סופ״ש
+            </button>
+            <button onclick="switchTab('shopping')" id="tab-shopping" class="tab-btn flex-1 min-w-[92px] py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:bg-slate-200/60">
+                🛍️ שופינג
+            </button>
+            <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn flex-1 min-w-[92px] py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:bg-slate-200/60">
+                ✅ צ׳ק-ליסט
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-4 pt-4 space-y-5">
+
+        <!-- TAB 1: ITINERARY -->
+        <section id="view-itinerary" class="tab-view space-y-4">
+            <div class="bg-emerald-50/95 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950 flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5">🥾</span>
+                <div class="space-y-1">
+                    <strong class="font-extrabold block">מדריך קריאת התוואי ו-Mapy:</strong>
+                    <p>בכל כרטיס מופיעה כעת <strong>מפת תוואי שלב-אחר-שלב</strong> המפרטת האם המסלול <strong>מעגלי (Loop)</strong> או <strong>קווי (הלוך-חזור)</strong>, מספרי השבילים של CAI/AV1, ונקודות הבקתות בדרך.</p>
+                </div>
+            </div>
+            <div id="itinerary-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 2: BOOKINGS & PARKING -->
+        <section id="view-bookings" class="tab-view hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">🚨</span>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">הזמנות חובה מראש (נפתחות בתחילת מאי)</h2>
+                        <p class="text-xs text-slate-500">ללא הזמנה דיגיטלית המחסום לא ייפתח. מזינים מספר זמני (<code class="bg-slate-100 px-1 rounded">AA000AA</code>) ומעדכנים ביום הנחיתה.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-rose-900">1. Tre Cime di Lavaredo (עבור שלישי 7/9)</span>
+                        <span class="text-[11px] font-bold bg-rose-600 text-white px-2.5 py-0.5 rounded-full">חובה!</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        הגישה לחניון Rifugio Auronzo מוגבלת ל-680 רכבים ביום (~40 אירו ל-12 שעות). מזמינים ב-<strong>pass.auronzo.info</strong> עם פתיחת ההרשמה במאי. חובה לעדכן את מספר הרישוי האמיתי של הרכב השכור עד <strong>23:59 ב-6/9</strong>. (גיבוי: חניה במיזורינה ואוטובוס שאטל).
+                    </p>
+                    <a href="https://pass.auronzo.info" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 hover:underline pt-1">
+                        <span>לאתר ההזמנות הרשמי pass.auronzo.info ↗</span>
+                    </a>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-900">2. Lago di Braies (עבור חמישי 9/9)</span>
+                        <span class="text-[11px] font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-full">09:00–16:00</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        תקנות החניה בתוקף עד <strong>15 בספטמבר</strong>. מזמינים כרטיס <strong>DAY-STAY Ticket</strong> לחניון P4 באתר <strong>pragsparking.com</strong> (יש תיבת סימון ייעודית <em>"I don't know my license plate yet"</em>). <strong>טריק עקיפה:</strong> אם עוברים את מחסום העמק <strong>לפני 09:00 בבוקר</strong>, הכניסה חופשית ללא הזמנה מראש.
+                    </p>
+                    <a href="https://www.pragsparking.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800 hover:underline pt-1">
+                        <span>לאתר ההזמנות הרשמי pragsparking.com ↗</span>
+                    </a>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-extrabold text-slate-900 block">3. שאר המסלולים – ללא הזמנה (כל הקודם זוכה)</span>
+                    <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+                        <li><strong>Lago di Sorapis (שני 6/9):</strong> חניה חינם על שולי הכביש ב-Passo Tre Croci. להגיע עד <strong>08:00 בבוקר</strong>.</li>
+                        <li><strong>Lago Federa (רביעי 8/9):</strong> מגרש חניה חינם ב-Ponte de Rucurto. להגיע עד <strong>08:15 בבוקר</strong>.</li>
+                        <li><strong>Scotter – San Marco / Passo Giau / Cinque Torri / Mietres:</strong> חניות חופשיות ללא צורך בהרשמה.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: WEEKEND HOTELS -->
+        <section id="view-hotels" class="tab-view hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
+                <h2 class="text-base font-extrabold text-slate-900">בחירת מלון לסוף השבוע (שישי 10/9 – ראשון 12/9)</h2>
+                <p class="text-xs text-slate-500 mt-1">לחצו על "סמן כמועדף" כדי לשמור את ההחלטה המשפחתית. בראש הרשימה מופיעים המלונות המשתלמים על הציר שבין הדולומיטים, האאוטלט ושדה התעופה בוונציה.</p>
+                <div id="hotels-list" class="mt-4 space-y-3.5"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SHOPPING -->
+        <section id="view-shopping" class="tab-view hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 space-y-4">
+                <h2 class="text-base font-extrabold text-slate-900">🛍️ נקודות שופינג מומלצות על הציר</h2>
+
+                <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">1. Designer Outlet Noventa di Piave</h3>
+                        <span class="text-[11px] font-bold bg-teal-700 text-white px-2.5 py-0.5 rounded-full">הבחירה המנצחת</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        ממש על כביש A4, <strong>30 דקות מנמל התעופה של ונציה</strong> ובדיוק על הדרך מ-San Vito דרומה. מעל 170 חנויות מותגים (Prada, Gucci, Moncler, Polo, Nike, Salomon, The North Face) בהנחות 30%–70%. פתוח 10:00–20:00.
+                    </p>
+                    <p class="text-xs font-bold text-teal-800">💡 טיפ: הציגו דרכון בעמדת המודיעין לקבלת כרטיס VIP של 10% הנחה נוספת, והחנו קרוב לשער הראשי אם יש מזוודות ברכב.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">2. Corso Italia – קורטינה ד׳אמפצו</h3>
+                        <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">12 דק׳ מ-San Vito</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        המדרחוב היוקרתי של קורטינה – חנויות דגל של ציוד הרים ואופנה אלפינית (Salewa, Dynafit, La Sportiva, Ortovox, Colmar), מעדניות גבינות ויין. שעות פתיחה: פתוח עד 19:30 (חלק מהחנויות סגורות להפסקת צהריים 12:30–15:30).
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">3. קניון ADIGEO – ורונה</h3>
+                        <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">אם ישנים בגארדה</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        קניון ממוזג וענק בכניסה לוורונה (על הציר מאגם גארדה לוונציה) עם 130 חנויות: Zara, Massimo Dutti, Uniqlo, Mango, Sephora, Decathlon ו-Foot Locker.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: CHECKLIST -->
+        <section id="view-checklist" class="tab-view hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">✅ צ׳ק-ליסט משימות וציוד</h2>
+                        <p class="text-xs text-slate-500">הסימונים נשמרים אוטומטית בדפדפן</p>
+                    </div>
+                    <span id="checklist-progress-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-800">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="checklist-progress-bar" class="bg-teal-600 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div id="checklist-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // DATA & CONFIGURATION
+        // =========================================================================
+        const STORAGE_KEY = 'dolomites_sep2027_planner_v7';
+
+        function buildMapyUrl(lat, lon, label, zoom = 14) {
+            return `https://mapy.com/en/turisticka?x=${lon}&y=${lat}&z=${zoom}&source=coor&id=${lon}%2C${lat}&q=${encodeURIComponent(label)}`;
+        }
+
+        const basesConfig = {
+            sanvito: {
+                id: 'sanvito',
+                title: 'San Vito di Cadore',
+                subtitle: 'Via Marcora, 11 (הדירה שמצאת)',
+                badge: 'חניה נוחה לוואן • מחיר משתלם',
+                originMapQuery: 'Via Marcora, 11, 32046 San Vito di Cadore BL, Italy',
+                driveTimes: {
+                    'mon-06': '25 דק׳ (18.2 ק״מ)',
+                    'tue-07-trecime': '52 דק׳ (31.9 ק״מ)',
+                    'tue-07-giau': '25 דק׳ (19.5 ק״מ)',
+                    'tue-07-cristallo': '22 דק׳ (16.4 ק״מ)',
+                    'wed-08': '27 דק׳ (19.9 ק״מ)',
+                    'thu-09-braies': '64 דק׳ (56.7 ק״מ)',
+                    'thu-09-scotter': '5 דק׳ (2.4 ק״מ / ברגל)',
+                    'thu-09-pratopiazza': '65 דק׳ (49.5 ק״מ)',
+                    'thu-09-local': '5 דק׳ (2.4 ק״מ / ברגל)',
+                    'thu-09-mietres': '24 דק׳ (14.6 ק״מ)',
+                    'fri-10-hike': '32 דק׳ (23.1 ק״מ)',
+                    'fri-10-direct': 'ללא מסלול • מעבר ישיר למלון'
+                }
+            },
+            cortina: {
+                id: 'cortina',
+                title: 'צפון קורטינה ד׳אמפצו',
+                subtitle: 'אזור Fiames / Chiave / Alverà',
+                badge: 'חוסך ~10 דק׳ לכל כיוון',
+                originMapQuery: 'Cortina d\'Ampezzo, BL, Italy',
+                driveTimes: {
+                    'mon-06': '16 דק׳ (9.3 ק״מ)',
+                    'tue-07-trecime': '42 דק׳ (23.0 ק״מ)',
+                    'tue-07-giau': '18 דק׳ (11.5 ק״מ)',
+                    'tue-07-cristallo': '12 דק׳ (7.5 ק״מ)',
+                    'wed-08': '18 דק׳ (11.1 ק״מ)',
+                    'thu-09-braies': '54 דק׳ (47.8 ק״מ)',
+                    'thu-09-scotter': '18 דק׳ (13.5 ק״מ)',
+                    'thu-09-pratopiazza': '55 דק׳ (40.5 ק״מ)',
+                    'thu-09-local': '18 דק׳ (13.5 ק״מ)',
+                    'thu-09-mietres': '10 דק׳ (4.5 ק״מ)',
+                    'fri-10-hike': '22 דק׳ (14.2 ק״מ)',
+                    'fri-10-direct': 'ללא מסלול • מעבר ישיר למלון'
+                }
+            }
+        };
+
+        const itineraryDays = [
+            {
+                id: 'sun-05',
+                dayName: 'יום ראשון • 5/9/2027',
+                tag: 'הגעה והתמקמות',
+                tagColor: 'bg-slate-100 text-slate-700',
+                title: 'נחיתה בוונציה, איסוף רכב ונסיעה צפונה',
+                av1Tag: null,
+                routeTypeBadge: '🔄 הקפה קלילה של אגם מוסיגו (1.5 ק״מ)',
+                routeTypeColor: 'bg-sky-50 text-sky-800 border-sky-200',
+                distance: 'נסיעה ~2:00 שע׳',
+                elevation: '1,011 מ׳ (גובה לינה)',
+                duration: 'יום התארגנות',
+                driveKey: null,
+                summary: 'נחיתה בשדה התעופה מרקו פולו (VCE), איסוף הוואן (7 מקומות), נסיעה בכביש A27 צפונה אל בסיס הלינה בדולומיטים, סיבוב שקיעה רגוע סביב אגם מוסיגו הצמוד לדירה והצטיידות ראשונית בסופרמרקט.',
+                routeSteps: [
+                    { step: 'התחלה (1,011 מ׳)', desc: 'הדירה ב-Via Marcora 11 (הליכה של 7 דק׳ אל שפת Lago di Mosigo).' },
+                    { step: 'תוואי ההליכה (מעגלי מישורי)', desc: 'הקפה קלילה של 1.5 ק״מ סביב האגם עם השתקפות של הר Antelao במים.' }
+                ],
+                highlights: [
+                    'לצלם מיד בשדה התעופה את לוחית הרישוי ולעדכן ב-pass.auronzo.info וב-pragsparking.com',
+                    'הצטיידות בסופרמרקט המקומי לקראת ארוחות הבוקר והכריכים לטרקים'
+                ],
+                useBaseDestination: true,
+                mapLabel: 'ניווט אל בסיס הלינה'
+            },
+            {
+                id: 'mon-06',
+                dayName: 'יום שני • 6/9/2027',
+                tag: 'אגם טורקיז חלבי',
+                tagColor: 'bg-cyan-100 text-cyan-800',
+                title: 'Lago di Sorapis (מ-Passo Tre Croci)',
+                av1Tag: 'מזרחית ל-AV1 • אזור Alta Via 3/4',
+                av1IsPart: false,
+                routeTypeBadge: '↔️ קווי (הלוך-חזור על שביל 215)',
+                routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                distance: '11.5 ק״מ (הלוך-חזור)',
+                elevation: '450 מ׳ עלייה',
+                duration: '4–4.5 שע׳',
+                driveKey: 'mon-06',
+                summary: 'טרק אלפיני קלאסי בשביל 215 אל אגם סוראפיס המפורסם בצבע טורקיז-חלבי עז למרגלות מצוקי Punta Sorapis. חוזרים באותה הדרך (לא מומלץ להפוך למעגלי דרך שביל 216 בגלל מצוקים תלולים).',
+                routeSteps: [
+                    { step: '1. התחלה: Passo Tre Croci (1,805 מ׳)', desc: 'עולים על שביל 215 לכיוון מזרח. 2.5 הק״מ הראשונים רחבים וכמעט מישוריים בתוך יער אורנים.' },
+                    { step: '2. קטע המדף והכבלים (3.5–4.5 ק״מ)', desc: 'השביל מטפס בעיקול צפוני סביב הרכס על מדף סלע צר עם כבלי פלדה ומדרגות מתכת נוחות.' },
+                    { step: '3. שיא: Rifugio Vandelli ואגם Sorapis (1,925 מ׳)', desc: 'הגעה לבקתה (5.5 ק״מ) ומיד אחריה שפת האגם. מומלץ להקיף ברגל את הגדה המערבית לתצפיות הטובות ביותר.' },
+                    { step: '4. חזרה: קווית באותו תוואי (שביל 215)', desc: 'חוזרים באותו השביל אל החניה ב-Passo Tre Croci (סה״כ 11.5 ק״מ).' }
+                ],
+                highlights: [
+                    'הגעה לחניון Passo Tre Croci עד 08:00 בבוקר (חניה חינם על שולי הכביש)',
+                    'עצירת קפה/צהריים בבקתת Rifugio Vandelli הצמודה לאגם'
+                ],
+                mapQuery: 'Passo Tre Croci, Cortina d\'Ampezzo, Italy',
+                mapLabel: 'ניווט אל Passo Tre Croci',
+                gpx: {
+                    fileName: '01_Lago_di_Sorapis_Trail215.gpx',
+                    trackName: 'Day 1 - Lago di Sorapis (Trail 215)',
+                    mapyUrl: buildMapyUrl(46.5495, 12.2150, 'Passo Tre Croci - Lago di Sorapis (Trail 215)', 14),
+                    waypoints: [
+                        { name: 'Passo Tre Croci Parking (1805m)', lat: 46.5578, lon: 12.2036, ele: 1805 },
+                        { name: 'Forcella Marcuoira Junction', lat: 46.5562, lon: 12.2245, ele: 1920 },
+                        { name: 'Rifugio Alfonso Vandelli (1926m)', lat: 46.5442, lon: 12.2225, ele: 1926 },
+                        { name: 'Lago di Sorapis Viewpoint (1925m)', lat: 46.5425, lon: 12.2212, ele: 1925 }
+                    ],
+                    points: [
+                        { lat: 46.5578, lon: 12.2036, ele: 1805 },
+                        { lat: 46.5568, lon: 12.2085, ele: 1815 },
+                        { lat: 46.5562, lon: 12.2145, ele: 1835 },
+                        { lat: 46.5565, lon: 12.2210, ele: 1875 },
+                        { lat: 46.5555, lon: 12.2268, ele: 1925 },
+                        { lat: 46.5518, lon: 12.2285, ele: 1965 },
+                        { lat: 46.5480, lon: 12.2265, ele: 1950 },
+                        { lat: 46.5452, lon: 12.2242, ele: 1935 },
+                        { lat: 46.5442, lon: 12.2225, ele: 1926 },
+                        { lat: 46.5425, lon: 12.2212, ele: 1925 },
+                        { lat: 46.5442, lon: 12.2225, ele: 1926 },
+                        { lat: 46.5480, lon: 12.2265, ele: 1950 },
+                        { lat: 46.5555, lon: 12.2268, ele: 1925 },
+                        { lat: 46.5562, lon: 12.2145, ele: 1835 },
+                        { lat: 46.5578, lon: 12.2036, ele: 1805 }
+                    ]
+                }
+            },
+            {
+                id: 'tue-07',
+                dayName: 'יום שלישי • 7/9/2027',
+                tag: 'שיא הטיול (ניתן להחלפה)',
+                tagColor: 'bg-rose-100 text-rose-800',
+                hasSwitch: true,
+                switchKey: 'tueChoice',
+                options: {
+                    trecime: {
+                        shortLabel: '👑 Tre Cime (חובה להזמין חניה)',
+                        title: 'הקפת Tre Cime di Lavaredo + אגם מיזורינה',
+                        av1Tag: 'מזרחית ל-AV1 • אזור Alta Via 4',
+                        av1IsPart: false,
+                        routeTypeBadge: '🔄 מעגלי מלא (נגד כיוון השעון • שביל 101 ו-105)',
+                        routeTypeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                        distance: '10.5 ק״מ (מעגלי)',
+                        elevation: '400 מ׳ עלייה',
+                        duration: '4 שע׳',
+                        driveKey: 'tue-07-trecime',
+                        summary: 'המסלול האייקוני ביותר בדולומיטים: הקפה מעגלית מלאה של שלוש פסגות הענק דרך בקתות Lavaredo ו-Locatelli. בירידה ברכב עוצרים לצהריים על שפת Lago di Misurina.',
+                        routeSteps: [
+                            { step: '1. התחלה: Rifugio Auronzo (2,320 מ׳)', desc: 'יוצאים מזרחה על שביל 101 הרחב והנוח לרגלי הקירות הדרומיים של Tre Cime עד Rifugio Lavaredo (2,344 מ׳).' },
+                            { step: '2. אוכף Forcella Lavaredo (2,454 מ׳)', desc: 'עלייה קצרה לאוכף – כאן נחשפת לראשונה הזווית המפורסמת של שלוש הפסגות מהצד.' },
+                            { step: '3. שיא: Rifugio Locatelli (2,405 מ׳)', desc: 'ממשיכים בשביל 101 אל הבקתה שמול הפנים הצפוניות האייקוניות (מומלץ לעלות 5 דק׳ למערות שמאחורי הבקתה).' },
+                            { step: '4. סגירת המעגל: שביל 105 דרך Malga Langalm', desc: 'יורדים לעמק הירוק של Sorgenti del Rienza ועולים חזרה מערבה דרך בקתת Langalm (2,283 מ׳) אל החניה ב-Auronzo.' }
+                        ],
+                        highlights: [
+                            'חובה להזמין חניה מראש ב-pass.auronzo.info בתחילת מאי',
+                            'כיוון מומלץ: נגד כיוון השעון (דרך Rifugio Lavaredo תחילה) כדי להגיע מול הנוף אל Locatelli'
+                        ],
+                        mapQuery: 'Rifugio Auronzo, Auronzo di Cadore, Italy',
+                        mapLabel: 'ניווט אל Rifugio Auronzo',
+                        gpx: {
+                            fileName: '02A_Tre_Cime_di_Lavaredo_Loop.gpx',
+                            trackName: 'Day 2 - Tre Cime di Lavaredo Loop',
+                            mapyUrl: buildMapyUrl(46.6188, 12.3030, 'Tre Cime di Lavaredo Loop - Rifugio Auronzo', 14),
+                            waypoints: [
+                                { name: 'Rifugio Auronzo (2320m)', lat: 46.6122, lon: 12.2962, ele: 2320 },
+                                { name: 'Rifugio Lavaredo (2344m)', lat: 46.6152, lon: 12.3135, ele: 2344 },
+                                { name: 'Forcella Lavaredo (2454m)', lat: 46.6188, lon: 12.3155, ele: 2454 },
+                                { name: 'Rifugio Locatelli / Dreizinnenhütte (2405m)', lat: 46.6285, lon: 12.3105, ele: 2405 },
+                                { name: 'Malga Langalm (2283m)', lat: 46.6215, lon: 12.2885, ele: 2283 }
+                            ],
+                            points: [
+                                { lat: 46.6122, lon: 12.2962, ele: 2320 },
+                                { lat: 46.6135, lon: 12.3050, ele: 2332 },
+                                { lat: 46.6152, lon: 12.3135, ele: 2344 },
+                                { lat: 46.6188, lon: 12.3155, ele: 2454 },
+                                { lat: 46.6240, lon: 12.3135, ele: 2425 },
+                                { lat: 46.6285, lon: 12.3105, ele: 2405 },
+                                { lat: 46.6265, lon: 12.3010, ele: 2310 },
+                                { lat: 46.6240, lon: 12.2930, ele: 2260 },
+                                { lat: 46.6215, lon: 12.2885, ele: 2283 },
+                                { lat: 46.6165, lon: 12.2895, ele: 2305 },
+                                { lat: 46.6122, lon: 12.2962, ele: 2320 }
+                            ]
+                        }
+                    },
+                    giau: {
+                        shortLabel: '🏔️ Passo Giau – Nuvolau (25 דק׳)',
+                        title: 'חלופה קרובה: Passo Giau ובקתת Nuvolau',
+                        av1Tag: 'Alta Via 1 • מקטע 4–5 (הלב של AV1)',
+                        av1IsPart: true,
+                        routeTypeBadge: '↔️ קווי / חצי-מעגלי (שביל 452 + 439)',
+                        routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                        distance: '9.5 ק״מ',
+                        elevation: '520 מ׳ עלייה',
+                        duration: '3.5–4 שע׳',
+                        driveKey: 'tue-07-giau',
+                        summary: 'חלופה מרהיבה ללא צורך בהזמנת חניה ובחצי מזמן הנסיעה: עולים ממעבר Passo Giau אל בקתת Rifugio Nuvolau היושבת על קצה צוק בגובה 2,575 מ׳ עם תצפית 360 מעלות.',
+                        routeSteps: [
+                            { step: '1. התחלה: חניון Passo Giau (2,236 מ׳)', desc: 'עולים צפון-מערבה בשביל 452 על מדרונות אבן גיר פתוחים מול פסגת Ra Gusela.' },
+                            { step: '2. אוכף Averau (2,413 מ׳)', desc: 'הגעה אל Rifugio Averau וחיבור לתוואי הרשמי של Alta Via 1.' },
+                            { step: '3. שיא: Rifugio Nuvolau (2,575 מ׳)', desc: 'טיפוס של 20 דק׳ על הרכס הרחב (שביל 439) אל הבקתה הוותיקה ביותר בדולומיטים על קצה הצוק.' },
+                            { step: '4. חזרה: באותו תוואי אל Passo Giau', desc: 'יורדים חזרה דרך בקתת Averau אל החניה במעבר ההרים.' }
+                        ],
+                        highlights: [
+                            'ללא צורך בהזמנת חניה מראש – הגעה ל-Passo Giau עד 08:30',
+                            'חלק מרכזי מתוואי Alta Via 1 עם נוף פנורמי למרמולדה, סלה, טופאנה ואנטלאו'
+                        ],
+                        mapQuery: 'Passo di Giau, Colle Santa Lucia, Italy',
+                        mapLabel: 'ניווט אל Passo Giau',
+                        gpx: {
+                            fileName: '02B_Passo_Giau_Nuvolau_AV1.gpx',
+                            trackName: 'Day 2 Alt - Passo Giau to Rifugio Nuvolau',
+                            mapyUrl: buildMapyUrl(46.4945, 12.0480, 'Passo Giau - Rifugio Nuvolau', 14),
+                            waypoints: [
+                                { name: 'Passo Giau Parking (2236m)', lat: 46.4847, lon: 12.0509, ele: 2236 },
+                                { name: 'Forcella Nuvolau / Rifugio Averau (2413m)', lat: 46.5015, lon: 12.0435, ele: 2413 },
+                                { name: 'Rifugio Nuvolau Summit (2575m)', lat: 46.5042, lon: 12.0468, ele: 2575 }
+                            ],
+                            points: [
+                                { lat: 46.4847, lon: 12.0509, ele: 2236 },
+                                { lat: 46.4895, lon: 12.0480, ele: 2295 },
+                                { lat: 46.4955, lon: 12.0450, ele: 2355 },
+                                { lat: 46.5015, lon: 12.0435, ele: 2413 },
+                                { lat: 46.5042, lon: 12.0468, ele: 2575 },
+                                { lat: 46.5015, lon: 12.0435, ele: 2413 },
+                                { lat: 46.4955, lon: 12.0450, ele: 2355 },
+                                { lat: 46.4847, lon: 12.0509, ele: 2236 }
+                            ]
+                        }
+                    },
+                    cristallo: {
+                        shortLabel: '⛰️ רכס Cristallo (22 דק׳)',
+                        title: 'חלופה קרובה: Rio Gere ובקתת Son Forca',
+                        av1Tag: 'מזרחית ל-AV1 • אזור Alta Via 3',
+                        av1IsPart: false,
+                        routeTypeBadge: '↔️ קווי (הלוך-חזור בשביל 203)',
+                        routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                        distance: '10.0 ק״מ',
+                        elevation: '550 מ׳ עלייה',
+                        duration: '4 שע׳',
+                        driveKey: 'tue-07-cristallo',
+                        summary: 'הליכה דרמטית בלב קירות הסלע של הר קריסטאלו מ-Rio Gere אל בקתת Son Forca ותצפיות מרהיבות על עמק אמפצו ורכס הטופאנה.',
+                        routeSteps: [
+                            { step: '1. התחלה: חניון Rio Gere (1,698 מ׳)', desc: 'עולים צפונה בשביל 203 לאורך מסלולי הסקי והיער הפתוח לכיוון רכס קריסטאלו.' },
+                            { step: '2. שיא: Rifugio Son Forca (2,235 מ׳)', desc: 'הגעה לבקתה היושבת באוכף שמתחת לפסגות קריסטאלו ו-Piz Popena.' },
+                            { step: '3. חזרה: קווית באותו תוואי (או ברכבל הכיסאות)', desc: 'יורדים חזרה בשביל 203 אל חניון Rio Gere.' }
+                        ],
+                        highlights: [
+                            '22 דקות נסיעה בלבד מהדירה ב-San Vito, ללא הזמנת חניה',
+                            'אפשרות לקצר חלק מהעלייה באמצעות רכבל הכיסאות Rio Gere – Son Forca'
+                        ],
+                        mapQuery: 'Ristorante Rio Gere, Cortina d\'Ampezzo, Italy',
+                        mapLabel: 'ניווט אל Rio Gere',
+                        gpx: {
+                            fileName: '02C_Rio_Gere_Son_Forca_Cristallo.gpx',
+                            trackName: 'Day 2 Alt - Rio Gere to Rifugio Son Forca',
+                            mapyUrl: buildMapyUrl(46.5600, 12.1885, 'Rio Gere - Rifugio Son Forca', 14),
+                            waypoints: [
+                                { name: 'Rio Gere Parking (1698m)', lat: 46.5517, lon: 12.1900, ele: 1698 },
+                                { name: 'Rifugio Son Forca (2235m)', lat: 46.5685, lon: 12.1865, ele: 2235 }
+                            ],
+                            points: [
+                                { lat: 46.5517, lon: 12.1900, ele: 1698 },
+                                { lat: 46.5570, lon: 12.1885, ele: 1875 },
+                                { lat: 46.5625, lon: 12.1872, ele: 2050 },
+                                { lat: 46.5685, lon: 12.1865, ele: 2235 },
+                                { lat: 46.5625, lon: 12.1872, ele: 2050 },
+                                { lat: 46.5517, lon: 12.1900, ele: 1698 }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                id: 'wed-08',
+                dayName: 'יום רביעי • 8/9/2027',
+                tag: 'קלאסיקת Alta Via 1',
+                tagColor: 'bg-teal-100 text-teal-800',
+                title: 'Lago Federa, מפלי Gores de Federa ו-Croda da Lago',
+                av1Tag: 'Alta Via 1 • מקטע 5–6 (קלאסיקת AV1)',
+                av1IsPart: true,
+                routeTypeBadge: '🔄 מעגלי מלא (שביל 437 -> 434 -> 435)',
+                routeTypeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                distance: '13.0 ק״מ (מעגלי)',
+                elevation: '620 מ׳ עלייה',
+                duration: '5 שע׳',
+                driveKey: 'wed-08',
+                summary: 'עלייה יפהפייה מ-Ponte de Rucurto דרך יערות אשוחים ואחו אלפיני אל Lago Federa – אגם טורקיז-אזמרגד צלול למרגלות מצוקי Croda da Lago, ארוחת צהריים בבקתת Palmieri, וסגירת מעגל דרך Forcella Ambrizzola.',
+                routeSteps: [
+                    { step: '1. התחלה: חניון Ponte de Rucurto (1,708 מ׳)', desc: 'עולים בשביל 437 דרך יער מחטני מוצל ו-Cason de Macina עד להתחברות לשביל 434.' },
+                    { step: '2. Lago Federa ובקתת Palmieri (2,046 מ׳)', desc: 'מגיעים לאגם הפסטורלי למרגלות קירות Croda da Lago (כאן עובר תוואי Alta Via 1).' },
+                    { step: '3. שיא הגובה: Forcella Ambrizzola (2,277 מ׳)', desc: 'ממשיכים דרומה לאורך האגם ועולים לאוכף Ambrizzola לתצפית אדירה על הר Pelmo ו-Civetta.' },
+                    { step: '4. סגירת המעגל: ירידה בשביל 435 (או מפלי Gores)', desc: 'פונים מערבה על שביל 435 דרך אחו פתוח חזרה ל-Ponte de Rucurto (אופציה: לרדת מזרחה דרך קניון המפלים Gores de Federa).' }
+                ],
+                highlights: [
+                    'חניה בחינם במגרש הקטן ב-Ponte de Rucurto – הגעה מומלצת עד 08:15',
+                    'בירידה מומלץ לשלב את קטע מפלי המים וגשרי העץ של Gores de Federa'
+                ],
+                mapQuery: 'Ponte de Rucurto, Cortina d\'Ampezzo, Italy',
+                mapLabel: 'ניווט אל Ponte de Rucurto',
+                gpx: {
+                    fileName: '03_Lago_Federa_Croda_da_Lago_AV1.gpx',
+                    trackName: 'Day 3 - Lago Federa & Croda da Lago Loop (AV1)',
+                    mapyUrl: buildMapyUrl(46.4945, 12.0840, 'Ponte de Rucurto - Lago Federa', 14),
+                    waypoints: [
+                        { name: 'Ponte de Rucurto Parking (1708m)', lat: 46.5059, lon: 12.0788, ele: 1708 },
+                        { name: 'Rifugio Croda da Lago / Palmieri (2046m)', lat: 46.4892, lon: 12.0895, ele: 2046 },
+                        { name: 'Lago Federa South Shore', lat: 46.4865, lon: 12.0888, ele: 2038 },
+                        { name: 'Forcella Ambrizzola (2277m)', lat: 46.4795, lon: 12.0815, ele: 2277 },
+                        { name: 'Gores de Federa Waterfalls', lat: 46.5015, lon: 12.0945, ele: 1780 }
+                    ],
+                    points: [
+                        { lat: 46.5059, lon: 12.0788, ele: 1708 },
+                        { lat: 46.5005, lon: 12.0825, ele: 1820 },
+                        { lat: 46.4945, lon: 12.0865, ele: 1945 },
+                        { lat: 46.4892, lon: 12.0895, ele: 2046 },
+                        { lat: 46.4865, lon: 12.0888, ele: 2038 },
+                        { lat: 46.4825, lon: 12.0845, ele: 2165 },
+                        { lat: 46.4795, lon: 12.0815, ele: 2277 },
+                        { lat: 46.4840, lon: 12.0760, ele: 2110 },
+                        { lat: 46.4920, lon: 12.0755, ele: 1920 },
+                        { lat: 46.5000, lon: 12.0770, ele: 1795 },
+                        { lat: 46.5059, lon: 12.0788, ele: 1708 }
+                    ]
+                }
+            },
+            {
+                id: 'thu-09',
+                dayName: 'יום חמישי • 9/9/2027',
+                tag: 'בחירת מסלול',
+                tagColor: 'bg-indigo-100 text-indigo-800',
+                hasSwitch: true,
+                switchKey: 'thuChoice',
+                options: {
+                    braies: {
+                        shortLabel: '💎 Lago di Braies (הקלאסי)',
+                        title: 'אגם בראייס (Pragser Wildsee) ועמק Grünwald',
+                        av1Tag: 'Alta Via 1 • ק״מ 0 (נקודת ההתחלה הרשמית)',
+                        av1IsPart: true,
+                        routeTypeBadge: '🔄+↔️ שילוב: הקפת האגם (4 ק״מ) + עמק קווי (7 ק״מ)',
+                        routeTypeColor: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+                        distance: '11.0 ק״מ (הקפה + עמק)',
+                        elevation: '280 מ׳ עלייה',
+                        duration: '3.5–4 שע׳',
+                        driveKey: 'thu-09-braies',
+                        summary: 'נקודת הפתיחה הרשמית של Alta Via 1: מקיפים את האגם המפורסם בצבע אזמרגד, וממשיכים בשביל 19 השקט לתוך עמק Grünwald הירוק עד לבקתת האלפים Malga Foresta.',
+                        routeSteps: [
+                            { step: '1. חצי הקפה מערבית (2 ק״מ, מישורי)', desc: 'מתחילים ליד Hotel Lago di Braies (1,496 מ׳) והולכים לאורך הגדה המערבית הרחבה עד הקצה הדרומי (ק״מ 0 של AV1).' },
+                            { step: '2. תוספת עמק Grünwald (שביל 19 – 3.5 ק״מ לכל כיוון)', desc: 'במקום לטפס במצוק התלול של AV1, פונים ימינה בשביל 19 הרחב אל בקתת האלפים Malga Foresta / Grünwaldalm (1,590 מ׳) וחוזרים לאגם.' },
+                            { step: '3. השלמת ההקפה בגדה המזרחית (2 ק״מ)', desc: 'ממשיכים לאורך הגדה המזרחית (כולל מדרגות עץ ותצפיות גבוהות על המים) חזרה לחניה.' }
+                        ],
+                        highlights: [
+                            'הזמנת חניה מראש ב-pragsparking.com (או מעבר במחסום העמק לפני 09:00 בבוקר)',
+                            'השילוב של האגם + העמק נותן מסלול מושלם, מוצל ורגוע ללא טיפוס קשוח'
+                        ],
+                        mapQuery: 'Pragser Wildsee, South Tyrol, Italy',
+                        mapLabel: 'ניווט אל Lago di Braies',
+                        gpx: {
+                            fileName: '04A_Lago_di_Braies_Grunwald_AV1.gpx',
+                            trackName: 'Day 4 - Lago di Braies & Malga Foresta (AV1 Start)',
+                            mapyUrl: buildMapyUrl(46.6915, 12.0750, 'Lago di Braies - Malga Foresta', 14),
+                            waypoints: [
+                                { name: 'Lago di Braies North / Hotel (1496m)', lat: 46.6982, lon: 12.0858, ele: 1496 },
+                                { name: 'South Shore Junction (AV1 Start)', lat: 46.6885, lon: 12.0835, ele: 1502 },
+                                { name: 'Malga Foresta / Grünwaldalm (1590m)', lat: 46.6845, lon: 12.0545, ele: 1590 }
+                            ],
+                            points: [
+                                { lat: 46.6982, lon: 12.0858, ele: 1496 },
+                                { lat: 46.6950, lon: 12.0815, ele: 1498 },
+                                { lat: 46.6915, lon: 12.0810, ele: 1500 },
+                                { lat: 46.6885, lon: 12.0835, ele: 1502 },
+                                { lat: 46.6870, lon: 12.0720, ele: 1530 },
+                                { lat: 46.6855, lon: 12.0620, ele: 1560 },
+                                { lat: 46.6845, lon: 12.0545, ele: 1590 },
+                                { lat: 46.6855, lon: 12.0620, ele: 1560 },
+                                { lat: 46.6885, lon: 12.0835, ele: 1502 },
+                                { lat: 46.6910, lon: 12.0885, ele: 1535 },
+                                { lat: 46.6945, lon: 12.0885, ele: 1515 },
+                                { lat: 46.6982, lon: 12.0858, ele: 1496 }
+                            ]
+                        }
+                    },
+                    scotter: {
+                        shortLabel: '🚠 Scotter – San Marco (5 דק׳)',
+                        title: 'חצר הבית של סן ויטו – Rifugio Scotter ו-San Marco',
+                        av1Tag: 'מזרחית ל-AV1 • למרגלות Sorapis ו-Antelao',
+                        av1IsPart: false,
+                        routeTypeBadge: '↔️ קווי בשילוב רכבל (שביל 226)',
+                        routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                        distance: '9.0 ק״מ (עם רכבל)',
+                        elevation: '480 מ׳ עלייה',
+                        duration: '3.5–4 שע׳',
+                        driveKey: 'thu-09-scotter',
+                        summary: 'המסלול הכי קרוב לדירה! עולים ברכבל הכיסאות Tambres מ-San Vito אל Rifugio Scotter וממשיכים בשביל אלפיני מרהיב אל Rifugio San Marco למרגלות המצוקים האדירים של הר אנטלאו וסוראפיס.',
+                        routeSteps: [
+                            { step: '1. עלייה ברכבל: מ-San Vito אל Rifugio Scotter (1,580 מ׳)', desc: 'לוקחים את רכבל הכיסאות Tambres (או עולים בדרך היער) אל בקתת Scotter.' },
+                            { step: '2. טיפוס בשביל 226 אל Rifugio San Marco (1,823 מ׳)', desc: 'הליכה מרהיבה באחו ובחורש אלפיני למרגלות מצוקי Torre dei Sabbioni ו-Sorapis.' },
+                            { step: '3. חזרה: קווית אל תחנת הרכבל Scotter', desc: 'חוזרים באותה דרך ויורדים ברכבל חזרה לכפר.' }
+                        ],
+                        highlights: [
+                            '5 דקות נסיעה (או הליכה מהדירה) – אפס פקקים, ללא הזמנת חניה ונוף פתוח על כל עמק בויטה'
+                        ],
+                        mapQuery: 'Ski area San Vito, Via Belvedere, San Vito di Cadore, Italy',
+                        mapLabel: 'ניווט אל רכבל Tambres (San Vito)',
+                        gpx: {
+                            fileName: '04D_Scotter_San_Marco_San_Vito.gpx',
+                            trackName: 'Day 4 Alt - Rifugio Scotter to Rifugio San Marco',
+                            mapyUrl: buildMapyUrl(46.4810, 12.2340, 'Rifugio Scotter - Rifugio San Marco', 14),
+                            waypoints: [
+                                { name: 'Rifugio Scotter Palatini (1580m)', lat: 46.4725, lon: 12.2315, ele: 1580 },
+                                { name: 'Rifugio San Marco (1823m)', lat: 46.4895, lon: 12.2365, ele: 1823 }
+                            ],
+                            points: [
+                                { lat: 46.4725, lon: 12.2315, ele: 1580 },
+                                { lat: 46.4765, lon: 12.2330, ele: 1640 },
+                                { lat: 46.4810, lon: 12.2345, ele: 1710 },
+                                { lat: 46.4855, lon: 12.2358, ele: 1775 },
+                                { lat: 46.4895, lon: 12.2365, ele: 1823 },
+                                { lat: 46.4855, lon: 12.2358, ele: 1775 },
+                                { lat: 46.4810, lon: 12.2345, ele: 1710 },
+                                { lat: 46.4765, lon: 12.2330, ele: 1640 },
+                                { lat: 46.4725, lon: 12.2315, ele: 1580 }
+                            ]
+                        }
+                    },
+                    pratopiazza: {
+                        shortLabel: '🌄 Prato Piazza – Monte Specie',
+                        title: 'מרפסת הפנורמה – Prato Piazza ופסגת Monte Specie',
+                        av1Tag: 'אזור Alta Via 3 • תצפית על Tre Cime',
+                        av1IsPart: false,
+                        routeTypeBadge: '↔️ קווי רחב ונוח (שביל 34)',
+                        routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                        distance: '8.2 ק״מ',
+                        elevation: '360 מ׳ עלייה',
+                        duration: '3–3.5 שע׳',
+                        driveKey: 'thu-09-pratopiazza',
+                        summary: 'הליכה נוחה ופתוחה מרמת האחו הגבוהה Prato Piazza (2,000 מ׳) אל פסגת Monte Specie (2,307 מ׳) – אחת מנקודות התצפית המרשימות בדולומיטים מול הצד הצפוני של Tre Cime.',
+                        routeSteps: [
+                            { step: '1. התחלה: רמת Prato Piazza (1,991 מ׳)', desc: 'הולכים מזרחה על דרך העפר הרחבה (שביל 37) עד Rifugio Vallandro (2,040 מ׳).' },
+                            { step: '2. טיפוס לפסגה: שביל 34 אל Monte Specie (2,307 מ׳)', desc: 'פונים דרום-מזרחה ועולים בשביל מפותל ונוח אל הצלב שבפסגה מול הצד הצפוני של Tre Cime.' },
+                            { step: '3. חזרה: קווית באותו תוואי אל Prato Piazza', desc: 'יורדים חזרה באותה הדרך אל הרמה והחניה.' }
+                        ],
+                        highlights: [
+                            'הגעה ברכב לרמה עד 09:30 בבוקר (או באוטובוס שאטל מ-Ponticello) – מתאים מאוד לכל הרמות'
+                        ],
+                        mapQuery: 'Prato Piazza, Braies, South Tyrol, Italy',
+                        mapLabel: 'ניווט אל Prato Piazza',
+                        gpx: {
+                            fileName: '04E_Prato_Piazza_Monte_Specie.gpx',
+                            trackName: 'Day 4 Alt - Prato Piazza to Monte Specie',
+                            mapyUrl: buildMapyUrl(46.6390, 12.2055, 'Prato Piazza - Monte Specie', 14),
+                            waypoints: [
+                                { name: 'Prato Piazza / Plätzwiese (1991m)', lat: 46.6435, lon: 12.1955, ele: 1991 },
+                                { name: 'Monte Specie / Strudelkopf (2307m)', lat: 46.6345, lon: 12.2155, ele: 2307 }
+                            ],
+                            points: [
+                                { lat: 46.6435, lon: 12.1955, ele: 1991 },
+                                { lat: 46.6412, lon: 12.2015, ele: 2070 },
+                                { lat: 46.6388, lon: 12.2075, ele: 2155 },
+                                { lat: 46.6365, lon: 12.2120, ele: 2235 },
+                                { lat: 46.6345, lon: 12.2155, ele: 2307 },
+                                { lat: 46.6365, lon: 12.2120, ele: 2235 },
+                                { lat: 46.6388, lon: 12.2075, ele: 2155 },
+                                { lat: 46.6412, lon: 12.2015, ele: 2070 },
+                                { lat: 46.6435, lon: 12.1955, ele: 1991 }
+                            ]
+                        }
+                    },
+                    local: {
+                        shortLabel: '🏠 מסלול בית: Monte Pelmo (5 דק׳)',
+                        title: 'מסלול בית ללא נהיגה: מרגלות Monte Pelmo ובקתת Città di Fiume',
+                        av1Tag: 'Alta Via 1 • מקטע 6 (המשך דרומה מפדרה)',
+                        av1IsPart: true,
+                        routeTypeBadge: '↔️ קווי מהכפר (שביל 472 / 480)',
+                        routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                        distance: '12.5 ק״מ',
+                        elevation: '620 מ׳ עלייה',
+                        duration: '4.5 שע׳',
+                        driveKey: 'thu-09-local',
+                        summary: 'יום בלי נסיעות ארוכות: יוצאים ממש מקצה San Vito di Cadore (אזור Serdes) בשביל 472/480 אל האחו הפתוח של Rifugio Città di Fiume למרגלות מצוקי הענק של הר פלמו ("כס האלוהים").',
+                        routeSteps: [
+                            { step: '1. התחלה: שכונת Serdes ב-San Vito (1,050 מ׳)', desc: 'עולים מערבה ביער בשביל 472 לכיוון מעבר Forcella Forada.' },
+                            { step: '2. שיא: Rifugio Città di Fiume (1,918 מ׳)', desc: 'מתחברים לתוואי Alta Via 1 (שביל 480) אל הבקתה שמול הקיר הצפוני העצום של Monte Pelmo.' },
+                            { step: '3. חזרה: קווית חזרה אל San Vito', desc: 'יורדים חזרה דרך היער אל שכונת Serdes והדירה.' }
+                        ],
+                        highlights: [
+                            'אפס פקקים ואפס הזמנות חניה – יוצאים ישר מהכפר וחוזרים דרך אגם מוסיגו'
+                        ],
+                        mapQuery: 'Serdes, San Vito di Cadore, BL, Italy',
+                        mapLabel: 'ניווט אל נקודת היציאה ב-San Vito',
+                        gpx: {
+                            fileName: '04B_San_Vito_Citta_di_Fiume_Pelmo.gpx',
+                            trackName: 'Day 4 Alt - San Vito to Rifugio Citta di Fiume',
+                            mapyUrl: buildMapyUrl(46.4495, 12.1550, 'San Vito - Rifugio Citta di Fiume', 13),
+                            waypoints: [
+                                { name: 'San Vito / Serdes Trailhead (1050m)', lat: 46.4625, lon: 12.1920, ele: 1050 },
+                                { name: 'Rifugio Città di Fiume (1918m)', lat: 46.4369, lon: 12.1226, ele: 1918 }
+                            ],
+                            points: [
+                                { lat: 46.4625, lon: 12.1920, ele: 1050 },
+                                { lat: 46.4560, lon: 12.1740, ele: 1320 },
+                                { lat: 46.4485, lon: 12.1550, ele: 1580 },
+                                { lat: 46.4415, lon: 12.1380, ele: 1790 },
+                                { lat: 46.4369, lon: 12.1226, ele: 1918 },
+                                { lat: 46.4415, lon: 12.1380, ele: 1790 },
+                                { lat: 46.4485, lon: 12.1550, ele: 1580 },
+                                { lat: 46.4560, lon: 12.1740, ele: 1320 },
+                                { lat: 46.4625, lon: 12.1920, ele: 1050 }
+                            ]
+                        }
+                    },
+                    mietres: {
+                        shortLabel: '☀️ Rifugio Mietres (24 דק׳)',
+                        title: 'הצד השמשי של אמפצו – Rifugio Mietres ו-Forcella Zumeles',
+                        av1Tag: 'מזרחית ל-AV1 • הצד השמשי של אמפצו',
+                        av1IsPart: false,
+                        routeTypeBadge: '↔️ קווי שטוף שמש (שביל 204)',
+                        routeTypeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                        distance: '11.0 ק״מ',
+                        elevation: '520 מ׳ עלייה',
+                        duration: '4 שע׳',
+                        driveKey: 'thu-09-mietres',
+                        summary: 'מסלול שטוף שמש ושקט מעל קורטינה ד׳אמפצו דרך אחו אלפיני ויערות אורן אל אוכף Forcella Zumeles, עם תצפית פנורמית על רכסי הטופאנה, קריסטאלו וקרודה דה לאגו.',
+                        routeSteps: [
+                            { step: '1. התחלה: חניון Rifugio Mietres (1,710 מ׳)', desc: 'הולכים מזרחה בשביל 204 הרחב והנוח על המדרון הדרומי השמשי.' },
+                            { step: '2. שיא: אוכף Forcella Zumeles (2,072 מ׳)', desc: 'עלייה מתונה אל האוכף שבין רכס Pomagagnon לבין קריסטאלו.' },
+                            { step: '3. חזרה: קווית באותו תוואי אל Rifugio Mietres', desc: 'יורדים חזרה לארוחת צהריים במרפסת השמש של הבקתה.' }
+                        ],
+                        highlights: [
+                            '24 דקות נסיעה בלבד מהדירה ב-San Vito, ללא צורך בהזמנת חניה'
+                        ],
+                        mapQuery: 'Rifugio Mietres, Cortina d\'Ampezzo, Italy',
+                        mapLabel: 'ניווט אל Rifugio Mietres',
+                        gpx: {
+                            fileName: '04C_Rifugio_Mietres_Forcella_Zumeles.gpx',
+                            trackName: 'Day 4 Alt - Rifugio Mietres & Forcella Zumeles',
+                            mapyUrl: buildMapyUrl(46.5605, 12.1710, 'Rifugio Mietres - Forcella Zumeles', 14),
+                            waypoints: [
+                                { name: 'Rifugio Mietres Parking (1710m)', lat: 46.5567, lon: 12.1633, ele: 1710 },
+                                { name: 'Forcella Zumeles (2072m)', lat: 46.5645, lon: 12.1785, ele: 2072 }
+                            ],
+                            points: [
+                                { lat: 46.5567, lon: 12.1633, ele: 1710 },
+                                { lat: 46.5602, lon: 12.1705, ele: 1890 },
+                                { lat: 46.5645, lon: 12.1785, ele: 2072 },
+                                { lat: 46.5602, lon: 12.1705, ele: 1890 },
+                                { lat: 46.5567, lon: 12.1633, ele: 1710 }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                id: 'fri-10',
+                dayName: 'יום שישי • 10/9/2027',
+                tag: 'יום גמיש + מעבר למלון',
+                tagColor: 'bg-amber-100 text-amber-800',
+                hasSwitch: true,
+                switchKey: 'friChoice',
+                options: {
+                    hike: {
+                        shortLabel: '🚡 אופציה א׳: בוקר ב-Cinque Torri',
+                        title: 'רכבל ל-Cinque Torri, אגם Limides ונסיעה למלון',
+                        av1Tag: 'Alta Via 1 • מקטע 4–5 (תחנות המפתח)',
+                        av1IsPart: true,
+                        routeTypeBadge: '🔄 מעגלי עילי עם רכבל (שביל 439 -> 441 -> 425)',
+                        routeTypeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                        distance: '7.5 ק״מ (עם רכבל)',
+                        elevation: '320 מ׳ עלייה',
+                        duration: '3 שע׳ בוקר',
+                        driveKey: 'fri-10-hike',
+                        summary: 'צ׳ק-אאוט בבוקר, נסיעה ל-Baita Bai de Dones, עלייה ברכבל כיסאות אל חמשת מגדלי הסלע (Cinque Torri), הליכה מעגלית קלילה דרך Rifugio Averau ואגם Limides וירידה בצהריים למלון.',
+                        routeSteps: [
+                            { step: '1. עלייה ברכבל אל Rifugio Scoiattoli (2,255 מ׳)', desc: 'מקיפים את 5 מגדלי הסלע המפורסמים והמוזיאון הפתוח של מלחמת העולם הראשונה.' },
+                            { step: '2. הליכה על תוואי AV1 אל Rifugio Averau (2,413 מ׳)', desc: 'עלייה קצרה ונוחה בשביל 439 אל הבקתה שמתחת למגדל Averau.' },
+                            { step: '3. ירידה אל אגם Limides וסגירת מעגל לרכבל', desc: 'גולשים מערבה בשביל 441 אל אגם הטורקיז הקטן Lago di Limides (2,171 מ׳) וחוזרים מזרחה בשביל 425 אל הרכבל.' }
+                        ],
+                        highlights: [
+                            'מומלץ להכניס את המזוודות לתא המטען המכוסה בזמן השהות ברכבל',
+                            'בירידה ממשיכים ישירות דרומה למלון (55 דק׳ נסיעה אל Ai Cadelach)'
+                        ],
+                        mapQuery: 'Baita Bai de Dones, Cortina d\'Ampezzo, Italy',
+                        mapLabel: 'ניווט אל רכבל Cinque Torri',
+                        gpx: {
+                            fileName: '05_Cinque_Torri_Lago_Limides_AV1.gpx',
+                            trackName: 'Day 5 - Cinque Torri & Lago Limides (AV1)',
+                            mapyUrl: buildMapyUrl(46.5092, 12.0450, 'Cinque Torri - Lago di Limides', 14),
+                            waypoints: [
+                                { name: 'Rifugio Scoiattoli (2255m)', lat: 46.5092, lon: 12.0545, ele: 2255 },
+                                { name: 'Rifugio Averau (2413m)', lat: 46.5015, lon: 12.0435, ele: 2413 },
+                                { name: 'Lago di Limides (2171m)', lat: 46.5165, lon: 12.0315, ele: 2171 }
+                            ],
+                            points: [
+                                { lat: 46.5092, lon: 12.0545, ele: 2255 },
+                                { lat: 46.5055, lon: 12.0490, ele: 2330 },
+                                { lat: 46.5015, lon: 12.0435, ele: 2413 },
+                                { lat: 46.5090, lon: 12.0365, ele: 2280 },
+                                { lat: 46.5165, lon: 12.0315, ele: 2171 },
+                                { lat: 46.5135, lon: 12.0430, ele: 2210 },
+                                { lat: 46.5092, lon: 12.0545, ele: 2255 }
+                            ]
+                        }
+                    },
+                    direct: {
+                        shortLabel: '🧖 אופציה ב׳: יציאה ישירה למלון ולספא',
+                        title: 'בוקר רגוע, שופינג בקורטינה ומעבר ישיר למלון',
+                        av1Tag: null,
+                        routeTypeBadge: '🚗 יום מנוחה, קפה באגם וספא',
+                        routeTypeColor: 'bg-purple-50 text-purple-800 border-purple-200',
+                        distance: 'ללא מסלול הליכה',
+                        elevation: 'יום מנוחה ופינוק',
+                        duration: '1–2 שע׳ נסיעה',
+                        driveKey: 'fri-10-direct',
+                        summary: 'ארוחת בוקר רגועה, צ׳ק-אאוט ב-10:00, סיבוב קצר במדרחוב Corso Italia בקורטינה או עצירת קפה על שפת אגם סנטה קרוצ׳ה, והגעה מוקדמת לבריכה ולספא של המלון.',
+                        highlights: [
+                            'אידיאלי אם הגוף עייף אחרי ארבעה ימי טרקים רצופים',
+                            'מאפשר ליהנות מכל אחה״צ של שישי בבריכה ובמתחם הספא'
+                        ],
+                        mapQuery: 'Ai Cadelach Hotel Restaurant & Wellness, Revine Lago, Italy',
+                        mapLabel: 'ניווט אל מלון Ai Cadelach (Revine Lago)'
+                    }
+                }
+            },
+            {
+                id: 'sat-sun',
+                dayName: 'שבת 11/9 – ראשון 12/9/2027',
+                tag: 'פינוק, שופינג וחזרה',
+                tagColor: 'bg-purple-100 text-purple-800',
+                title: 'מנוחה באגם, אאוטלט Noventa di Piave וטיסה מוונציה',
+                av1Tag: null,
+                routeTypeBadge: '🌊 טיילת אגמי Revine + שופינג באאוטלט',
+                routeTypeColor: 'bg-sky-50 text-sky-800 border-sky-200',
+                distance: '40–50 דק׳ לשדה VCE',
+                elevation: 'גובה פני הים',
+                duration: 'סופ״ש רגוע',
+                driveKey: null,
+                summary: 'יום שבת מוקדש לבריכה, ספא, טיול רגוע סביב אגמי Revine Lago או יקבי הפרוסקו. ביום ראשון 12/9 עוצרים לשופינג של 2–3 שעות ב-Designer Outlet Noventa di Piave (30 דק׳ מהשדה) וממשיכים להחזרת הרכב בשדה התעופה של ונציה.',
+                highlights: [
+                    'שופינג חכם בראשון: האאוטלט ב-Noventa di Piave נמצא 30 דק׳ בלבד משדה התעופה VCE',
+                    'הגעה לשדה התעופה של ונציה לפחות 3 שעות לפני ההמראה לטובת החזרת הוואן ובידוק'
+                ],
+                mapQuery: 'McArthurGlen Designer Outlet Noventa di Piave, Italy',
+                mapLabel: 'ניווט אל אאוטלט Noventa di Piave'
+            }
+        ];
+
+        const weekendHotels = [
+            {
+                id: 'cadelach',
+                badge: '⭐ הבחירה המדויקת (אגם + בוטיק + משתלם)',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                name: 'Ai Cadelach Hotel Restaurant & Wellness',
+                location: 'Revine Lago (צמוד לשני אגמים פסטורליים)',
+                driveFromBase: '55 דק׳ מ-San Vito',
+                driveToAirport: '40 דק׳ לאאוטלט • 50 דק׳ לשדה VCE',
+                features: 'מלון בוטיק-ספא כפרי חמים מעץ ואבן, בריכה חיצונית בגינה, מתחם סאונות וטיפולים, 3 דק׳ הליכה לטיילת האגמים ומחיר שפוי מאוד.',
+                mapQuery: 'Ai Cadelach Hotel Restaurant & Wellness, Revine Lago, Italy'
+            },
+            {
+                id: 'villalago',
+                badge: '🌊 ממש על קו המים (אינטימי ומשתלם)',
+                badgeColor: 'bg-cyan-100 text-cyan-800',
+                name: 'B&B Villa Al Lago',
+                location: 'Lago di Santa Croce (על כביש A27 דרומה)',
+                driveFromBase: '45 דק׳ מ-San Vito',
+                driveToAirport: '45 דק׳ לאאוטלט • 55 דק׳ לשדה VCE',
+                features: 'וילת בוטיק אינטימית שיושבת ממש על שפת האגם עם גינה פרטית וגישה ישירה למים. מתאים אם פנויים 2–3 חדרים למשפחה.',
+                mapQuery: 'B&B Villa Al Lago, Farra d\'Alpago, Italy'
+            },
+            {
+                id: 'qctreviso',
+                badge: '🧖 שדרוג ספא תרמי ליד השדה והאאוטלט',
+                badgeColor: 'bg-purple-100 text-purple-800',
+                name: 'QC Spa Relais Treviso',
+                location: 'Ponzano Veneto / Treviso',
+                driveFromBase: '1:15 שע׳ מ-San Vito',
+                driveToAirport: '25 דק׳ לאאוטלט • 25 דק׳ לשדה VCE',
+                features: 'אחוזת בוטיק מוקפת פארק ירוק עם מתחם הספא התרמי המפורסם של רשת QC Terme (בריכות חמות חיצוניות ופנימיות).',
+                mapQuery: 'QC Termegarda / QC Spa Relais Treviso, Ponzano Veneto, Italy'
+            },
+            {
+                id: 'dobbiaco',
+                badge: '🏔️ על שפת אגם בתוך הדולומיטים',
+                badgeColor: 'bg-teal-100 text-teal-800',
+                name: 'Natura Boutique Chalet',
+                location: 'Toblacher See / Lago di Dobbiaco',
+                driveFromBase: '35 דק׳ מ-San Vito',
+                driveToAirport: '2:15 שע׳ לשדה VCE',
+                features: 'מלון בוטיק אלפיני מודרני שיושב על קו המים של אגם דוביאקו עם סאונה פנורמית ונוף ישיר להרים.',
+                mapQuery: 'Natura Boutique Chalet, Dobbiaco, Italy'
+            },
+            {
+                id: 'rosapetra',
+                badge: '👑 ספא 5 כוכבים הכי קרוב ל-Airbnb',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                name: 'Rosapetra SPA Resort',
+                location: 'Cortina d\'Ampezzo',
+                driveFromBase: '10 דק׳ מ-San Vito',
+                driveToAirport: '2:00 שע׳ לשדה VCE',
+                features: 'ריזורט ספא יוקרתי עם בריכה מקורה מחוממת, סאונות ונוף פתוח – כמעט אפס מעבר מהדירה.',
+                mapQuery: 'Rosapetra SPA Resort, Cortina d\'Ampezzo, Italy'
+            }
+        ];
+
+        const checklistSections = [
+            {
+                title: '📅 משימות קריטיות מראש (מאי 2027)',
+                items: [
+                    { id: 'c1', text: 'להזמין חניה ל-Tre Cime ב-pass.auronzo.info עבור שלישי 7/9 (עם פתיחת ההרשמה במאי)' },
+                    { id: 'c2', text: 'להזמין כרטיס חניה ל-Lago di Braies ב-pragsparking.com עבור חמישי 9/9 (או לתכנן כניסה לפני 09:00)' },
+                    { id: 'c3', text: 'לסגור Airbnb עם חניה פרטית מרווחת לוואן 7 מקומות + מלון לסופ״ש (10–12/9)' },
+                    { id: 'c4', text: 'להוריד באפליקציית Mapy מפות אופליין של מחוזות Veneto ו-Trentino-Alto Adige' }
+                ]
+            },
+            {
+                title: '🚗 יום הנחיתה (ראשון 5/9)',
+                items: [
+                    { id: 'c5', text: 'לצלם את לוחית הרישוי של הוואן השכור ולעדכן מיד באתר החניה של Auronzo וב-Prags' },
+                    { id: 'c6', text: 'לוודא שכיסוי תא המטען בוואן שלם ומסתיר את המזוודות בזמן חניה ליד רכבלים/אאוטלט' }
+                ]
+            },
+            {
+                title: '🎒 ציוד חובה להליכה בספטמבר (6–22 מעלות)',
+                items: [
+                    { id: 'c7', text: 'נעלי הליכה עם סוליית אחיזה טובה (ויבראם) + מקלות הליכה מתקפלים' },
+                    { id: 'c8', text: 'שיטת השכבות: חולצה מנדפת, פליז מחמם ומעיל רוח/גשם קל לכל אחד (קריר בבקרים בגובה 2,000 מ׳)' },
+                    { id: 'c9', text: 'פנס ראש קטן / טלפון טעון + סוללת גיבוי (שקיעה בספטמבר סביב 19:35)' },
+                    { id: 'c10', text: 'בגד ים לבריכה ולספא במלון הסופ״ש + דרכונים לכרטיס VIP באאוטלט Noventa di Piave' }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // STATE MANAGEMENT
+        // =========================================================================
+        let state = {
+            base: 'sanvito',
+            tueChoice: 'trecime',
+            thuChoice: 'braies',
+            friChoice: 'hike',
+            selectedHotel: 'cadelach',
+            checkedItems: {}
+        };
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) state = { ...state, ...JSON.parse(saved) };
+        } catch (e) { /* ignore storage errors */ }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) { /* ignore */ }
+        }
+
+        // =========================================================================
+        // GPX GENERATOR
+        // =========================================================================
+        function downloadGpx(dayId, optionKey) {
+            const day = itineraryDays.find(d => d.id === dayId);
+            if (!day) return;
+            const data = day.hasSwitch ? day.options[optionKey] : day;
+            if (!data || !data.gpx) return;
+
+            const { fileName, trackName, waypoints, points } = data.gpx;
+            const nowIso = new Date().toISOString();
+
+            const wptXml = (waypoints || []).map(w =>
+                `  <wpt lat="${w.lat}" lon="${w.lon}">\n    <ele>${w.ele}</ele>\n    <name>${escapeXml(w.name)}</name>\n  </wpt>`
+            ).join('\n');
+
+            const trkptXml = (points || []).map(p =>
+                `      <trkpt lat="${p.lat}" lon="${p.lon}">\n        <ele>${p.ele}</ele>\n      </trkpt>`
+            ).join('\n');
+
+            const gpxContent = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Dolomites Family Planner" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>${escapeXml(trackName)}</name>
+    <time>${nowIso}</time>
+  </metadata>
+${wptXml}
+  <trk>
+    <name>${escapeXml(trackName)}</name>
+    <trkseg>
+${trkptXml}
+    </trkseg>
+  </trk>
+</gpx>`;
+
+            const blob = new Blob([gpxContent], { type: 'application/gpx+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeXml(str) {
+            return String(str).replace(/[<>&'"]/g, c => ({
+                '<': '&lt;', '>': '&gt;', '&': '&amp;', '\'': '&apos;', '"': '&quot;'
+            }[c]));
+        }
+
+        // =========================================================================
+        // RENDER FUNCTIONS
+        // =========================================================================
+        function renderBaseSelector() {
+            const container = document.getElementById('base-selector-container');
+            container.innerHTML = Object.values(basesConfig).map(b => {
+                const isSelected = state.base === b.id;
+                return `
+                    <button onclick="selectBase('${b.id}')" class="text-right p-3 rounded-2xl border-2 transition-all ${
+                        isSelected
+                            ? 'border-teal-600 bg-teal-50/70 shadow-sm'
+                            : 'border-slate-200 bg-slate-50/60 hover:border-slate-300'
+                    }">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-900">${b.title}</span>
+                            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
+                                isSelected ? 'bg-teal-600 text-white' : 'border border-slate-300 bg-white'
+                            }">${isSelected ? '✓' : ''}</span>
+                        </div>
+                        <div class="text-[11px] font-semibold text-slate-600 mt-0.5">${b.subtitle}</div>
+                        <div class="text-[10px] font-bold text-teal-700 mt-1">${b.badge}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderItineraryCard(day) {
+            const currentBase = basesConfig[state.base];
+            const activeOptionKey = day.hasSwitch ? state[day.switchKey] : null;
+            const data = day.hasSwitch ? day.options[activeOptionKey] : day;
+
+            const driveText = data.driveKey ? currentBase.driveTimes[data.driveKey] : null;
+            const destinationQuery = data.useBaseDestination ? currentBase.originMapQuery : data.mapQuery;
+            const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(currentBase.originMapQuery)}&destination=${encodeURIComponent(destinationQuery)}&travelmode=driving`;
+
+            const switchHtml = day.hasSwitch ? `
+                <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl mb-3">
+                    ${Object.entries(day.options).map(([key, opt]) => {
+                        const active = activeOptionKey === key;
+                        return `
+                            <button onclick="selectDayOption('${day.switchKey}', '${key}')" class="flex-1 min-w-[130px] py-2 px-2.5 rounded-xl text-[11px] font-extrabold transition-all ${
+                                active
+                                    ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200'
+                                    : 'text-slate-600 hover:text-slate-900'
+                            }">
+                                ${opt.shortLabel}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            ` : '';
+
+            const routeTypeHtml = data.routeTypeBadge ? `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${data.routeTypeColor || 'bg-slate-100 text-slate-700 border-slate-200'}">
+                    <span>${data.routeTypeBadge}</span>
+                </div>
+            ` : '';
+
+            const av1Html = data.av1Tag ? `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
+                    data.av1IsPart
+                        ? 'bg-red-50 text-red-800 border border-red-200'
+                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                }">
+                    ${data.av1IsPart ? '<span class="inline-block w-3 h-2 rounded-[2px] border border-red-700 overflow-hidden"><span class="block h-1/3 bg-red-600"></span><span class="block h-1/3 bg-white"></span><span class="block h-1/3 bg-red-600"></span></span>' : '<span>🧭</span>'}
+                    <span>${data.av1Tag}</span>
+                </div>
+            ` : '';
+
+            const driveBadgeHtml = driveText ? `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-teal-50 text-teal-800 border border-teal-200">
+                    <span>🚗 הגעה מה-Airbnb:</span>
+                    <span>${driveText}</span>
+                </div>
+            ` : '';
+
+            const routeStepsHtml = (data.routeSteps && data.routeSteps.length) ? `
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 space-y-2">
+                    <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                        <span>🗺️</span>
+                        <span>תוואי ההליכה המדויק (שלב אחר שלב):</span>
+                    </div>
+                    <ol class="space-y-2 border-r-2 border-teal-500 pr-3 mr-1">
+                        ${data.routeSteps.map(s => `
+                            <li class="text-xs leading-relaxed">
+                                <span class="font-extrabold text-slate-900 block">${s.step}</span>
+                                <span class="text-slate-600">${s.desc}</span>
+                            </li>
+                        `).join('')}
+                    </ol>
+                </div>
+            ` : '';
+
+            const mapyActionsHtml = data.gpx ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <a href="${data.gpx.mapyUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+                        <span>🗺️ מפת שבילים ב-Mapy ↗</span>
+                    </a>
+                    <button onclick="downloadGpx('${day.id}', '${activeOptionKey || ''}')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition-colors">
+                        <span>📥 הורד GPX משופר</span>
+                    </button>
+                </div>
+            ` : '';
+
+            return `
+                <article class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-teal-800">${day.dayName}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${day.tagColor}">${day.tag}</span>
+                    </div>
+
+                    ${switchHtml}
+
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${data.title}</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                            ${routeTypeHtml}
+                            ${driveBadgeHtml}
+                            ${av1Html}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200/70 text-center">
+                        <div>
+                            <span class="block text-[10px] font-bold text-slate-400">מרחק הליכה</span>
+                            <span class="text-xs font-extrabold text-slate-800">${data.distance}</span>
+                        </div>
+                        <div class="border-x border-slate-200">
+                            <span class="block text-[10px] font-bold text-slate-400">עלייה / גובה</span>
+                            <span class="text-xs font-extrabold text-slate-800">${data.elevation}</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold text-slate-400">משך משוער</span>
+                            <span class="text-xs font-extrabold text-slate-800">${data.duration}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.summary}</p>
+
+                    ${routeStepsHtml}
+
+                    <ul class="space-y-1.5 bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3">
+                        ${data.highlights.map(h => `
+                            <li class="text-xs text-slate-800 flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">•</span>
+                                <span>${h}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+
+                    <div class="pt-1 space-y-2">
+                        <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#102A33] hover:bg-[#193d4a] text-white transition-colors">
+                            <span>🧭 ${data.mapLabel}${driveText ? ` (${driveText.split(' ')[0]} ${driveText.split(' ')[1]})` : ''} ↗</span>
+                        </a>
+                        ${mapyActionsHtml}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderItinerary() {
+            document.getElementById('itinerary-list').innerHTML = itineraryDays.map(renderItineraryCard).join('');
+        }
+
+        function renderHotels() {
+            const container = document.getElementById('hotels-list');
+            container.innerHTML = weekendHotels.map(h => {
+                const isFav = state.selectedHotel === h.id;
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.mapQuery)}`;
+                return `
+                    <div class="p-4 rounded-2xl border-2 transition-all ${
+                        isFav ? 'border-teal-600 bg-teal-50/40' : 'border-slate-200 bg-slate-50/50'
+                    }">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${h.badgeColor}">${h.badge}</span>
+                            <button onclick="selectHotel('${h.id}')" class="px-3 py-1 rounded-xl text-xs font-extrabold transition-all ${
+                                isFav
+                                    ? 'bg-teal-600 text-white shadow-sm'
+                                    : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'
+                            }">
+                                ${isFav ? '❤️ נבחר כמועדף' : 'סמן כמועדף'}
+                            </button>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${h.name}</h3>
+                        <p class="text-xs font-bold text-slate-600 mt-0.5">📍 ${h.location}</p>
+                        <div class="flex flex-wrap gap-2 mt-2 text-[11px] font-bold text-teal-800">
+                            <span class="bg-white px-2 py-0.5 rounded-lg border border-slate-200">🚗 ${h.driveFromBase}</span>
+                            <span class="bg-white px-2 py-0.5 rounded-lg border border-slate-200">✈️ ${h.driveToAirport}</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed mt-2">${h.features}</p>
+                        <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-700 hover:underline mt-2.5">
+                            <span>הצג מיקום ב-Google Maps ↗</span>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            let total = 0;
+            let done = 0;
+
+            container.innerHTML = checklistSections.map(sec => `
+                <div class="space-y-2">
+                    <h3 class="text-xs font-extrabold text-slate-700">${sec.title}</h3>
+                    <div class="space-y-1.5">
+                        ${sec.items.map(item => {
+                            total++;
+                            const checked = !!state.checkedItems[item.id];
+                            if (checked) done++;
+                            return `
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${
+                                    checked ? 'bg-teal-50/50 border-teal-200 text-slate-400 line-through' : 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100/70'
+                                }">
+                                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-0.5 w-4 h-4 rounded text-teal-600 focus:ring-teal-500">
+                                    <span class="text-xs leading-relaxed">${item.text}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('checklist-progress-badge').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // INTERACTION HANDLERS
+        // =========================================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-[#102A33]', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-200/60');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('bg-[#102A33]', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-200/60');
+        }
+
+        function selectBase(baseId) {
+            state.base = baseId;
+            saveState();
+            renderBaseSelector();
+            renderItinerary();
+        }
+
+        function selectDayOption(switchKey, optionKey) {
+            state[switchKey] = optionKey;
+            saveState();
+            renderItinerary();
+        }
+
+        function selectHotel(hotelId) {
+            state.selectedHotel = hotelId;
+            saveState();
+            renderHotels();
+        }
+
+        function toggleCheck(itemId) {
+            state.checkedItems[itemId] = !state.checkedItems[itemId];
+            saveState();
+            renderChecklist();
+        }
+
+        // Initial render on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBaseSelector();
+            renderItinerary();
+            renderHotels();
+            renderChecklist();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך לפקדה האינטראקטיבי | Crystal Waters Resort</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Rubik -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #f8fafc;
+        }
+        .active-tab {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen pb-20">
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-400 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                    🏝️
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg md:text-xl text-slate-900 leading-tight">לפקדה - המדריך האישי והמדורג</h1>
+                    <p class="text-xs text-sky-600 font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-hotel"></i> מלון הבסיס: Crystal Waters Resort (ניקיאנה)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats & Badge -->
+            <button id="btn-view-selected" class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 font-semibold text-xs md:text-sm flex items-center gap-2 hover:bg-sky-100 transition shadow-sm">
+                <i class="fa-solid fa-bookmark text-sky-600"></i>
+                <span>נבחרו למסלול:</span>
+                <span id="selected-badge" class="bg-sky-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="max-w-6xl mx-auto px-4 pb-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+                <!-- Search input -->
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" placeholder="חפש חוף, עיירה, מסעדה..." class="w-full pr-9 pl-4 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition">
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0 text-xs md:text-sm">
+                    <button data-cat="all" class="cat-btn active-tab px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 font-medium whitespace-nowrap transition">הכל</button>
+                    <button data-cat="beach" class="cat-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium whitespace-nowrap transition">🏖️ חופים</button>
+                    <button data-cat="town" class="cat-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium whitespace-nowrap transition">🌆 עיירות</button>
+                    <button data-cat="sunset" class="cat-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium whitespace-nowrap transition">🌅 שקיעה</button>
+                    <button data-cat="restaurant" class="cat-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium whitespace-nowrap transition">🍽️ מסעדות</button>
+                    <button data-cat="itinerary" class="cat-btn px-3.5 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 hover:bg-amber-200 font-bold whitespace-nowrap transition">📅 מסלול 5 ימים</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+
+        <!-- Welcome Hero Banner -->
+        <div id="welcome-banner" class="mb-6 p-4 md:p-6 rounded-2xl bg-gradient-to-r from-sky-900 via-sky-800 to-teal-900 text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-md bg-white/20 text-sky-100 text-xs font-semibold mb-2">
+                        🏨 מלון הבסיס: Crystal Waters Resort (ניקיאנה)
+                    </span>
+                    <h2 class="text-xl md:text-2xl font-bold">מדריך חופשה רגועה ומדורגת בלפקדה 🇬🇷</h2>
+                    <p class="text-sky-100 text-xs md:text-sm mt-1 max-w-2xl leading-relaxed">
+                        כל המקומות ממוינים לפי דרגת מומלצות, כולל זמני נסיעה מהמלון בניקיאנה. לחצו על <strong>"+ הוסף למסלול"</strong> כדי להרכיב את רשימת היעדים האישית שלכם.
+                    </p>
+                </div>
+                <button id="banner-btn-selected" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold rounded-xl text-xs md:text-sm shadow flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-list-check"></i> הצג את המסלול שלי (<span id="banner-count">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Selected Summary View Header -->
+        <div id="selected-summary-header" class="hidden mb-6 p-4 bg-sky-50 border border-sky-200 rounded-2xl flex justify-between items-center">
+            <div>
+                <h3 class="font-bold text-lg text-sky-900 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-check text-sky-600"></i>
+                    המקומות שנבחרו למסלול שלך
+                </h3>
+                <p class="text-xs text-slate-600">לחץ על "הסר מהמסלול" במידה ותרצה לבטל בחירה</p>
+            </div>
+            <button id="btn-clear-all" class="text-xs bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg hover:bg-rose-50 font-semibold transition">
+                <i class="fa-solid fa-trash-can"></i> איפוס הכל
+            </button>
+        </div>
+
+        <!-- Places Grid View Container -->
+        <div id="places-grid-container">
+            <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Dynamic cards loaded via JS -->
+            </div>
+            
+            <div id="no-results" class="hidden text-center py-12">
+                <i class="fa-solid fa-compass text-4xl text-slate-300 mb-3"></i>
+                <p class="text-slate-500 font-medium">לא נמצאו מקומות להתאמה זו.</p>
+            </div>
+        </div>
+
+        <!-- 5-Day Itinerary View -->
+        <div id="itinerary-view" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-amber-500"></i>
+                    תוכנית מומלצת ל-5 ימים / 4 לילות (חופשה נינוחה)
+                </h3>
+                <p class="text-xs md:text-sm text-slate-600 mb-4">
+                    מסלול מאוזן שיוצא מ-Crystal Waters Resort בניקיאנה, משלב ימי חוף שקטים, כפרים ירוקים, ושקיעות קסומות ללא עומס פיזי.
+                </p>
+
+                <div class="space-y-4">
+                    <!-- Day 1 -->
+                    <div class="border-r-4 border-sky-500 pr-4 py-2 bg-slate-50 rounded-l-xl p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sky-900 text-sm md:text-base">יום 1: הגעה, התרעננות במלון ושקיעה בבירה</span>
+                            <span class="text-xs bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full font-medium">12 דקות נסיעה</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-700 mt-2 space-y-1 list-disc list-inside">
+                            <li>הגעה ל-Crystal Waters, צ'ק-אין ומנוחה ליד הבריכה המפנקת.</li>
+                            <li>אחה"צ: נסיעה קצרה ל<b>עיר הבירה לפקדה</b> – טיול רגלי בסמטאות הצבעוניות.</li>
+                            <li>שקיעה וקוקטייל מול גשר העץ הרומנטי של העיר.</li>
+                            <li>ארוחת ערב: בטברנה איכותית בניקיאנה ממש ליד המלון (Porto Nikiana).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="border-r-4 border-teal-500 pr-4 py-2 bg-slate-50 rounded-l-xl p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-teal-900 text-sm md:text-base">יום 2: החוף המערבי הטורקיז ושקיעת גורמה ב-Amente</span>
+                            <span class="text-xs bg-teal-100 text-teal-800 px-2.5 py-0.5 rounded-full font-medium">חוף מערבי</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-700 mt-2 space-y-1 list-disc list-inside">
+                            <li>בוקר: נסיעה ל<b>חוף Kathisma</b> – החוף הנגיש ביותר במערב. חניה צמודה ומיטות שיזוף מפנקות.</li>
+                            <li>אחה"צ: חזרה למלון למנוחה.</li>
+                            <li>ערב (חובה להזמין מראש): ארוחת ערב ושקיעה במסעדת <b>Amente Bar & Restaurant</b> בעיירה Drymonas.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="border-r-4 border-indigo-500 pr-4 py-2 bg-slate-50 rounded-l-xl p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-indigo-900 text-sm md:text-base">יום 3: מפרצים שקטים בדרום וארוחת דגים בפיורד סיבוטה</span>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full font-medium">דרום האי</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-700 mt-2 space-y-1 list-disc list-inside">
+                            <li>בוקר: נסיעה דרומה ל<b>חוף Desimi</b> או <b>Mikros Gialos</b> – מפרצים מוגנים מרוח ומים צלולים שקטים.</li>
+                            <li>צהריים/אחה"צ: טיול רגלי בנמל הציורי של <b>Sivota Lefkada</b> (עיירת הפיורד).</li>
+                            <li>ארוחת ערב: ארוחת פירות ים ודגים טריים ב-<b>Stavros Fish Taverna</b> על הרציף.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="border-r-4 border-amber-500 pr-4 py-2 bg-slate-50 rounded-l-xl p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-amber-900 text-sm md:text-base">יום 4: עיירת וסיליקי, שייט לאגיופילי והרים בכפר קריה</span>
+                            <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-medium">שילוב ים והר</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-700 mt-2 space-y-1 list-disc list-inside">
+                            <li>בוקר: נסיעה לעיירת הציורית <b>וסיליקי (Vassiliki)</b> ומשם סירה קטנה (10 דקות) ל<b>חוף Agiofili</b>.</li>
+                            <li>אחה"צ: עולים אל ההרים לכפר המסורתי <b>Karya</b> – קפה בכיכר הכפר המוצלת בעצי דולב ענקיים.</li>
+                            <li>ארוחת ערב: בשרים על האש ואוכל ביתי בטברנת Olympos בכפר קריה.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="border-r-4 border-emerald-500 pr-4 py-2 bg-slate-50 rounded-l-xl p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 text-sm md:text-base">יום 5: בוקר רגוע במלון, חוף Pefkoulia וסיום מתוק</span>
+                            <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-medium">פרידה ברוגע</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-700 mt-2 space-y-1 list-disc list-inside">
+                            <li>בוקר ברוגע במתקני המלון Crystal Waters.</li>
+                            <li>קפצה קצרה ל<b>חוף Pefkoulia</b> – חוף נגיש ומוצל חלקית בעצי אורן לשחייה אחרונה.</li>
+                            <li>קניית מזכרות (שמן זית מקומי, דבש) בבירה לפקדה ונסיעה חזרה.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 py-6 bg-slate-900 text-slate-400 text-xs text-center border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="text-slate-300 font-medium mb-1">נוצר עבור חופשה מפנקת ב-Crystal Waters Resort, Nikiana, Lefkada 🇬🇷</p>
+            <p>© מדריך לפקדה האישי האינטראקטיבי</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Logic -->
+    <script>
+        const placesData = [
+            // SUNSET - TOP RATED
+            {
+                id: 's1',
+                title: 'מסעדת Amente - שקיעה וגורמה',
+                category: 'sunset',
+                categoryLabel: '🌅 שקיעה',
+                rating: '⭐ 5.0/5 (מקום #1 לשקיעה)',
+                rankScore: 100,
+                timeFromHotel: '35 דקות נסיעה',
+                accessibility: 'חניה צמודה למקום',
+                description: 'הנקודה היוקרתית והמפורסמת ביותר באי לשקיעה. ממוקמת גבוה על צוק, מציעה נוף פנורמי של הים, מוזיקה מעולה ואוכל שף.',
+                tips: 'חובה להזמין מקום באתר שלהם מראש!',
+                mapUrl: 'https://maps.google.com/?q=Amente+Lefkada'
+            },
+            // BEACHES - RANKED
+            {
+                id: 'b1',
+                title: 'חוף קתיסמה (Kathisma Beach)',
+                category: 'beach',
+                categoryLabel: '🏖️ חוף',
+                rating: '⭐ 4.9/5 (מקום #1 בחופים)',
+                rankScore: 99,
+                timeFromHotel: '30 דקות נסיעה',
+                accessibility: 'נגישות מעולה! חניה ממש צמודה לקו המים',
+                description: 'אחד החופים המרשימים והנוחים ביותר באי. מים בצבע טורקיז עז, חול רך, ומועדוני חוף מפנקים עם מיטות שיזוף (Copla Beach Club).',
+                tips: 'מצוין למי שרוצה את יופי החוף המערבי ללא ירידה במדרגות.',
+                mapUrl: 'https://maps.google.com/?q=Kathisma+Beach+Lefkada'
+            },
+            {
+                id: 't1',
+                title: 'עיר הבירה לפקדה (Lefkada Town)',
+                category: 'town',
+                categoryLabel: '🌆 עיירה',
+                rating: '⭐ 4.9/5 (מקום #1 בעיירות)',
+                rankScore: 98,
+                timeFromHotel: '12 דקות נסיעה',
+                accessibility: 'מישורית לחלוטין, נוחה לטיול',
+                description: 'עיר עתיקה וציורית עם גשר עץ רומנטי בכניסה, מדרחוב קניות שוקק, סמטאות צבעוניות ומרינה יוקרתית.',
+                tips: 'מומלץ להגיע סביב 18:30, לטייל בסמטאות ולשבת לקוקטייל מול גשר העץ.',
+                mapUrl: 'https://maps.google.com/?q=Lefkada+Town'
+            },
+            {
+                id: 'r2',
+                title: 'טברנת Stavros Fish Taverna (סיבוטה)',
+                category: 'restaurant',
+                categoryLabel: '🍽️ מסעדה',
+                rating: '⭐ 4.9/5 (מקום #1 במסעדות)',
+                rankScore: 97,
+                timeFromHotel: '25 דקות נסיעה',
+                accessibility: 'על קו המים במרינה',
+                description: 'אחת מסעדות הדגים המוערכות ביותר בלפקדה. הדגים נשלים מדי בוקר ומוגשים מול היאכטות בנמל סיבוטה.',
+                tips: 'הזמינו דג שלם על הגריל לפי משקל.',
+                mapUrl: 'https://maps.google.com/?q=Stavros+Taverna+Sivota+Lefkada'
+            },
+            {
+                id: 'b2',
+                title: 'חוף אגיופילי (Agiofili Beach)',
+                category: 'beach',
+                categoryLabel: '🏖️ חוף',
+                rating: '⭐ 4.8/5 (מומלץ ביותר)',
+                rankScore: 95,
+                timeFromHotel: '35 דקות + 10 דקות בסירה',
+                accessibility: 'קל מאוד בהגעה בסירה מנמל וסיליקי',
+                description: 'מפרץ קסום ומבודד בדרום האי עם מים שקופים כמו בריכה. הדרך הכי נעימה ורגועה להגיע היא לקחת מונית-סירה מנמל Vassiliki.',
+                tips: 'תביאו איתכם משקפת שנורקלינג - יש המון דגים סביב הצוקים!',
+                mapUrl: 'https://maps.google.com/?q=Agiofili+Beach+Lefkada'
+            },
+            {
+                id: 't5',
+                title: 'עיירת וחוף וסיליקי (Vassiliki)',
+                category: 'town',
+                categoryLabel: '🌆 עיירה & ⛵ מפרץ',
+                rating: '⭐ 4.8/5 (מומלץ ביותר)',
+                rankScore: 94,
+                timeFromHotel: '35 דקות נסיעה',
+                accessibility: 'נגיש מאוד, טיילת נמל שטוחה',
+                description: 'מפרץ מרהיב בדרום האי, מוקף הרים ירוקים. מפורסם בטיילת הנמל התוססת שלו, בתי קפה וטברנות על המים, כמרכז עולמי לגלשני רוח וכנקודת היציאה של מוניות-סירה לחוף אגיופילי.',
+                tips: 'טיילו בטיילת הנמל בשעות אחה"צ, שתו קפה מול המים, וקחו מכאן את הסירה לחוף אגיופילי!',
+                mapUrl: 'https://maps.google.com/?q=Vassiliki+Lefkada'
+            },
+            {
+                id: 't3',
+                title: 'סיבוטה לפקדה (Sivota Lefkada)',
+                category: 'town',
+                categoryLabel: '🌆 עיירה',
+                rating: '⭐ 4.8/5 (מומלץ ביותר)',
+                rankScore: 93,
+                timeFromHotel: '25 דקות נסיעה',
+                accessibility: 'טיילת שטוחה סביב המרינה',
+                description: 'עיירת פיורד מוגנת ועמוסה ביאכטות. טיילת מקסימה המוקפת במסעדות דגים נחשבות ובתי קפה.',
+                tips: 'המקום המושלם לארוחת ערב של פירות ים ודגים טריים.',
+                mapUrl: 'https://maps.google.com/?q=Sivota+Lefkada'
+            },
+            {
+                id: 's2',
+                title: 'מתחם Rachi / Fly Me (Exanthia)',
+                category: 'sunset',
+                categoryLabel: '🌅 שקיעה',
+                rating: '⭐ 4.8/5 (מומלץ ביותר)',
+                rankScore: 92,
+                timeFromHotel: '35 דקות נסיעה',
+                accessibility: 'חניה מסודרת בכפר',
+                description: 'בר-מסעדה תלוי מעל העננים בכפר Exanthia. מראה מרהיב של השמש השוקעת ישר לתוך הים.',
+                tips: 'הבר Fly Me הצמוד מציע קוקטיילים באותו נוף בדיוק.',
+                mapUrl: 'https://maps.google.com/?q=Fly+Me+Lefkada'
+            },
+            {
+                id: 'r1',
+                title: 'טברנת Porto Nikiana (בניקיאנה)',
+                category: 'restaurant',
+                categoryLabel: '🍽️ מסעדה',
+                rating: '⭐ 4.8/5 (הכי קרוב למלון!)',
+                rankScore: 91,
+                timeFromHotel: '2-3 דקות (ליד המלון!)',
+                accessibility: 'קרוב מאוד למלון',
+                description: 'טברנה יוונית אסלית ואיכותית ממש ליד המלון שלכם בניקיאנה. דגים טריים, קלמרי פריך ומוסקה ביתית.',
+                tips: 'מעולה לערב שבו לא בא לנסוע רחוק.',
+                mapUrl: 'https://maps.google.com/?q=Nikiana+Lefkada+Restaurants'
+            },
+            {
+                id: 'b3',
+                title: 'חוף דסימי (Desimi Beach)',
+                category: 'beach',
+                categoryLabel: '🏖️ חוף',
+                rating: '⭐ 4.7/5 (מומלץ לרוגע)',
+                rankScore: 89,
+                timeFromHotel: '15 דקות נסיעה (קרוב למלון!)',
+                accessibility: 'נגיש מאוד, חניה ליד החוף',
+                description: 'מפרץ ירוק ומוגן לחלוטין מרוחות וגלים בחוף המזרחי. המים שקטים כמו אגם, מוקפים בעצי זית.',
+                tips: 'חוף מושלם ליום שחייה רגוע, בטוח ונטול מאמץ.',
+                mapUrl: 'https://maps.google.com/?q=Desimi+Beach+Lefkada'
+            },
+            {
+                id: 't2',
+                title: 'אגיוס ניקיטאס (Agios Nikitas)',
+                category: 'town',
+                categoryLabel: '🌆 עיירה',
+                rating: '⭐ 4.7/5 (ציורי ופופולרי)',
+                rankScore: 88,
+                timeFromHotel: '25 דקות נסיעה',
+                accessibility: 'מדרחוב להולכי רגל בלבד',
+                description: 'כפר דייגים קסום בחוף המערבי. רחוב מרכזי יפהפה יורד בין חנויות בוטיק וטברנות ישירות אל מפרץ ים צלול.',
+                tips: 'נקודת היציאה לסירות לכיוון חוף מילוס.',
+                mapUrl: 'https://maps.google.com/?q=Agios+Nikitas+Lefkada'
+            },
+            {
+                id: 'b4',
+                title: 'חוף מיקרוס גיאלוס (Mikros Gialos)',
+                category: 'beach',
+                categoryLabel: '🏖️ חוף',
+                rating: '⭐ 4.6/5 (שקט ופסטורלי)',
+                rankScore: 85,
+                timeFromHotel: '25 דקות נסיעה',
+                accessibility: 'נגיש, כביש סלול עד לחוף',
+                description: 'מפרץ צפוני שמור ומוגן בדרום-מזרח האי. אבנים לבנות עגולות ומים צלולים בגווני ירוק-כחול.',
+                tips: 'מומלץ לשלב עם ארוחת צהריים בטברנה על קו המים.',
+                mapUrl: 'https://maps.google.com/?q=Mikros+Gialos+Beach+Lefkada'
+            },
+            {
+                id: 't4',
+                title: 'הכפר ההררי קריה (Karya Village)',
+                category: 'town',
+                categoryLabel: '🌆 עיירה',
+                rating: '⭐ 4.6/5 (אווירה כפרית)',
+                rankScore: 84,
+                timeFromHotel: '20 דקות נסיעה',
+                accessibility: 'נגיש, כיכר מרכזית שטוחה',
+                description: 'כפר מסורתי בלב ההרים. הכיכר המרכזית מוצלת תחת עצי דולב ענקיים ומציעה אוויר הרים קריר ואווירה אותנטית.',
+                tips: 'תיהנו מקפה יווני אותנטי בצל העצים.',
+                mapUrl: 'https://maps.google.com/?q=Karya+Lefkada'
+            },
+            {
+                id: 'r3',
+                title: 'מסעדת Olympos (כפר קריה)',
+                category: 'restaurant',
+                categoryLabel: '🍽️ מסעדה',
+                rating: '⭐ 4.6/5 (אוכל כפרי אותנטי)',
+                rankScore: 83,
+                timeFromHotel: '20 דקות נסיעה',
+                accessibility: 'במרכז כיכר הכפר',
+                description: 'מסעדה הררית מסורתית. בשרים מצוינים על האש, מאפים ביתיים וסלטים טריים בצל עצי הדולב.',
+                tips: 'מושלם לארוחת ערב רגועה וקרירה.',
+                mapUrl: 'https://maps.google.com/?q=Karya+Lefkada+Olympos'
+            },
+            {
+                id: 'b5',
+                title: 'חוף מילוס (Milos Beach via Boat)',
+                category: 'beach',
+                categoryLabel: '🏖️ חוף',
+                rating: '⭐ 4.5/5 (פראי ומיוחד)',
+                rankScore: 80,
+                timeFromHotel: '25 דקות + 5 דקות בסירה',
+                accessibility: 'קל בהגעה בסירה מאגיוס ניקיטאס',
+                description: 'חוף מרהיב ופראי בחוף המערבי. עולים על סירה קטנה (Taxi Boat) מחוף אגיוס ניקיטאס שמורידה אתכם ישר על החול.',
+                tips: 'אין שירותים או שמשיות מוסדרות בחוף - קחו מים ושמשייה.',
+                mapUrl: 'https://maps.google.com/?q=Milos+Beach+Lefkada'
+            },
+            {
+                id: 'b6',
+                title: 'חוף פפקוליה (Pefkoulia Beach)',
+                category: 'beach',
+                categoryLabel: '🏖️ חוף',
+                rating: '⭐ 4.4/5 (עצירת שחייה בדרך)',
+                rankScore: 78,
+                timeFromHotel: '20 דקות נסיעה',
+                accessibility: 'נגיש ישירות מהכביש',
+                description: 'חוף רחב שבו עצי האורן מגיעים כמעט עד המים. בחלקו המוסדר יש את ה-Deck Beach Bar עם בריכה.',
+                tips: 'מקום מצוין לעצירת שחייה מרעננת בדרך חזרה מהחוף המערבי.',
+                mapUrl: 'https://maps.google.com/?q=Pefkoulia+Beach+Lefkada'
+            }
+        ];
+
+        placesData.sort((a, b) => b.rankScore - a.rankScore);
+
+        // State variables
+        let selectedIds = [];
+        let currentCategory = 'all';
+
+        // DOM Elements
+        const grid = document.getElementById('places-grid');
+        const gridContainer = document.getElementById('places-grid-container');
+        const itineraryView = document.getElementById('itinerary-view');
+        const selectedHeader = document.getElementById('selected-summary-header');
+        const noResults = document.getElementById('no-results');
+        const badge = document.getElementById('selected-badge');
+        const bannerCount = document.getElementById('banner-count');
+        const searchInput = document.getElementById('search-input');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Category button listeners
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-tab'));
+                    btn.classList.add('active-tab');
+                    currentCategory = btn.getAttribute('data-cat');
+                    render();
+                });
+            });
+
+            // View Selected listeners
+            document.getElementById('btn-view-selected').addEventListener('click', showSelectedTab);
+            document.getElementById('banner-btn-selected').addEventListener('click', showSelectedTab);
+
+            // Clear All listener
+            document.getElementById('btn-clear-all').addEventListener('click', () => {
+                selectedIds = [];
+                updateUI();
+            });
+
+            // Search input listener
+            searchInput.addEventListener('input', () => {
+                if (currentCategory === 'itinerary') {
+                    currentCategory = 'all';
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-tab'));
+                    document.querySelector('[data-cat="all"]').classList.add('active-tab');
+                }
+                render();
+            });
+
+            render();
+        });
+
+        function showSelectedTab() {
+            currentCategory = 'selected';
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-tab'));
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleSelect(id) {
+            const index = selectedIds.indexOf(id);
+            if (index > -1) {
+                selectedIds.splice(index, 1);
+            } else {
+                selectedIds.push(id);
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            badge.innerText = selectedIds.length;
+            bannerCount.innerText = selectedIds.length;
+            render();
+        }
+
+        function render() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            // Toggle Itinerary vs Grid
+            if (currentCategory === 'itinerary') {
+                itineraryView.classList.remove('hidden');
+                gridContainer.classList.add('hidden');
+                selectedHeader.classList.add('hidden');
+                return;
+            } else {
+                itineraryView.classList.add('hidden');
+                gridContainer.classList.remove('hidden');
+            }
+
+            // Toggle Header for Selected tab
+            if (currentCategory === 'selected') {
+                selectedHeader.classList.remove('hidden');
+            } else {
+                selectedHeader.classList.add('hidden');
+            }
+
+            // Filter items
+            let filtered = placesData.filter(item => {
+                let matchesCategory = false;
+                if (currentCategory === 'all') matchesCategory = true;
+                else if (currentCategory === 'selected') matchesCategory = selectedIds.includes(item.id);
+                else matchesCategory = (item.category === currentCategory);
+
+                let matchesSearch = true;
+                if (query) {
+                    matchesSearch = item.title.toLowerCase().includes(query) || 
+                                   item.description.toLowerCase().includes(query) ||
+                                   item.tips.toLowerCase().includes(query);
+                }
+
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isSelected = selectedIds.includes(item.id);
+                return `
+                    <div class="bg-white rounded-2xl border ${isSelected ? 'border-sky-500 bg-sky-50/40 shadow-md' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between transition hover:border-sky-300">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 mb-1">
+                                        ${item.categoryLabel}
+                                    </span>
+                                    <h3 class="font-bold text-base text-slate-900 leading-snug">${item.title}</h3>
+                                </div>
+                                <button onclick="toggleSelect('${item.id}')" title="שמור למסלול" class="p-2 rounded-xl border ${isSelected ? 'bg-sky-600 border-sky-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-sky-600'} transition">
+                                    <i class="fa-${isSelected ? 'solid' : 'regular'} fa-bookmark text-base"></i>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 text-xs mb-3">
+                                <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md font-medium">
+                                    <i class="fa-solid fa-car text-amber-600"></i> ${item.timeFromHotel}
+                                </span>
+                                <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-md font-medium">
+                                    <i class="fa-solid fa-universal-access text-emerald-600"></i> ${item.accessibility}
+                                </span>
+                                <span class="bg-yellow-100 text-yellow-900 border border-yellow-300 px-2 py-0.5 rounded-md font-bold">
+                                    ${item.rating}
+                                </span>
+                            </div>
+
+                            <p class="text-xs md:text-sm text-slate-600 leading-relaxed mb-3">
+                                ${item.description}
+                            </p>
+
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs text-slate-700 mb-4 flex items-start gap-2">
+                                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                                <div><strong class="font-semibold text-slate-900">טיפ:</strong> ${item.tips}</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <a href="${item.mapUrl}" target="_blank" class="text-xs font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                            </a>
+                            <button onclick="toggleSelect('${item.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg transition ${isSelected ? 'bg-rose-50 text-rose-600 hover:bg-rose-100' : 'bg-sky-50 text-sky-700 hover:bg-sky-100'}">
+                                ${isSelected ? 'הסר מהמסלול' : '+ הוסף למסלול'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

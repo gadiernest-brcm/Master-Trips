@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>פיליון וסלוניקי 2027 | מדריך סופי – 3 טרקים מעגליים</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --primary: #1b4d3e;
+      --primary-light: #2d6a56;
+      --accent: #0f766e;
+      --amber: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 45px;
+    }
+    header {
+      background: linear-gradient(135deg, #133b2f 0%, #1f5c4a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 20px 16px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(19, 59, 47, 0.2);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 980px;
+      margin: 0 auto 12px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+    .btn-download {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-title {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .subtitle {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 2px 6px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(27, 77, 62, 0.25);
+    }
+    .section { display: none; margin-top: 12px; }
+    .section.active { display: block; }
+
+    /* Map Card */
+    .map-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    #map {
+      width: 100%;
+      height: 370px;
+      border-radius: 12px;
+      z-index: 1;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .day-tag {
+      background: #e6f4f1;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .day-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .btn-map-focus {
+      background: #f0fdf4;
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .option-switcher {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .opt-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .opt-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .opt-panel { display: none; }
+    .opt-panel.active { display: block; }
+
+    .trek-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+      background: #f0fdf4;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #166534;
+      border-right: 3px solid #16a34a;
+    }
+    .trek-stats.p2p {
+      background: #fffbeb;
+      color: #92400e;
+      border-right-color: #d97706;
+    }
+    .trail-search-box {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 8px 0 10px;
+      font-size: 0.83rem;
+      color: #713f12;
+    }
+    .trail-search-box code {
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #fde047;
+      font-family: monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      display: inline-block;
+      margin-top: 3px;
+    }
+    .item-list {
+      margin: 8px 0 0;
+      padding-right: 18px;
+      font-size: 0.94rem;
+    }
+    .item-list li { margin-bottom: 6px; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link.gmaps { background: #eff6ff; color: #1d4ed8; }
+    .nav-link.waze { background: #ecfeff; color: #0e7490; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-loop { background: #dcfce7; color: #166534; }
+    .pill-p2p { background: #fef3c7; color: #92400e; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="badge">23–28 במאי 2027 • א'–ו'</span>
+    <button class="btn-download" onclick="downloadHTML()">⬇️ שמור קובץ HTML</button>
+  </div>
+  <div class="header-title">
+    <h1>פיליון וסלוניקי 2027 — מסלול סופי</h1>
+    <p class="subtitle">1 לילה במקריניצה • 3 לילות ב-AMANITA בצגראדה • 1 לילה בסלוניקי • 3 טרקים מעגליים מלאים (9.3–10.5 ק"מ)</p>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Interactive Map -->
+  <div class="map-card" style="margin-top: 14px;">
+    <div class="map-controls">
+      <button class="filter-chip active" onclick="filterMap('all', this)">הכל</button>
+      <button class="filter-chip" onclick="filterMap('day1', this)">א' 23.5</button>
+      <button class="filter-chip" onclick="filterMap('day2', this)">ב' 24.5 (מילייס–ויזיצה)</button>
+      <button class="filter-chip" onclick="filterMap('day3', this)">ג' 25.5 (אגיוס אתונאס)</button>
+      <button class="filter-chip" onclick="filterMap('day4', this)">ד' 26.5 (קיסוס – מגה רבמה)</button>
+      <button class="filter-chip" onclick="filterMap('day5', this)">ה'–ו' סלוניקי</button>
+    </div>
+    <div id="map"></div>
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:#16a34a"></span> מסלול מעגלי ראשי (Loop)</div>
+      <div class="legend-item"><span class="dot" style="background:#dc2626"></span> חלופה קווית / גיבוי</div>
+      <div class="legend-item"><span class="dot" style="background:#1b4d3e"></span> מלון בוטיק</div>
+      <div class="legend-item"><span class="dot" style="background:#d97706"></span> מסעדה / טברנה</div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('itinerary', this)">🗓️ מסלול יומי</button>
+    <button class="tab-btn" onclick="switchTab('trails', this)">🥾 סיכום המסלולים</button>
+    <button class="tab-btn" onclick="switchTab('hotels', this)">🏨 מלונות בוטיק</button>
+    <button class="tab-btn" onclick="switchTab('food', this)">🍷 מסעדות</button>
+    <button class="tab-btn" onclick="switchTab('checklist', this)">🎒 צ'ק-ליסט</button>
+  </div>
+
+  <!-- TAB 1: ITINERARY -->
+  <div id="itinerary" class="section active">
+    <!-- DAY 1 -->
+    <div class="card">
+      <div class="day-header">
+        <div>
+          <span class="day-tag">יום א' • 23 במאי 2027 • לילה 1 במקריניצה</span>
+          <h3 class="day-title">נחיתה בסלוניקי, צהריים בוולוס ושקיעה במקריניצה</h3>
+        </div>
+        <button class="btn-map-focus" onclick="focusDay('day1')">📍 במפה</button>
+      </div>
+      <ul class="item-list">
+        <li><strong>בוקר/צהריים:</strong> נחיתה בסלוניקי, איסוף רכב ונסיעה של כ-2.5 שעות דרומה אל <strong>וולוס</strong>. עצירה בטיילת בציפוראדיקו מסורתי למזטים של דגים ופירות ים.</li>
+        <li><strong>אחה"צ:</strong> עלייה למקריניצה ("המרפסת של פיליון"), צ'ק-אין וקפה תחת עצי הדולב העתיקים בכיכר.</li>
+        <li><strong>ערב:</strong> ארוחת ערב ב-<strong>Kardamo Oinomageireio</strong> (ספצופאי ויינות יווניים).</li>
+      </ul>
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Makrinitsa,Greece">Google Maps מקריניצה</a>
+        <a class="nav-link waze" target="_blank" href="https://waze.com/ul?q=Makrinitsa%20Greece">Waze</a>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="card">
+      <div class="day-header">
+        <div>
+          <span class="day-tag">יום ב' • 24 במאי 2027 • מעבר לצגראדה (לילה 1/3 ב-AMANITA)</span>
+          <h3 class="day-title">טרק מעגלי: מילייס – ויזיצה – ארגירייקה</h3>
+        </div>
+        <button class="btn-map-focus" onclick="focusDay('day2')">📍 במפה</button>
+      </div>
+
+      <div class="option-switcher">
+        <button class="opt-btn active" onclick="selectOption('d2', 'a', this)">✅ נבחר: מילייס–ויזיצה (9.5 ק"מ)</button>
+        <button class="opt-btn" onclick="selectOption('d2', 'b', this)">גיבוי: חאניה–פורטריה (10 ק"מ)</button>
+      </div>
+
+      <div id="d2-a" class="opt-panel active">
+        <div class="trek-stats">
+          <span>🔄 מעגלי מלא (ללא מונית)</span>
+          <span>📏 9.5 ק"מ</span>
+          <span>⭐ 4.3 (27 ביקורות)</span>
+          <span>⏱️ 3–3.5 שעות</span>
+        </div>
+        <div class="trail-search-box">
+          <strong>חיפוש מדויק ב-AllTrails:</strong><br>
+          <code>#2 - Milies train station - Vyzitsa - Argyreika train stop</code>
+        </div>
+        <ul class="item-list">
+          <li><strong>בוקר:</strong> צ'ק-אאוט ממקריניצה ונסיעה של כ-45 דקות ל<strong>ויזיצה</strong> או לתחנת הרכבת של <strong>מילייס</strong> (על ציר הנסיעה דרום-מזרחה).</li>
+          <li><strong>המסלול:</strong> הליכה מעגלית מוצלת על שבילי הקאלדרימי בין תחנת הרכבת ההיסטורית של מילייס, הכפר ויזיצה ותחנת הביניים Argyreika.</li>
+          <li><strong>צהריים:</strong> ארוחת צהריים בטברנה <strong>The Salkimi</strong> בכיכר מילייס.</li>
+          <li><strong>אחה"צ וערב:</strong> הגעה לצגראדה, צ'ק-אין ב-<strong>AMANITA</strong> וארוחת ערב ב-<strong>To Kalyvi</strong>.</li>
+        </ul>
+      </div>
+
+      <div id="d2-b" class="opt-panel">
+        <div class="trek-stats">
+          <span>🔄 מעגלי מלא</span>
+          <span>📏 ~10 ק"מ</span>
+          <span>⛰️ 420 מ' טיפוס</span>
+          <span>⏱️ 3.5 שעות</span>
+        </div>
+        <div class="trail-search-box">
+          <strong>חיפוש ב-Mapy.cz:</strong><br>
+          <code>Chania - Karavoma - Portaria</code>
+        </div>
+        <ul class="item-list">
+          <li><strong>המסלול:</strong> יציאה ממעבר ההרים הגבוה חאניה (1,200 מ') דרך יער אשור סבוך עם תצפית כפולה לשני הימים, ירידה דרך מעיין Karavoma לפורטריה וחזרה.</li>
+        </ul>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Vizitsa,Pelion,Greece">Google Maps ויזיצה</a>
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=AMANITA+Tsagkarada,Greece">Google Maps AMANITA</a>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="card">
+      <div class="day-header">
+        <div>
+          <span class="day-tag">יום ג' • 25 במאי 2027 • לילה 2/3 ב-AMANITA</span>
+          <h3 class="day-title">טרק מעגלי: צגראדה – קפלת אגיוס אתונאס</h3>
+        </div>
+        <button class="btn-map-focus" onclick="focusDay('day3')">📍 במפה</button>
+      </div>
+
+      <div class="option-switcher">
+        <button class="opt-btn active" onclick="selectOption('d3', 'a', this)">✅ נבחר: צגראדה–אגיוס אתונאס (10.5 ק"מ)</button>
+        <button class="opt-btn" onclick="selectOption('d3', 'b', this)">גיבוי: דמוחארי–מילופוטמוס (קווי)</button>
+      </div>
+
+      <div id="d3-a" class="opt-panel active">
+        <div class="trek-stats">
+          <span>🔄 מעגלי מלא (יוצא ממש מהכפר)</span>
+          <span>📏 10.5 ק"מ</span>
+          <span>⛰️ 391 מ' טיפוס</span>
+          <span>⏱️ 3.5–4 שעות</span>
+        </div>
+        <div class="trail-search-box">
+          <strong>חיפוש מדויק ב-AllTrails:</strong><br>
+          <code>Tsagarada - Agios Athonas Chapel</code>
+        </div>
+        <ul class="item-list">
+          <li><strong>המסלול:</strong> יוצא וחוזר ישירות לצגראדה (ללא צורך ברכב או במונית). מטפס ביערות ההרריים עד גובה 866 מ', עובר על גשר עץ ציורי מעל הנחל וכולל תצפיות פתוחות לים האגאי.</li>
+          <li><strong>צהריים/אחה"צ:</strong> מנוחה במרפסת של AMANITA או ירידה קצרה ברכב לטבילה ב<strong>חוף מילופוטמוס</strong> / <strong>פאקיסטרה</strong>.</li>
+          <li><strong>ערב:</strong> יין ומנות ביסטרו ב-<strong>Apalou Bistro</strong> בצגראדה.</li>
+          <li><em>טיפ:</em> בדוק את התראת הבטיחות (1 alert) ב-AllTrails לפני היציאה למסלול.</li>
+        </ul>
+      </div>
+
+      <div id="d3-b" class="opt-panel">
+        <div class="trek-stats p2p">
+          <span>➡️ נקודה-לנקודה (מונית חזרה 8 דק')</span>
+          <span>📏 ~11 ק"מ</span>
+          <span>⛰️ 400 מ'</span>
+          <span>⏱️ 3.5–4 שעות</span>
+        </div>
+        <div class="trail-search-box">
+          <strong>חיפוש ב-AllTrails / Mapy.cz:</strong><br>
+          <code>Tsagarada - Damouchari - Mylopotamos</code>
+        </div>
+        <ul class="item-list">
+          <li><strong>המסלול:</strong> ירידה מעץ הדולב בצגראדה לנמל הדייגים דמוחארי והמשך בשביל המצוקים עד חוף מילופוטמוס (אפשר גם לקצר ולסיים בדמוחארי).</li>
+        </ul>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Tsagkarada,Greece">Google Maps צגראדה</a>
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Mylopotamos+Beach,Pelion,Greece">Google Maps מילופוטמוס</a>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="card">
+      <div class="day-header">
+        <div>
+          <span class="day-tag">יום ד' • 26 במאי 2027 • לילה 3/3 ב-AMANITA</span>
+          <h3 class="day-title">טרק מעגלי: קיסוס – נחל מגה רבמה (Kissos – Mega Revma)</h3>
+        </div>
+        <button class="btn-map-focus" onclick="focusDay('day4')">📍 במפה</button>
+      </div>
+      <div class="trek-stats">
+        <span>🔄 מעגלי מלא (ללא כבישים)</span>
+        <span>📏 9.3 ק"מ</span>
+        <span>⛰️ 362 מ' טיפוס</span>
+        <span>⭐ 4.4 (44 ביקורות)</span>
+      </div>
+      <div class="trail-search-box">
+        <strong>חיפוש מדויק ב-AllTrails:</strong><br>
+        <code>Kissos - Mega Revma stream Loop</code>
+      </div>
+      <ul class="item-list">
+        <li><strong>בוקר:</strong> נסיעה קצרה של 10 דקות מ-AMANITA אל הכפר <strong>קיסוס (Kissos)</strong>. מסלול מעגלי מיוער ונקי לחלוטין מכבישים שנכנס לערוץ נחל <em>Mega Revma</em> עם זרימת מים וצל מלא.</li>
+        <li><strong>צהריים/ערב:</strong> הצמדה ישירה לארוחת חובה (וסיום מושלם לטרקים בפיליון) במסעדת <strong>Synantisi</strong> ממש בקיסוס.</li>
+        <li><strong>אחה"צ (מנוחה):</strong> חוף <strong>פאפא נרו (Papa Nero)</strong> או <strong>פאקיסטרה</strong>.</li>
+      </ul>
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Kissos,Pelion,Greece">Google Maps קיסוס</a>
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Synantisi+Kissos+Pelion">Google Maps Synantisi</a>
+      </div>
+    </div>
+
+    <!-- DAY 5-6 -->
+    <div class="card">
+      <div class="day-header">
+        <div>
+          <span class="day-tag">ימים ה'–ו' • 27–28 במאי 2027 • לילה בסלוניקי</span>
+          <h3 class="day-title">נסיעה לסלוניקי, שוק מודיאנו, רובע לדדיקה וטיסה חזרה</h3>
+        </div>
+        <button class="btn-map-focus" onclick="focusDay('day5')">📍 במפה</button>
+      </div>
+      <ul class="item-list">
+        <li><strong>חמישי בוקר:</strong> ארוחת בוקר אחרונה ב-AMANITA ונסיעה צפונה של כ-3 שעות אל <strong>סלוניקי</strong>.</li>
+        <li><strong>חמישי צהריים ואחה"צ:</strong> צ'ק-אין במלון במרכז העיר, סיבוב טעימות בשוק המקורה <strong>מודיאנו (Modiano)</strong> ובשוק <strong>קפאני</strong>, והליכה לאורך הטיילת עד <strong>המגדל הלבן</strong>.</li>
+        <li><strong>חמישי ערב:</strong> ארוחת ערב חגיגית ברובע <strong>לדדיקה (Ladadika)</strong> במסעדת <strong>Palati</strong> או <strong>Full tou Meze</strong>.</li>
+        <li><strong>שישי 28.5:</strong> בוקר נינוח בטיילת / רחוב צימיסקי ונסיעה של 20 דקות לשדה התעופה לטיסה הביתה.</li>
+      </ul>
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Modiano+Market,Thessaloniki">Google Maps שוק מודיאנו</a>
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Ladadika,Thessaloniki">Google Maps לדדיקה</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: TRAILS SUMMARY -->
+  <div id="trails" class="section">
+    <div class="card">
+      <span class="day-tag">הנבחרת הסופית • 3 טרקים מעגליים מלאים (9.3–10.5 ק"מ)</span>
+      <h3 class="day-title">טבלת המסלולים המאושרים ב-AllTrails</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>יום</th>
+              <th>שם המסלול ב-AllTrails</th>
+              <th>מרחק</th>
+              <th>טיפוס / זמן</th>
+              <th>סוג</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ב' (24.5)</strong></td>
+              <td><code>#2 - Milies train station - Vyzitsa - Argyreika train stop</code></td>
+              <td><strong>9.5 ק"מ</strong></td>
+              <td>3–3.5 ש' • ⭐ 4.3</td>
+              <td><span class="pill pill-loop">🔄 מעגלי</span></td>
+            </tr>
+            <tr>
+              <td><strong>ג' (25.5)</strong></td>
+              <td><code>Tsagarada - Agios Athonas Chapel</code></td>
+              <td><strong>10.5 ק"מ</strong></td>
+              <td>391 מ' • 3.5–4 ש' • ⭐ 4.3</td>
+              <td><span class="pill pill-loop">🔄 מעגלי</span></td>
+            </tr>
+            <tr>
+              <td><strong>ד' (26.5)</strong></td>
+              <td><code>Kissos - Mega Revma stream Loop</code></td>
+              <td><strong>9.3 ק"מ</strong></td>
+              <td>362 מ' • 3–3.5 ש' • ⭐ 4.4</td>
+              <td><span class="pill pill-loop">🔄 מעגלי</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: HOTELS -->
+  <div id="hotels" class="section">
+    <div class="card">
+      <span class="day-tag">לילה 1 (א' 23.5) • מקריניצה</span>
+      <h3 class="day-title">Balcon Makrinitsa Luxury Rooms & Suites</h3>
+      <p>אחוזת אבן משופצת בקפידה עם מרפסות פנורמיות מעל מפרץ פגאסיטיקוס, חדרים מרווחים ושקט מוחלט בכפר נטול רכבים. <em>חלופה אינטימית: Traditional Mansion Evilion.</em></p>
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Balcon+Makrinitsa">מיקום במפה</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="day-tag">3 לילות (ב'–ה' 24–27.5) • צגראדה ומורסי</span>
+      <h3 class="day-title">AMANITA (בחירה ראשית – ~6 חדרים)</h3>
+      <p>בית הארחה בוטיקי קטן בבעלות משפחתית בצגראדה, המתמחה באירוח למטיילים, ארוחות בוקר עשירות מתוצרת מקומית ואווירה שלווה בלב היער.</p>
+      <p style="margin-top:8px;"><strong>חלופות בוטיק אינטימיות באזור (ללא המוניות):</strong></p>
+      <ul class="item-list">
+        <li><strong>Nostos Country House (צגראדה):</strong> ~5 יחידות אבן כפריות בלב יער ערמונים.</li>
+        <li><strong>Four Elements – Escape Pelion (צגראדה):</strong> 4 סוויטות בוטיק עצמאיות ומעוצבות.</li>
+        <li><strong>Mountain's Secret (מורסי):</strong> 6 סוויטות באבן טבעית בצל עצי ערמון מעל המפרץ.</li>
+        <li><strong>The Lost Unicorn (צגראדה):</strong> אחוזת אבן היסטורית קטנה (~8 חדרים) בכיכר אגיה פראסקבי.</li>
+      </ul>
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=AMANITA+Tsagkarada">AMANITA</a>
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=Nostos+Country+House+Tsagkarada">Nostos</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="day-tag">לילה 1 (ה' 27–28.5) • סלוניקי</span>
+      <h3 class="day-title">ON Residence / The Modernist Thessaloniki</h3>
+      <p><strong>ON Residence:</strong> מלון בוטיק יוקרתי על קו הים בשדרת ניקיס, צמוד לכיכר אריסטוטלוס ולרובע לדדיקה.<br><strong>The Modernist:</strong> מלון בוטיק אלגנטי ושקט בלב המרכז העירוני ברחוב ארמו.</p>
+      <div class="nav-links">
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=ON+Residence+Thessaloniki">ON Residence</a>
+        <a class="nav-link gmaps" target="_blank" href="https://maps.google.com/?q=The+Modernist+Thessaloniki">The Modernist</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: FOOD -->
+  <div id="food" class="section">
+    <div class="card">
+      <span class="day-tag">הצד המערבי • מקריניצה ומילייס</span>
+      <ul class="item-list">
+        <li><strong>Kardamo Oinomageireio (מקריניצה):</strong> מטבח פליוני מודרני ותבשילים בבישול איטי.</li>
+        <li><strong>The Salkimi (מילייס):</strong> טברנה ביתית מעולה מתחת לעצי הדולב לצהריים אחרי המסלול.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="day-tag">הצד המזרחי • צגראדה, דמוחארי וקיסוס</span>
+      <ul class="item-list">
+        <li><strong>Synantisi (קיסוס):</strong> צמוד לסיום המסלול של יום ד' – פטריות בר, תבשילי בשר ויין מקומי.</li>
+        <li><strong>To Kalyvi (צגראדה):</strong> טברנה כפרית חמה עם בשרים על הגריל ותבשילים מסורתיים.</li>
+        <li><strong>Apalou Bistro (צגראדה):</strong> ביסטרו נעים לערב של יינות מקומיים ומנות קלילות.</li>
+        <li><strong>Palia Damouchari (דמוחארי):</strong> דגים ופירות ים טריים ממש על שפת הנמל הקטן.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="day-tag">סלוניקי • רובע לדדיקה והשווקים</span>
+      <ul class="item-list">
+        <li><strong>Palati (לדדיקה):</strong> טברנה מרווחת עם מוזיקה חיה, מזטים עשירים ובשרים.</li>
+        <li><strong>Full tou Meze (לדדיקה):</strong> מנות חלוקה יווניות יצירתיות באווירה צעירה ותוססת.</li>
+        <li><strong>שוק מודיאנו וקפאני:</strong> מעדניות גבינות, זיתים, חלבה וטברנות קטנות לצהריים.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 5: CHECKLIST -->
+  <div id="checklist" class="section">
+    <div class="card">
+      <h3 class="day-title" style="margin-bottom:10px;">צ'ק-ליסט לטיול (נשמר אוטומטית בדפדפן)</h3>
+      <div id="checklist-container"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const map = L.map('map').setView([39.38, 23.12], 11);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 18
+  }).addTo(map);
+
+  const layersByDay = { day1: [], day2: [], day3: [], day4: [], day5: [] };
+  const allLayers = [];
+
+  function createIcon(color) {
+    return L.divIcon({
+      className: 'custom-pin',
+      html: `<div style="background:${color};width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
+      iconSize: [14, 14],
+      iconAnchor: [7, 7]
+    });
+  }
+
+  const points = [
+    // Day 1
+    { day: 'day1', lat: 39.3606, lng: 22.9425, title: 'טיילת וולוס (Tsipouradiko)', color: '#d97706' },
+    { day: 'day1', lat: 39.4014, lng: 22.9869, title: 'מקריניצה – Balcon Makrinitsa', color: '#1b4d3e' },
+    { day: 'day1', lat: 39.4008, lng: 22.9862, title: 'Kardamo Restaurant', color: '#d97706' },
+    // Day 2
+    { day: 'day2', lat: 39.3314, lng: 23.1333, title: 'ויזיצה (Vizitsa)', color: '#16a34a' },
+    { day: 'day2', lat: 39.3268, lng: 23.1512, title: 'מילייס – תחנת הרכבת ו-The Salkimi', color: '#d97706' },
+    { day: 'day2', lat: 39.3895, lng: 23.1740, title: 'צגראדה – AMANITA Guesthouse', color: '#1b4d3e' },
+    // Day 3
+    { day: 'day3', lat: 39.3925, lng: 23.1715, title: 'התחלה: Tsagarada – Agios Athonas', color: '#16a34a' },
+    { day: 'day3', lat: 39.3850, lng: 23.1520, title: 'קפלת Agios Athonas (גובה 866 מ׳)', color: '#16a34a' },
+    { day: 'day3', lat: 39.3732, lng: 23.1895, title: 'חוף מילופוטמוס (Mylopotamos)', color: '#dc2626' },
+    // Day 4
+    { day: 'day4', lat: 39.4080, lng: 23.1340, title: 'קיסוס – התחלה + מסעדת Synantisi', color: '#d97706' },
+    { day: 'day4', lat: 39.3910, lng: 23.1095, title: 'נחל Mega Revma', color: '#16a34a' },
+    // Day 5 (Thessaloniki)
+    { day: 'day5', lat: 40.6323, lng: 22.9408, title: 'ON Residence Thessaloniki', color: '#1b4d3e' },
+    { day: 'day5', lat: 40.6352, lng: 22.9422, title: 'שוק מודיאנו (Modiano Market)', color: '#d97706' },
+    { day: 'day5', lat: 40.6355, lng: 22.9368, title: 'רובע לדדיקה – Palati / Full tou Meze', color: '#d97706' },
+    { day: 'day5', lat: 40.6264, lng: 22.9484, title: 'המגדל הלבן (White Tower)', color: '#1b4d3e' }
+  ];
+
+  points.forEach(p => {
+    const marker = L.marker([p.lat, p.lng], { icon: createIcon(p.color) })
+      .bindPopup(`<strong>${p.title}</strong><br><a target="_blank" href="https://maps.google.com/?q=${p.lat},${p.lng}">פתח ניווט</a>`)
+      .addTo(map);
+    layersByDay[p.day].push(marker);
+    allLayers.push(marker);
+  });
+
+  const treks = [
+    {
+      day: 'day2',
+      loop: true,
+      name: 'Milies train station - Vyzitsa - Argyreika (9.5 ק"מ)',
+      coords: [
+        [39.3314, 23.1333],
+        [39.3220, 23.1480],
+        [39.3268, 23.1512],
+        [39.3335, 23.1440],
+        [39.3314, 23.1333]
+      ]
+    },
+    {
+      day: 'day3',
+      loop: true,
+      name: 'Tsagarada - Agios Athonas Chapel (10.5 ק"מ)',
+      coords: [
+        [39.3925, 23.1715],
+        [39.3890, 23.1570],
+        [39.3820, 23.1490],
+        [39.3765, 23.1620],
+        [39.3840, 23.1765],
+        [39.3925, 23.1715]
+      ]
+    },
+    {
+      day: 'day3',
+      loop: false,
+      name: 'גיבוי קווי: צגראדה – דמוחארי – מילופוטמוס (~11 ק"מ)',
+      coords: [
+        [39.3895, 23.1740],
+        [39.4035, 23.1795],
+        [39.3732, 23.1895]
+      ]
+    },
+    {
+      day: 'day4',
+      loop: true,
+      name: 'Kissos - Mega Revma stream Loop (9.3 ק"מ)',
+      coords: [
+        [39.4080, 23.1340],
+        [39.3980, 23.1200],
+        [39.3890, 23.1060],
+        [39.3960, 23.1160],
+        [39.4040, 23.1280],
+        [39.4080, 23.1340]
+      ]
+    }
+  ];
+
+  treks.forEach(t => {
+    const line = L.polyline(t.coords, {
+      color: t.loop ? '#16a34a' : '#dc2626',
+      weight: t.loop ? 4.5 : 3,
+      opacity: t.loop ? 0.9 : 0.65,
+      dashArray: t.loop ? null : '6, 6'
+    })
+      .bindPopup(`<strong>${t.name}</strong>`)
+      .addTo(map);
+    layersByDay[t.day].push(line);
+    allLayers.push(line);
+  });
+
+  function filterMap(dayKey, btn) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    allLayers.forEach(l => map.removeLayer(l));
+    const target = dayKey === 'all' ? allLayers : layersByDay[dayKey];
+    target.forEach(l => l.addTo(map));
+
+    if (dayKey === 'all') {
+      map.setView([39.38, 23.12], 11);
+    } else if (target.length > 0) {
+      const group = L.featureGroup(target);
+      map.fitBounds(group.getBounds().pad(0.25));
+    }
+  }
+
+  function focusDay(dayKey) {
+    const chip = Array.from(document.querySelectorAll('.filter-chip')).find(c => c.getAttribute('onclick').includes(dayKey));
+    filterMap(dayKey, chip);
+    document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function selectOption(dayPrefix, optKey, btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.getElementById(`${dayPrefix}-a`).classList.remove('active');
+    document.getElementById(`${dayPrefix}-b`).classList.remove('active');
+    document.getElementById(`${dayPrefix}-${optKey}`).classList.add('active');
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  const tasks = [
+    'הזמנת טיסות לסלוניקי (א׳ 23.5 – ו׳ 28.5.2027)',
+    'הזמנת רכב שכור (קרוסאובר/SUV קומפקטי מוגבה)',
+    'שריון מלון במקריניצה (לילה 1: 23–24.5)',
+    'שריון AMANITA בצגראדה (3 לילות: 24–27.5)',
+    'שריון מלון בסלוניקי (לילה 1: 27–28.5)',
+    'שמירת 3 המסלולים לאופליין ב-AllTrails (ובדיקת ההתראה במסלול Agios Athonas)',
+    'הזמנת שולחן ל-Synantisi (קיסוס) ול-Palati (לדדיקה)',
+    'נעלי הליכה/שטח עם סוליה אוחזת + בגד ים ונעלי חוף'
+  ];
+
+  const savedChecks = JSON.parse(localStorage.getItem('pelion2027_final_checks') || '{}');
+  const checkContainer = document.getElementById('checklist-container');
+
+  tasks.forEach((task, idx) => {
+    const div = document.createElement('label');
+    div.className = 'check-item' + (savedChecks[idx] ? ' done' : '');
+    div.innerHTML = `<input type="checkbox" ${savedChecks[idx] ? 'checked' : ''}><span>${task}</span>`;
+    div.querySelector('input').addEventListener('change', (e) => {
+      savedChecks[idx] = e.target.checked;
+      localStorage.setItem('pelion2027_final_checks', JSON.stringify(savedChecks));
+      div.classList.toggle('done', e.target.checked);
+    });
+    checkContainer.appendChild(div);
+  });
+
+  function downloadHTML() {
+    const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'pelion-2027-final.html';
+    a.click();
+  }
+</script>
+</body>
+</html>

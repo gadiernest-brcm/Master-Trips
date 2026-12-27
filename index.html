@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הטיולים שלנו | עמוד ראשי</title>
+    <!-- טעינת Tailwind CSS לעיצוב מודרני ורספונסיבי -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופן Heebo המותאם לעברית -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* אפקט מעבר חלק לכרטיסיות */
+        .trip-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .trip-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- חלק עליון (Hero Section) -->
+    <header class="bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+            <div class="inline-flex items-center justify-center p-2 bg-white/10 backdrop-blur-sm rounded-full mb-6 border border-white/20">
+                <span class="text-sm font-medium px-3 py-0.5">🌍 אוסף הטיולים המלא</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+                המסעות והטיולים שלנו
+            </h1>
+            <p class="text-lg sm:text-xl text-emerald-50 max-w-2xl mx-auto font-light">
+                ברוכים הבאים למרכז הטיולים. בחרו את היעד המבוקש מתוך 5 המסלולים למטה כדי לצפות בפירוט המלא, המפות והחוויות.
+            </p>
+        </div>
+    </header>
+
+    <!-- תוכן מרכזי - רשת כרטיסיות הטיולים -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- רשת הכרטיסיות תיוצר דינמית באמצעות JavaScript לנוחות עריכה -->
+        <div id="trips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- הכרטיסיות יוזרקו כאן -->
+        </div>
+
+        <!-- הסבר קצר להוספה/עריכה ב-Git -->
+        <div class="mt-16 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                איך מחברים את 5 הקבצים שלך ב-Git?
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                מקמו את הקובץ הזה (<code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">index.html</code>) באותה תיקייה ראשית (Root) במאגר ה-Git שלכם יחד עם 5 קבצי ה-HTML של הטיולים. 
+                למעלה בקוד (בתוך מערך <code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">trips</code>), פשוט שנו את השמות של <code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">file</code>, <code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">title</code> ו-<code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">description</code> כך שיתאימו בדיוק לשמות הקבצים שלכם!
+            </p>
+        </div>
+
+    </main>
+
+    <!-- כותרת תחתונה (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm mt-auto">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>© 2026 פורטל הטיולים. מתארח ב-Git.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * כאן ניתן להגדיר את 5 הטיולים שלך.
+         * חובה: שדה 'file' חייב להתאים בדיוק לשם הקובץ בתיקיית ה-Git (כולל סיומת .html ואותיות גדולות/קטנות).
+         */
+        const trips = [
+            {
+                id: 1,
+                title: "לפקדה (Lefkada)",
+                description: "מדריך חופשה רגועה ומדורגת באי הטורקיז: חופים נגישים, עיירות, שקיעות גורמה, מסעדות ומסלול ל-5 ימים מ-Crystal Waters Resort.",
+                file: "Lefkada.html",
+                date: "חופשת קיץ",
+                tag: "יוון • חופים",
+                image: "https://placehold.co/600x400/0284c7/ffffff?text=Lefkada",
+                gradient: "from-sky-500 to-teal-600"
+            },
+            {
+                id: 2,
+                title: "הפלופונז הנסתר והמושלם",
+                description: "המדריך המלא ליוון האותנטית מנקודת המוצא בקורפוס: שלכת זהובה, נחלים ומפלים, יקבי נמאה, חבל מאני ו-4 עונות.",
+                file: "Poloponnes.html",
+                date: "כל עונות השנה",
+                tag: "יוון • טבע ושלכת",
+                image: "https://placehold.co/600x400/0c4a6e/ffffff?text=Peloponnese",
+                gradient: "from-blue-800 to-amber-600"
+            },
+            {
+                id: 3,
+                title: "פיליון וסלוניקי 2027",
+                description: "מסלול סופי הכולל 3 טרקים מעגליים (מילייס–ויזיצה, אגיוס אתונאס, קיסוס), מפת Leaflet אינטראקטיבית, מלונות בוטיק ומסעדות.",
+                file: "Pilion.html",
+                date: "23–28 במאי 2027",
+                tag: "יוון • טרקים",
+                image: "https://placehold.co/600x400/1b4d3e/ffffff?text=Pelion+2027",
+                gradient: "from-emerald-800 to-teal-700"
+            },
+            {
+                id: 4,
+                title: "מדיירה VIP 2027",
+                description: "מדריך מסלול אינטראקטיבי ל-8 ימים: לאבדות ו-SIMplifica, בחירת מלונות בוטיק בפונשל וקליהטה, מפת קפה ספיישלטי ויקבים.",
+                file: "Madeira VIP Travel Guide.html",
+                date: "13–20 באוקטובר 2027",
+                tag: "פורטוגל • טבע ו-VIP",
+                image: "https://placehold.co/600x400/065f46/ffffff?text=Madeira+VIP",
+                gradient: "from-emerald-700 to-cyan-800"
+            },
+            {
+                id: 5,
+                title: "הדולומיטים 2027",
+                description: "לוח החלטות ותכנון משפחתי: בסיסי לינה ב-San Vito וקורטינה, השוואת חלופות טרקים עם קבצי GPX ו-Mapy, והזמנות חניה.",
+                file: "Dolomites .html",
+                date: "5–12 בספטמבר 2027",
+                tag: "איטליה • הרים ואגמים",
+                image: "https://placehold.co/600x400/102A33/ffffff?text=Dolomites+2027",
+                gradient: "from-slate-800 to-cyan-700"
+            }
+        ];
+
+        // רינדור דינמי של כרטיסיות הטיולים
+        function renderTrips() {
+            const grid = document.getElementById('trips-grid');
+            if (!grid) return;
+
+            grid.innerHTML = trips.map(trip => `
+                <article class="trip-card bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 flex flex-col">
+                    <!-- תמונת הכרטיסייה עם תגית קטגוריה -->
+                    <div class="relative h-48 overflow-hidden bg-slate-200">
+                        <img 
+                            src="${trip.image}" 
+                            alt="${trip.title}" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=${encodeURIComponent(trip.title)}'"
+                        >
+                        <div class="absolute top-4 right-4">
+                            <span class="inline-block bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                                ${trip.tag}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- תוכן הכרטיסייה -->
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-xs font-medium text-emerald-600 mb-2 flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>${trip.date}</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">
+                            ${trip.title}
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                            ${trip.description}
+                        </p>
+
+                        <!-- כפתור כניסה לקובץ ה-HTML של הטיול -->
+                        <a 
+                            href="./${encodeURI(trip.file)}" 
+                            class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl text-white font-medium bg-gradient-to-l ${trip.gradient} hover:opacity-90 transition-opacity shadow-sm gap-2"
+                        >
+                            <span>כניסה לטיול</span>
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // הפעלה בטעינת העמוד
+        document.addEventListener('DOMContentLoaded', renderTrips);
+    </script>
+</body>
+</html>
