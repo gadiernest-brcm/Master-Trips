@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>הטיולים שלנו | עמוד ראשי</title>
-    <!-- טעינת Tailwind CSS לעיצוב מודרני ורספונסיבי -->
+    <title>הטיולים שלנו | פורטל מסעות אינטראקטיבי</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- טעינת גופן Heebo המותאם לעברית -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -21,114 +18,353 @@
             }
         }
     </script>
+    <!-- Google Font: Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <style>
         body {
             font-family: 'Heebo', sans-serif;
-            background-color: #f8fafc;
         }
-        /* אפקט מעבר חלק לכרטיסיות */
         .trip-card {
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .trip-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.85);
+        }
+        #trips-map {
+            height: 360px;
+            width: 100%;
+            border-radius: 1rem;
+            z-index: 10;
+        }
+        /* הסתרת פס גלילה בכפתורי סינון במובייל */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* התאמת פופאפ של המפה ל-RTL */
+        .leaflet-popup-content {
+            font-family: 'Heebo', sans-serif;
+            text-align: right;
+            direction: rtl;
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-300">
 
-    <!-- חלק עליון (Hero Section) -->
-    <header class="bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 text-white shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-            <div class="inline-flex items-center justify-center p-2 bg-white/10 backdrop-blur-sm rounded-full mb-6 border border-white/20">
-                <span class="text-sm font-medium px-3 py-0.5">🌍 אוסף הטיולים המלא</span>
+    <!-- סרגל ניווט עליון קבוע (Sticky Navbar) -->
+    <nav class="sticky top-0 z-40 glass border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-600 to-emerald-500 text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-compass text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-extrabold text-base sm:text-lg tracking-tight block">מרכז הטיולים</span>
+                    <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold hidden sm:block">5 מדריכים אינטראקטיביים</span>
+                </div>
+            </a>
+
+            <!-- קישורי ניווט מהירים (דסקטופ) -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#countdown-section" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">הטיול הבא</a>
+                <a href="#explore-section" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">כל היעדים</a>
+                <a href="#map-section" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">מפת הטיולים</a>
+                <a href="#timeline-section" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">ציר זמן 2027</a>
             </div>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
-                המסעות והטיולים שלנו
-            </h1>
-            <p class="text-lg sm:text-xl text-emerald-50 max-w-2xl mx-auto font-light">
-                ברוכים הבאים למרכז הטיולים. בחרו את היעד המבוקש מתוך 5 המסלולים למטה כדי לצפות בפירוט המלא, המפות והחוויות.
-            </p>
+
+            <!-- כפתור מצב לילה/יום -->
+            <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="החלף תצוגה בהירה/כהה">
+                <i class="fa-solid fa-moon dark:hidden"></i>
+                <i class="fa-solid fa-sun hidden dark:inline"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- חלק עליון (Hero Section) עם ספירה לאחור חיה -->
+    <header class="relative bg-gradient-to-br from-slate-900 via-teal-900 to-emerald-900 text-white overflow-hidden">
+        <!-- דוגמת רקע עדינה -->
+        <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-semibold text-emerald-200 mb-5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>אוסף הטיולים המשפחתי והאישי • 2026–2027</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+                        כל היעדים, המפות והמסלולים <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 to-emerald-300">במקום אחד</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-teal-100/90 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed mb-8">
+                        חפשו וסננו בין 5 מדריכי הטיולים המלאים, צפו במיקום היעדים על המפה האינטראקטיבית, עקבו אחרי הספירה לאחור וכנסו ישירות לכל מסלול.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="#explore-section" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>לכל הטיולים</span>
+                        </a>
+                        <a href="#map-section" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm backdrop-blur-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>צפה במפה</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- כרטיס ספירה לאחור לטיול הקרוב ביותר -->
+                <div id="countdown-section" class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-plane-departure"></i>
+                                הטיול הקרוב ביותר
+                            </span>
+                            <span id="next-trip-date" class="text-xs font-semibold bg-white/15 px-2.5 py-1 rounded-full">טוען...</span>
+                        </div>
+                        <h2 id="next-trip-title" class="text-2xl font-black mb-1">פיליון וסלוניקי 2027</h2>
+                        <p id="next-trip-subtitle" class="text-sm text-teal-100/80 mb-6">23–28 במאי 2027 • 3 טרקים מעגליים</p>
+
+                        <!-- שעון ספירה לאחור -->
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center mb-6">
+                            <div class="bg-slate-950/40 rounded-2xl p-3 border border-white/10">
+                                <div id="cd-days" class="text-2xl sm:text-3xl font-black text-amber-300">--</div>
+                                <div class="text-[11px] text-teal-100/70 font-medium">ימים</div>
+                            </div>
+                            <div class="bg-slate-950/40 rounded-2xl p-3 border border-white/10">
+                                <div id="cd-hours" class="text-2xl sm:text-3xl font-black text-white">--</div>
+                                <div class="text-[11px] text-teal-100/70 font-medium">שעות</div>
+                            </div>
+                            <div class="bg-slate-950/40 rounded-2xl p-3 border border-white/10">
+                                <div id="cd-minutes" class="text-2xl sm:text-3xl font-black text-white">--</div>
+                                <div class="text-[11px] text-teal-100/70 font-medium">דקות</div>
+                            </div>
+                            <div class="bg-slate-950/40 rounded-2xl p-3 border border-white/10">
+                                <div id="cd-seconds" class="text-2xl sm:text-3xl font-black text-emerald-300">--</div>
+                                <div class="text-[11px] text-teal-100/70 font-medium">שניות</div>
+                            </div>
+                        </div>
+
+                        <a id="next-trip-link" href="./Pilion.html" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-md">
+                            <span>פתח את מדריך הטיול הקרוב</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- תוכן מרכזי - רשת כרטיסיות הטיולים -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        
-        <!-- רשת הכרטיסיות תיוצר דינמית באמצעות JavaScript לנוחות עריכה -->
-        <div id="trips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- הכרטיסיות יוזרקו כאן -->
-        </div>
+    <!-- תוכן מרכזי -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
 
-        <!-- הסבר קצר להוספה/עריכה ב-Git -->
-        <div class="mt-16 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                איך מחברים את 5 הקבצים שלך ב-Git?
-            </h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                מקמו את הקובץ הזה (<code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">index.html</code>) באותה תיקייה ראשית (Root) במאגר ה-Git שלכם יחד עם 5 קבצי ה-HTML של הטיולים. 
-                למעלה בקוד (בתוך מערך <code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">trips</code>), פשוט שנו את השמות של <code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">file</code>, <code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">title</code> ו-<code class="bg-slate-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono text-sm">description</code> כך שיתאימו בדיוק לשמות הקבצים שלכם!
-            </p>
-        </div>
+        <!-- שורת סטטיסטיקות מהירות -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4 -mt-14 relative z-20">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-md border border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-map-pin"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-black" id="stat-total-trips">5</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">מדריכי טיולים</div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-md border border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-earth-europe"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-black">3</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">מדינות (יוון, פורטוגל, איטליה)</div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-md border border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-person-hiking"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-black">15+</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">טרקים ומסלולי טבע</div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-md border border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-black" id="stat-favorites">0</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">מועדפים שסומנו</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור חיפוש, סינון וכרטיסיות הטיולים -->
+        <section id="explore-section" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">גלריית היעדים</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-1">בחרו את ההרפתקה שלכם</h2>
+                </div>
+
+                <!-- חיפוש ומיון -->
+                <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                    <div class="relative flex-grow sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input id="search-input" type="text" placeholder="חפש יעד, חוף, טרק..." 
+                               class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition shadow-sm">
+                    </div>
+                    <select id="sort-select" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm cursor-pointer">
+                        <option value="chronological">מיון: לפי סדר כרונולוגי</option>
+                        <option value="title">מיון: לפי א'-ב'</option>
+                        <option value="favorites">מיון: מועדפים תחילה</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- כפתורי סינון (Filter Chips) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-bar">
+                <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap transition">
+                    הכל (5)
+                </button>
+                <button data-filter="greece" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
+                    🇬🇷 יוון (3)
+                </button>
+                <button data-filter="portugal" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
+                    🇵🇹 פורטוגל (1)
+                </button>
+                <button data-filter="italy" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
+                    🇮🇹 איטליה (1)
+                </button>
+                <button data-filter="trek" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
+                    🥾 טרקים והרים
+                </button>
+                <button data-filter="beach" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
+                    🏖️ חופים וטבע
+                </button>
+            </div>
+
+            <!-- רשת כרטיסיות הטיולים -->
+            <div id="trips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <!-- הודעה כשאין תוצאות -->
+            <div id="empty-state" class="hidden text-center py-14 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+                <i class="fa-solid fa-compass-drafting text-4xl text-slate-300 dark:text-slate-600 mb-3"></i>
+                <p class="font-bold text-slate-600 dark:text-slate-300">לא נמצאו טיולים התואמים לחיפוש שלך</p>
+                <button onclick="resetFilters()" class="mt-3 text-sm font-bold text-emerald-600 hover:underline">נקה חיפוש וסינון</button>
+            </div>
+        </section>
+
+        <!-- מפה אינטראקטיבית של כל 5 היעדים -->
+        <section id="map-section" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400 uppercase tracking-wider">תצוגה גיאוגרפית</span>
+                    <h2 class="text-xl sm:text-2xl font-black">מפת כל הטיולים שלנו</h2>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="map-quick-buttons"></div>
+            </div>
+            <div id="trips-map" class="border border-slate-200 dark:border-slate-700 shadow-inner"></div>
+        </section>
+
+        <!-- ציר זמן לטיולי 2027 -->
+        <section id="timeline-section" class="space-y-6">
+            <div>
+                <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-wider">לוח שנה</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-1">ציר הזמן של מסעות 2027</h2>
+            </div>
+            <div class="relative border-r-2 border-emerald-500/40 pr-6 space-y-6" id="timeline-container"></div>
+        </section>
 
     </main>
 
-    <!-- כותרת תחתונה (Footer) -->
-    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm mt-auto">
-        <div class="max-w-6xl mx-auto px-4">
-            <p>© 2026 פורטל הטיולים. מתארח ב-Git.</p>
+    <!-- חלון קופץ לתצוגה מהירה (Quick View Modal) -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95">
+            <div class="relative h-52 bg-slate-200 dark:bg-slate-800">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeModal()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-3 right-3">
+                    <span id="modal-tag" class="bg-white/95 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full shadow"></span>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h3 id="modal-title" class="text-2xl font-black"></h3>
+                        <p id="modal-date" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1"></p>
+                    </div>
+                </div>
+                <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                
+                <!-- נקודות עיקריות -->
+                <div>
+                    <h4 class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase mb-2">דגשים מרכזיים במדריך:</h4>
+                    <ul id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium"></ul>
+                </div>
+
+                <!-- הערה אישית שנשמרת מקומית -->
+                <div class="pt-2">
+                    <label for="modal-note" class="text-xs font-extrabold text-slate-500 dark:text-slate-400 block mb-1.5">הערה אישית לטיול (נשמר אוטומטית בדפדפן):</label>
+                    <textarea id="modal-note" rows="2" placeholder="למשל: להזמין רכב, לבדוק כרטיסי טיסה..." 
+                              class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <a id="modal-link" href="#" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm text-center shadow-md transition flex items-center justify-center gap-2">
+                        <span>פתיחת המדריך המלא</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <button onclick="closeModal()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm transition">
+                        סגור
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- כותרת תחתונה -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm mt-auto border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>© 2026–2027 פורטל הטיולים האישי • מתארח ב-Git</p>
+            <p class="text-xs text-slate-500">לחץ על כל כרטיסייה לפרטים מהירים או לכניסה למדריך האינטראקטיבי המלא</p>
         </div>
     </footer>
 
     <script>
         /**
-         * כאן ניתן להגדיר את 5 הטיולים שלך.
-         * חובה: שדה 'file' חייב להתאים בדיוק לשם הקובץ בתיקיית ה-Git (כולל סיומת .html ואותיות גדולות/קטנות).
+         * מסד הנתונים של 5 הטיולים
+         * שדה 'file' חייב להתאים במדויק לשם הקובץ בתיקיית ה-Git (כולל רווחים ואותיות גדולות/קטנות).
          */
         const trips = [
-            {
-                id: 1,
-                title: "לפקדה (Lefkada)",
-                description: "מדריך חופשה רגועה ומדורגת באי הטורקיז: חופים נגישים, עיירות, שקיעות גורמה, מסעדות ומסלול ל-5 ימים מ-Crystal Waters Resort.",
-                file: "Lefkada.html",
-                date: "חופשת קיץ",
-                tag: "יוון • חופים",
-                image: "https://placehold.co/600x400/0284c7/ffffff?text=Lefkada",
-                gradient: "from-sky-500 to-teal-600"
-            },
-            {
-                id: 2,
-                title: "הפלופונז הנסתר והמושלם",
-                description: "המדריך המלא ליוון האותנטית מנקודת המוצא בקורפוס: שלכת זהובה, נחלים ומפלים, יקבי נמאה, חבל מאני ו-4 עונות.",
-                file: "Poloponnes.html",
-                date: "כל עונות השנה",
-                tag: "יוון • טבע ושלכת",
-                image: "https://placehold.co/600x400/0c4a6e/ffffff?text=Peloponnese",
-                gradient: "from-blue-800 to-amber-600"
-            },
             {
                 id: 3,
                 title: "פיליון וסלוניקי 2027",
                 description: "מסלול סופי הכולל 3 טרקים מעגליים (מילייס–ויזיצה, אגיוס אתונאס, קיסוס), מפת Leaflet אינטראקטיבית, מלונות בוטיק ומסעדות.",
                 file: "Pilion.html",
                 date: "23–28 במאי 2027",
+                startDate: "2027-05-23",
                 tag: "יוון • טרקים",
+                country: "greece",
+                categories: ["greece", "trek"],
+                coords: [39.3895, 23.1740],
+                color: "#16a34a",
                 image: "https://placehold.co/600x400/1b4d3e/ffffff?text=Pelion+2027",
-                gradient: "from-emerald-800 to-teal-700"
-            },
-            {
-                id: 4,
-                title: "מדיירה VIP 2027",
-                description: "מדריך מסלול אינטראקטיבי ל-8 ימים: לאבדות ו-SIMplifica, בחירת מלונות בוטיק בפונשל וקליהטה, מפת קפה ספיישלטי ויקבים.",
-                file: "Madeira VIP Travel Guide.html",
-                date: "13–20 באוקטובר 2027",
-                tag: "פורטוגל • טבע ו-VIP",
-                image: "https://placehold.co/600x400/065f46/ffffff?text=Madeira+VIP",
-                gradient: "from-emerald-700 to-cyan-800"
+                gradient: "from-emerald-700 to-teal-700",
+                highlights: ["3 טרקים מעגליים (9.3–10.5 ק\"מ)", "1 לילה במקריניצה + 3 ב-AMANITA", "לילה אחרון בשוק מודיאנו ולדדיקה", "מפת שטח אינטראקטיבית מובנית"]
             },
             {
                 id: 5,
@@ -136,68 +372,353 @@
                 description: "לוח החלטות ותכנון משפחתי: בסיסי לינה ב-San Vito וקורטינה, השוואת חלופות טרקים עם קבצי GPX ו-Mapy, והזמנות חניה.",
                 file: "Dolomites .html",
                 date: "5–12 בספטמבר 2027",
+                startDate: "2027-09-05",
                 tag: "איטליה • הרים ואגמים",
+                country: "italy",
+                categories: ["italy", "trek"],
+                coords: [46.5405, 12.1357],
+                color: "#0284c7",
                 image: "https://placehold.co/600x400/102A33/ffffff?text=Dolomites+2027",
-                gradient: "from-slate-800 to-cyan-700"
+                gradient: "from-slate-800 to-cyan-700",
+                highlights: ["Tre Cime, Sorapis, Lago Federa", "הורדת קבצי GPX וקישור ישיר ל-Mapy", "ניהול הזמנות חניה (Auronzo / Braies)", "השוואת מלונות סופ״ש ושופינג"]
+            },
+            {
+                id: 4,
+                title: "מדיירה VIP 2027",
+                description: "מדריך מסלול אינטראקטיבי ל-8 ימים: לאבדות ו-SIMplifica, בחירת מלונות בוטיק בפונשל וקליהטה, מפת קפה ספיישלטי ויקבים.",
+                file: "Madeira VIP Travel Guide.html",
+                date: "13–20 באוקטובר 2027",
+                startDate: "2027-10-13",
+                tag: "פורטוגל • טבע ו-VIP",
+                country: "portugal",
+                categories: ["portugal", "trek", "beach"],
+                coords: [32.6669, -16.9241],
+                color: "#0d9488",
+                image: "https://placehold.co/600x400/065f46/ffffff?text=Madeira+VIP",
+                gradient: "from-emerald-700 to-cyan-800",
+                highlights: ["5 מסלולי על כולל PR1, PR8, PR9", "מדריך תשלום ו-QR ב-SIMplifica", "מפת בתי קלייה וקפה ספיישלטי", "מחשבון תאריכים ופיצול לילות חי"]
+            },
+            {
+                id: 1,
+                title: "לפקדה (Lefkada)",
+                description: "מדריך חופשה רגועה ומדורגת באי הטורקיז: חופים נגישים, עיירות, שקיעות גורמה, מסעדות ומסלול ל-5 ימים מ-Crystal Waters Resort.",
+                file: "Lefkada.html",
+                date: "חופשת קיץ גמישה",
+                startDate: "2028-07-01",
+                tag: "יוון • חופים",
+                country: "greece",
+                categories: ["greece", "beach"],
+                coords: [38.7069, 20.6407],
+                color: "#0ea5e9",
+                image: "https://placehold.co/600x400/0284c7/ffffff?text=Lefkada",
+                gradient: "from-sky-500 to-teal-600",
+                highlights: ["חופי קתיסמה, אגיופילי ודסימי", "שקיעה במסעדת Amente", "סיבוטה לפקדה וטברנות דגים", "בניית רשימת יעדים אישית"]
+            },
+            {
+                id: 2,
+                title: "הפלופונז הנסתר והמושלם",
+                description: "המדריך המלא ליוון האותנטית מנקודת המוצא בקורפוס: שלכת זהובה, נחלים ומפלים, יקבי נמאה, חבל מאני ו-4 עונות.",
+                file: "Poloponnes.html",
+                date: "כל עונות השנה",
+                startDate: "2028-10-15",
+                tag: "יוון • טבע ושלכת",
+                country: "greece",
+                categories: ["greece", "trek", "beach"],
+                coords: [37.5079, 22.3794],
+                color: "#d97706",
+                image: "https://placehold.co/600x400/0c4a6e/ffffff?text=Peloponnese",
+                gradient: "from-blue-800 to-amber-600",
+                highlights: ["ספיישל שלכת בטריקלה קורינתיאס", "מפלי פולילימניו וערוץ לוסיאוס", "דרך היין בנמאה (55 דק׳ מקורפוס)", "30+ יעדים נסתרים לפי עונות"]
             }
         ];
 
-        // רינדור דינמי של כרטיסיות הטיולים
+        // ניהול מצב (State)
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentSort = 'chronological';
+        let favorites = JSON.parse(localStorage.getItem('master_trip_favs') || '[]');
+        let notes = JSON.parse(localStorage.getItem('master_trip_notes') || '{}');
+        let activeModalTripId = null;
+        let map, markers = {};
+
+        // מצב כהה/בהיר
+        const themeToggle = document.getElementById('theme-toggle');
+        if (localStorage.getItem('master_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('master_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // ספירה לאחור חיה לטיול הקרוב ביותר
+        function initCountdown() {
+            const now = new Date();
+            const upcoming = trips
+                .filter(t => t.startDate.startsWith('2027') && new Date(t.startDate + 'T08:00:00') > now)
+                .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))[0] || trips[0];
+
+            document.getElementById('next-trip-title').textContent = upcoming.title;
+            document.getElementById('next-trip-date').textContent = upcoming.date;
+            document.getElementById('next-trip-subtitle').textContent = upcoming.highlights[0] + ' • ' + upcoming.tag;
+            document.getElementById('next-trip-link').href = './' + encodeURI(upcoming.file);
+
+            const target = new Date(upcoming.startDate + 'T08:00:00').getTime();
+
+            function tick() {
+                const diff = target - Date.now();
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = '0';
+                    document.getElementById('cd-hours').textContent = '0';
+                    document.getElementById('cd-minutes').textContent = '0';
+                    document.getElementById('cd-seconds').textContent = '0';
+                    return;
+                }
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((diff / (1000 * 60)) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                document.getElementById('cd-days').textContent = d;
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // אתחול מפת Leaflet
+        function initMap() {
+            map = L.map('trips-map').setView([40.0, 12.0], 4);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                maxZoom: 18
+            }).addTo(map);
+
+            const quickBtns = document.getElementById('map-quick-buttons');
+            const bounds = [];
+
+            trips.forEach(trip => {
+                bounds.push(trip.coords);
+                const icon = L.divIcon({
+                    className: 'custom-map-pin',
+                    html: `<div style="background:${trip.color};width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.4);"></div>`,
+                    iconSize: [18, 18],
+                    iconAnchor: [9, 9]
+                });
+
+                const marker = L.marker(trip.coords, { icon }).addTo(map)
+                    .bindPopup(`
+                        <div class="p-1 min-w-[170px]">
+                            <div class="text-xs font-bold text-emerald-700">${trip.tag}</div>
+                            <div class="font-black text-sm text-slate-900 mt-0.5">${trip.title}</div>
+                            <div class="text-xs text-slate-500 mb-2">${trip.date}</div>
+                            <a href="./${encodeURI(trip.file)}" class="inline-block w-full text-center py-1.5 px-3 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">כניסה למדריך ←</a>
+                        </div>
+                    `);
+                markers[trip.id] = marker;
+
+                const btn = document.createElement('button');
+                btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition';
+                btn.textContent = trip.title.split(' ')[0];
+                btn.onclick = () => focusOnMap(trip.id);
+                quickBtns.appendChild(btn);
+            });
+
+            if (bounds.length) {
+                map.fitBounds(bounds, { padding: [40, 40] });
+            }
+        }
+
+        function focusOnMap(id) {
+            const trip = trips.find(t => t.id === id);
+            if (!trip || !map) return;
+            document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            map.flyTo(trip.coords, 7, { duration: 1.1 });
+            setTimeout(() => markers[id].openPopup(), 800);
+        }
+
+        // מועדפים
+        function toggleFavorite(id, e) {
+            if (e) e.stopPropagation();
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(id);
+            localStorage.setItem('master_trip_favs', JSON.stringify(favorites));
+            updateStats();
+            renderTrips();
+        }
+
+        function updateStats() {
+            document.getElementById('stat-favorites').textContent = favorites.length;
+        }
+
+        // רינדור כרטיסיות
         function renderTrips() {
             const grid = document.getElementById('trips-grid');
-            if (!grid) return;
+            const emptyState = document.getElementById('empty-state');
 
-            grid.innerHTML = trips.map(trip => `
-                <article class="trip-card bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 flex flex-col">
-                    <!-- תמונת הכרטיסייה עם תגית קטגוריה -->
-                    <div class="relative h-48 overflow-hidden bg-slate-200">
-                        <img 
-                            src="${trip.image}" 
-                            alt="${trip.title}" 
-                            class="w-full h-full object-cover"
-                            onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=${encodeURIComponent(trip.title)}'"
-                        >
-                        <div class="absolute top-4 right-4">
-                            <span class="inline-block bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
-                                ${trip.tag}
-                            </span>
+            let filtered = trips.filter(t => {
+                const matchFilter = currentFilter === 'all' || t.categories.includes(currentFilter);
+                const q = currentSearch.toLowerCase();
+                const matchSearch = !q || t.title.toLowerCase().includes(q) || t.description.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q) || t.highlights.some(h => h.toLowerCase().includes(q));
+                return matchFilter && matchSearch;
+            });
+
+            if (currentSort === 'title') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title, 'he'));
+            } else if (currentSort === 'favorites') {
+                filtered.sort((a, b) => (favorites.includes(b.id) ? 1 : 0) - (favorites.includes(a.id) ? 1 : 0));
+            } else {
+                filtered.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(trip => {
+                const isFav = favorites.includes(trip.id);
+                const hasNote = notes[trip.id] && notes[trip.id].trim().length > 0;
+                return `
+                    <article class="trip-card bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/80 dark:border-slate-800 flex flex-col">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 cursor-pointer" onclick="openModal(${trip.id})">
+                            <img src="${trip.image}" alt="${trip.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=${encodeURIComponent(trip.title)}'">
+                            <div class="absolute top-3.5 right-3.5">
+                                <span class="inline-block bg-white/95 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">${trip.tag}</span>
+                            </div>
+                            <button onclick="toggleFavorite(${trip.id}, event)" title="סמן כמועדף" class="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white flex items-center justify-center backdrop-blur-sm transition">
+                                <i class="fa-${isFav ? 'solid text-amber-400' : 'regular'} fa-star"></i>
+                            </button>
+                            ${hasNote ? `<div class="absolute bottom-3 right-3 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow"><i class="fa-solid fa-note-sticky ml-1"></i>יש הערה אישית</div>` : ''}
                         </div>
-                    </div>
 
-                    <!-- תוכן הכרטיסייה -->
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-medium text-emerald-600 mb-2 flex items-center gap-1.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                            <span>${trip.date}</span>
+                        <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                            <div class="flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-2">
+                                <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i>${trip.date}</span>
+                                <button onclick="focusOnMap(${trip.id})" class="text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition" title="הצג על המפה">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                </button>
+                            </div>
+
+                            <h3 class="text-xl font-black mb-2 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400 transition" onclick="openModal(${trip.id})">${trip.title}</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5 flex-grow">${trip.description}</p>
+
+                            <div class="flex items-center gap-2 mt-auto">
+                                <a href="./${encodeURI(trip.file)}" class="flex-1 inline-flex items-center justify-center py-3 px-4 rounded-xl text-white font-bold text-sm bg-gradient-to-l ${trip.gradient} hover:opacity-90 transition shadow-sm gap-2">
+                                    <span>כניסה לטיול</span>
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </a>
+                                <button onclick="openModal(${trip.id})" class="py-3 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition" title="תצוגה מהירה והערות">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
+                    </article>
+                `;
+            }).join('');
+        }
 
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">
-                            ${trip.title}
-                        </h3>
-
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
-                            ${trip.description}
-                        </p>
-
-                        <!-- כפתור כניסה לקובץ ה-HTML של הטיול -->
-                        <a 
-                            href="./${encodeURI(trip.file)}" 
-                            class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl text-white font-medium bg-gradient-to-l ${trip.gradient} hover:opacity-90 transition-opacity shadow-sm gap-2"
-                        >
-                            <span>כניסה לטיול</span>
-                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                            </svg>
-                        </a>
+        // רינדור ציר זמן לטיולי 2027
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            const scheduled = trips.filter(t => t.startDate.startsWith('2027')).sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+            container.innerHTML = scheduled.map(t => `
+                <div class="relative bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <span class="absolute -right-[33px] top-6 w-4 h-4 rounded-full border-4 border-slate-50 dark:border-slate-950" style="background:${t.color}"></span>
+                    <div>
+                        <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${t.date}</span>
+                        <h3 class="text-lg font-black mt-0.5">${t.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${t.highlights[0]}</p>
                     </div>
-                </article>
+                    <a href="./${encodeURI(t.file)}" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white font-bold text-xs transition whitespace-nowrap text-center">
+                        פתח מסלול ←
+                    </a>
+                </div>
             `).join('');
         }
 
+        // חלון תצוגה מהירה (Modal)
+        function openModal(id) {
+            const trip = trips.find(t => t.id === id);
+            if (!trip) return;
+            activeModalTripId = id;
+            document.getElementById('modal-img').src = trip.image;
+            document.getElementById('modal-tag').textContent = trip.tag;
+            document.getElementById('modal-title').textContent = trip.title;
+            document.getElementById('modal-date').textContent = trip.date;
+            document.getElementById('modal-desc').textContent = trip.description;
+            document.getElementById('modal-link').href = './' + encodeURI(trip.file);
+            document.getElementById('modal-note').value = notes[id] || '';
+            document.getElementById('modal-highlights').innerHTML = trip.highlights.map(h => `
+                <li class="flex items-start gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-lg">
+                    <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                    <span>${h}</span>
+                </li>
+            `).join('');
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalTripId = null;
+        }
+
+        document.getElementById('modal-note').addEventListener('input', (e) => {
+            if (!activeModalTripId) return;
+            notes[activeModalTripId] = e.target.value;
+            localStorage.setItem('master_trip_notes', JSON.stringify(notes));
+            renderTrips();
+        });
+
+        document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'quick-view-modal') closeModal();
+        });
+
+        // מאזינים לסינון, חיפוש ומיון
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition';
+                });
+                btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap transition';
+                currentFilter = btn.dataset.filter;
+                renderTrips();
+            });
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value.trim();
+            renderTrips();
+        });
+
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderTrips();
+        });
+
+        function resetFilters() {
+            currentFilter = 'all';
+            currentSearch = '';
+            document.getElementById('search-input').value = '';
+            document.querySelector('[data-filter="all"]').click();
+        }
+
         // הפעלה בטעינת העמוד
-        document.addEventListener('DOMContentLoaded', renderTrips);
+        document.addEventListener('DOMContentLoaded', () => {
+            initCountdown();
+            initMap();
+            updateStats();
+            renderTrips();
+            renderTimeline();
+        });
     </script>
 </body>
 </html>
